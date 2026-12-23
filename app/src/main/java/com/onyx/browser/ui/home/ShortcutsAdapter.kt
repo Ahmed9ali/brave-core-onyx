@@ -17,24 +17,35 @@ class ShortcutsAdapter(
 
     private val items = mutableListOf<ShortcutItem>()
 
+    private fun isAddTile(item: ShortcutItem): Boolean {
+        return item.id == ShortcutItem.ID_ADD_SHORTCUT ||
+            item.url == ShortcutItem.URL_ADD_SHORTCUT ||
+            item.iconType == ShortcutItem.ICON_ADD
+    }
+
     fun submitList(newItems: List<ShortcutItem>) {
-        val filtered = newItems.filter {
-            it.id != ShortcutItem.ID_ADD_SHORTCUT &&
-                it.url != ShortcutItem.URL_ADD_SHORTCUT &&
-                it.iconType != ShortcutItem.ICON_ADD
-        }
-        if (getItems() == filtered) {
+        val filtered = newItems.filterNot(::isAddTile)
+        if (getItems() == filtered && items.any(::isAddTile)) {
             return
         }
         items.clear()
         items.addAll(filtered)
+        items.add(
+            ShortcutItem(
+                id = ShortcutItem.ID_ADD_SHORTCUT,
+                title = "Add new",
+                url = ShortcutItem.URL_ADD_SHORTCUT,
+                iconType = ShortcutItem.ICON_ADD
+            )
+        )
         notifyDataSetChanged()
     }
 
-    fun getItems(): List<ShortcutItem> = items.toList()
+    fun getItems(): List<ShortcutItem> = items.filterNot(::isAddTile)
 
     fun onItemMove(fromPosition: Int, toPosition: Int): Boolean {
-        if (fromPosition !in items.indices || toPosition !in items.indices) {
+        val lastIdx = items.lastIndex
+        if (fromPosition < 0 || toPosition < 0 || fromPosition >= lastIdx || toPosition >= lastIdx) {
             return false
         }
         if (fromPosition < toPosition) {
@@ -71,12 +82,17 @@ class ShortcutsAdapter(
 
         fun bind(item: ShortcutItem) {
             val context = binding.root.context
+            val isAdd = isAddTile(item)
 
-            binding.tvShortcutTitle.text = item.title.ifBlank {
-                try {
-                    java.net.URI(item.url).host?.removePrefix("www.") ?: item.url
-                } catch (_: Exception) {
-                    item.url
+            binding.tvShortcutTitle.text = if (isAdd) {
+                context.getString(R.string.home_add_new)
+            } else {
+                item.title.ifBlank {
+                    try {
+                        java.net.URI(item.url).host?.removePrefix("www.") ?: item.url
+                    } catch (_: Exception) {
+                        item.url
+                    }
                 }
             }
 
@@ -86,13 +102,14 @@ class ShortcutsAdapter(
             binding.tvLetterBadge.text = null
 
             val density = binding.root.resources.displayMetrics.density
-            val iconPx = (28 * density).toInt()
+            val iconSizeDp = if (isAdd) 26 else 28
+            val iconPx = (iconSizeDp * density).toInt()
             binding.ivShortcutIcon.layoutParams = binding.ivShortcutIcon.layoutParams.apply {
                 width = iconPx
                 height = iconPx
             }
             (binding.tvShortcutTitle.layoutParams as? ViewGroup.MarginLayoutParams)?.let { params ->
-                params.topMargin = (8f * density).toInt()
+                params.topMargin = ((if (isAdd) 8.7f else 8f) * density).toInt()
                 binding.tvShortcutTitle.layoutParams = params
             }
 
@@ -102,6 +119,14 @@ class ShortcutsAdapter(
             }
 
             when (resolvedIcon) {
+                ShortcutItem.ICON_ADD -> {
+                    binding.ivShortcutIcon.visibility = View.VISIBLE
+                    binding.tvLetterBadge.visibility = View.GONE
+                    binding.ivShortcutIcon.setImageResource(R.drawable.ic_home_add)
+                    binding.ivShortcutIcon.imageTintList = ColorStateList.valueOf(
+                        ContextCompat.getColor(context, R.color.home_add_icon_tint)
+                    )
+                }
                 ShortcutItem.ICON_GOOGLE -> {
                     binding.ivShortcutIcon.visibility = View.VISIBLE
                     binding.tvLetterBadge.visibility = View.GONE

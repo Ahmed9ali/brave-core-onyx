@@ -71,51 +71,16 @@ data class ShortcutItem(
             }
         }
 
-        fun getDefaultShortcuts(): List<ShortcutItem> {
-            return listOf(
-                ShortcutItem(
-                    id = "sys_bookmarks",
-                    title = "Bookmarks",
-                    url = "onyx://bookmarks",
-                    iconType = ICON_BOOKMARKS
-                ),
-                ShortcutItem(
-                    id = "sys_history",
-                    title = "History",
-                    url = "onyx://history",
-                    iconType = ICON_HISTORY
-                ),
-                ShortcutItem(
-                    id = "sys_downloads",
-                    title = "Downloads",
-                    url = "onyx://downloads",
-                    iconType = ICON_DOWNLOADS
-                ),
-                ShortcutItem(
-                    id = "default_google",
-                    title = "Google",
-                    url = "https://www.google.com",
-                    iconType = ICON_GOOGLE
-                ),
-                ShortcutItem(
-                    id = "default_youtube",
-                    title = "YouTube",
-                    url = "https://www.youtube.com",
-                    iconType = ICON_YOUTUBE
-                ),
-                ShortcutItem(
-                    id = "default_github",
-                    title = "GitHub",
-                    url = "https://github.com",
-                    iconType = ICON_GITHUB
-                ),
-                ShortcutItem(
-                    id = "default_facebook",
-                    title = "Facebook",
-                    url = "https://www.facebook.com",
-                    iconType = ICON_FACEBOOK
-                )
-            )
-        }
+        val LEGACY_DEFAULT_SHORTCUT_IDS = setOf(
+            "sys_bookmarks",
+            "sys_history",
+            "sys_downloads",
+            "default_google",
+            "default_youtube",
+            "default_github",
+            "default_facebook"
+        )
+
+        fun getDefaultShortcuts(): List<ShortcutItem> = emptyList()
     }
 }

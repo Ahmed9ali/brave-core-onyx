@@ -2382,9 +2382,9 @@ class BrowserPreferences private constructor(private val context: Context) {
     fun getShortcuts(): List<ShortcutItem> {
         val jsonString = prefs.getString(KEY_HOMEPAGE_SHORTCUTS, null)
         if (jsonString.isNullOrBlank()) {
-            val defaults = ShortcutItem.getDefaultShortcuts()
-            saveShortcuts(defaults)
-            return defaults
+            markLegacyShortcutDefaultsMigrated()
+            saveShortcuts(emptyList())
+            return emptyList()
         }
         return try {
             val jsonArray = JSONArray(jsonString)
@@ -2392,32 +2392,29 @@ class BrowserPreferences private constructor(private val context: Context) {
             for (i in 0 until jsonArray.length()) {
                 list.add(ShortcutItem.fromJson(jsonArray.getJSONObject(i)))
             }
-            if (list.isEmpty()) {
-                val defaults = ShortcutItem.getDefaultShortcuts()
-                saveShortcuts(defaults)
-                defaults
-            } else {
-                // Deduplication-safe migration: add missing sys_ defaults at the top,
-                // only if they are not already present by ID. Mark done IMMEDIATELY so
-                // it never re-runs even if the app is killed before the next save.
-                if (!prefs.getBoolean("migrated_unified_shortcuts_v2", false)) {
-                    prefs.edit().putBoolean("migrated_unified_shortcuts_v2", true).apply()
-                    val existingIds = list.map { it.id }.toSet()
-                    val missingSysItems = ShortcutItem.getDefaultShortcuts()
-                        .filter { it.id.startsWith("sys_") && !existingIds.contains(it.id) }
-                    if (missingSysItems.isNotEmpty()) {
-                        list.addAll(0, missingSysItems)
+            val cleaned = list
+                .distinctBy { it.id }
+                .filterNot { it.id == "sys_qr" || it.url == "onyx://qr" }
+                .let { items ->
+                    if (prefs.getBoolean(KEY_LEGACY_SHORTCUT_DEFAULTS_MIGRATED, false)) {
+                        items
+                    } else {
+                        markLegacyShortcutDefaultsMigrated()
+                        items.filterNot { it.id in ShortcutItem.LEGACY_DEFAULT_SHORTCUT_IDS }
                     }
                 }
-                // Always deduplicate by id and filter out legacy sys_qr before returning.
-                val deduped = list.distinctBy { it.id }.filterNot { it.id == "sys_qr" || it.url == "onyx://qr" }
-                if (deduped.size != list.size) saveShortcuts(deduped)
-                deduped
-            }
+            if (cleaned.size != list.size) saveShortcuts(cleaned)
+            cleaned
         } catch (_: Exception) {
-            val defaults = ShortcutItem.getDefaultShortcuts()
-            saveShortcuts(defaults)
-            defaults
+            markLegacyShortcutDefaultsMigrated()
+            saveShortcuts(emptyList())
+            emptyList()
+        }
+    }
+
+    private fun markLegacyShortcutDefaultsMigrated() {
+        if (!prefs.getBoolean(KEY_LEGACY_SHORTCUT_DEFAULTS_MIGRATED, false)) {
+            prefs.edit().putBoolean(KEY_LEGACY_SHORTCUT_DEFAULTS_MIGRATED, true).apply()
         }
     }
 
@@ -2826,6 +2823,7 @@ class BrowserPreferences private constructor(private val context: Context) {
         const val KEY_TRANSLATE_TARGET_LANG = "pref_translate_target_lang"
         const val KEY_TRANSLATE_TARGET_NAME = "pref_translate_target_name"
         const val KEY_HOMEPAGE_SHORTCUTS = "pref_homepage_shortcuts"
+        private const val KEY_LEGACY_SHORTCUT_DEFAULTS_MIGRATED = "migrated_empty_shortcuts_v1"
         const val KEY_QUICK_ACTION_ORDER = "pref_quick_action_order"
         const val KEY_BACKGROUND_PLAY = "pref_background_play"
         const val KEY_PIP_ENABLED = "pref_pip_enabled"

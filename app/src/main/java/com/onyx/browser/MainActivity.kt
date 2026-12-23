@@ -688,10 +688,12 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = android.graphics.Color.TRANSPARENT
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)
-        insetsController.isAppearanceLightStatusBars = true
         
         preferences = BrowserPreferences.getInstance(this)
         preferences.applyTheme()
+        val isDarkTheme = preferences.isDarkMode()
+        insetsController.isAppearanceLightStatusBars = !isDarkTheme
+        insetsController.isAppearanceLightNavigationBars = !isDarkTheme
         lastThemeMode = preferences.themeMode
         lastNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         lastAccentColor = preferences.accentColorHex
