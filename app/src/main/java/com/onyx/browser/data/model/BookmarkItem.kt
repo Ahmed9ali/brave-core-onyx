@@ -9,7 +9,11 @@ data class BookmarkItem(
     val id: Long = 0,
     val url: String,
     val title: String,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val parentId: Long = 0L,
+    val position: Int = 0,
+    val dateModified: Long = createdAt,
+    val isFolder: Boolean = false
 ) {
     val isBookmarklet: Boolean
         get() = url.trim().startsWith("javascript:", ignoreCase = true)

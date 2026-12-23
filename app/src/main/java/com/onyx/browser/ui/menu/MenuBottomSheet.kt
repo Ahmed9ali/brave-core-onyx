@@ -600,9 +600,10 @@ fun BrowserFloatingMenuLayout(
         ) {
             Column(
                 modifier = Modifier
-                    .align(Alignment.BottomEnd)
+                    .align(Alignment.TopEnd)
                     .padding(top = 119.dp, end = 18.dp, bottom = 6.dp)
                     .fillMaxWidth(if (isHomePage) 0.689f else 0.701f)
+                    .fillMaxHeight()
                     .graphicsLayer {
                         alpha = menuAlpha.value
                         scaleX = menuScale.value
@@ -621,8 +622,9 @@ fun BrowserFloatingMenuLayout(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .weight(1f)
                         .verticalScroll(scrollState)
-                        .padding(top = 10.dp, bottom = 6.dp)
+                        .padding(top = 10.dp)
                 ) {
                     BraveMenuRow(
                         iconRes = R.drawable.ic_menu_new_tab,
@@ -694,7 +696,6 @@ fun BrowserFloatingMenuLayout(
                                 if (isBookmarked) R.string.bookmark_menu_remove
                                 else R.string.bookmark_menu_add
                             ),
-                            iconTint = if (isBookmarked) Color.Unspecified else palette.icon,
                             testTag = "menu_toggle_bookmark",
                             onClick = onToggleBookmark
                         )
