@@ -117,7 +117,7 @@ class ToolbarLayoutController(
 
         val density = activity.resources.displayMetrics.density
         val baseBottomPaddingPx = (8 * density).toInt()
-        val topPaddingPx = (6 * density).toInt()
+        val topPaddingPx = (8 * density).toInt()
 
         if (isBottom) {
             if (binding.searchOverlay.indexOfChild(binding.cardCurrentPage) == 0) {

@@ -73,6 +73,9 @@
     <color name="home_add_icon_tint">#47454F</color>
     <color name="home_letter_color">#202124</color>
     <color name="home_attribution_bg">#66000000</color>
+    <color name="home_top_bar_bg">#FFFFFF</color>
+    <color name="home_search_bar_bg">#F2F0F0</color>
+    <color name="home_search_text">#47454F</color>
     <color name="home_wallpaper_start">#070B1A</color>
     <color name="home_wallpaper_center">#10204A</color>
     <color name="home_wallpaper_end">#0B1226</color>

@@ -12,7 +12,7 @@
         android:id="@+id/statusBarSpace"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@color/homepage_bg"
+        android:background="@color/home_top_bar_bg"
         android:elevation="4dp"
         android:outlineProvider="none"
         app:layout_constraintTop_toTopOf="parent"
@@ -45,26 +45,26 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="56dp"
-        android:background="@color/homepage_bg"
+        android:background="@color/home_top_bar_bg"
         android:elevation="0dp"
-        android:paddingStart="12dp"
-        android:paddingTop="6dp"
-        android:paddingEnd="12dp"
+        android:paddingStart="8dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="8dp"
         android:paddingBottom="8dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvNetworkStatus">
 
-        <!-- Unified Top Bar Box: Encloses Home, Search Engine, Search Bar, Tab Switcher, and Menu in #333439 -->
+        <!-- Unified Top Bar Box: Encloses Home, Search Engine, Search Bar, Tab Switcher, and Menu -->
         <LinearLayout
             android:id="@+id/topBarBox"
             android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:background="@drawable/bg_top_bar_box"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_home_search_pill"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="6dp"
-            android:paddingEnd="6dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="1dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -100,7 +100,16 @@
                     app:tint="?attr/colorControlNormal" />
             </FrameLayout>
 
-            <!-- 2. Search Engine Selector Icon -->
+            <!-- 2. Home / Brave Lion and Search Engine Selector Icon -->
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivHomeLion"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="2dp"
+                android:contentDescription="@string/home"
+                app:srcCompat="@drawable/ic_brave_lion" />
+
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/btnSearchEngine"
                 android:layout_width="26dp"
@@ -109,6 +118,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/switch_search_engine"
                 android:padding="1dp"
+                android:visibility="gone"
                 app:srcCompat="@drawable/ic_engine_google" />
 
             <!-- 3. Address / Search Bar Inner Area -->
@@ -116,8 +126,8 @@
                 android:id="@+id/searchBarContainer"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginStart="6dp"
-                android:layout_marginEnd="6dp"
+                android:layout_marginStart="0dp"
+                android:layout_marginEnd="0dp"
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
@@ -155,14 +165,18 @@
                     android:layout_weight="1"
                     android:background="@null"
                     android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center_vertical|start"
                     android:hint="@string/search_or_type_url"
                     android:imeOptions="actionGo"
                     android:importantForAutofill="no"
+                    android:includeFontPadding="false"
                     android:inputType="textUri|textNoSuggestions"
                     android:maxLines="1"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textColorHint="?android:attr/textColorSecondary"
-                    android:textSize="15.5sp" />
+                    android:padding="0dp"
+                    android:textColor="@color/home_search_text"
+                    android:textColorHint="@color/home_search_text"
+                    android:textSize="15sp" />
 
                 <!-- Clear Search Input Button -->
                 <androidx.appcompat.widget.AppCompatImageView
@@ -217,6 +231,44 @@
                     app:srcCompat="@drawable/ic_automation_24"
                     app:tint="?attr/colorControlNormal" />
             </LinearLayout>
+
+            <!-- Brave Shields -->
+            <FrameLayout
+                android:id="@+id/btnBraveShield"
+                android:layout_width="45dp"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/shields_title"
+                android:focusable="true">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivBraveShield"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    app:srcCompat="@drawable/ic_brave_shield" />
+            </FrameLayout>
+
+            <!-- Brave Rewards -->
+            <FrameLayout
+                android:id="@+id/btnRewardsBat"
+                android:layout_width="45dp"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/menu"
+                android:focusable="true">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivRewardsBat"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    app:srcCompat="@drawable/ic_bat" />
+            </FrameLayout>
 
             <LinearLayout
                 android:id="@+id/llTopActions"

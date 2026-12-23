@@ -14,6 +14,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -52,9 +53,11 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -492,6 +495,15 @@ class MenuBottomSheet : DialogFragment() {
     }
 }
 
+private val MenuSurfaceColor = Color(0xFFFFFFFF)
+private val MenuLabelColor = Color(0xFF1C1C1D)
+private val MenuIconColor = Color(0xFF47454F)
+private val MenuSeparatorColor = Color(0xFFF0EEEE)
+private val MenuFooterBgEnabledColor = Color(0xFFF3F1F1)
+private val MenuFooterBgDisabledColor = Color(0xFFE3E3E4)
+private val MenuFooterIconEnabledColor = Color(0xFF1C1C1D)
+private val MenuFooterIconDisabledColor = Color(0xFF989898)
+
 @Composable
 fun BrowserFloatingMenuLayout(
     isDark: Boolean,
@@ -533,392 +545,318 @@ fun BrowserFloatingMenuLayout(
     onSaveOrDownloadClick: () -> Unit,
     onReloadClick: () -> Unit
 ) {
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { visible = true }
-
-    val cardBg = if (isDark) Color(0xFF2B2B2F) else MaterialTheme.colorScheme.surface
-    val cardBorder = if (isDark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.09f)
-    val dividerColor = if (isDark) Color.White.copy(alpha = 0.09f) else Color.Black.copy(alpha = 0.08f)
-    val iconTint = if (isDark) Color(0xFFE3E3E7) else MaterialTheme.colorScheme.onSurface
-    val labelColor = if (isDark) Color(0xFFF2F2F5) else MaterialTheme.colorScheme.onSurface
-    val scrimColor = if (isDark) Color.Black.copy(alpha = 0.40f) else Color.Black.copy(alpha = 0.24f)
-    val circleButtonBg = if (isDark) Color(0xFF3A3A40) else Color(0xFFE8ECF2)
-    val circleButtonDisabledBg = if (isDark) Color(0xFF343439) else Color(0xFFF0F2F5)
-
+    val menuAlpha = remember { Animatable(0f) }
+    val menuScale = remember { Animatable(0.9f) }
+    LaunchedEffect(Unit) {
+        menuAlpha.animateTo(1f, tween(durationMillis = 150, easing = FastOutSlowInEasing))
+    }
+    LaunchedEffect(Unit) {
+        menuScale.animateTo(1f, tween(durationMillis = 220, easing = FastOutSlowInEasing))
+    }
+    val context = LocalContext.current
     val scrollState = rememberScrollState()
+    val showUnavailable: (Int) -> Unit = { messageRes ->
+        onDismiss()
+        Toast.makeText(context.applicationContext, messageRes, Toast.LENGTH_SHORT).show()
+    }
 
-    BoxWithConstraints(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(scrimColor)
+            .background(Color.Black.copy(alpha = 0.4f * menuAlpha.value))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onDismiss
             )
-            .statusBarsPadding()
-            .navigationBarsPadding()
     ) {
-        val popupWidth = (maxWidth * 0.74f).coerceIn(260.dp, 304.dp)
-        val popupMaxHeight = (maxHeight - 64.dp).coerceIn(320.dp, 720.dp)
-
-        AnimatedVisibility(
-            visible = visible,
-            enter = fadeIn(animationSpec = tween(150, easing = FastOutSlowInEasing)) +
-                scaleIn(
-                    initialScale = 0.92f,
-                    transformOrigin = TransformOrigin(0.92f, 0.96f),
-                    animationSpec = spring(
-                        dampingRatio = Spring.DampingRatioNoBouncy,
-                        stiffness = Spring.StiffnessMedium
-                    )
-                ),
-            exit = fadeOut(animationSpec = tween(110)) +
-                scaleOut(
-                    targetScale = 0.94f,
-                    transformOrigin = TransformOrigin(0.92f, 0.96f),
-                    animationSpec = tween(110)
-                ),
+        Column(
             modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 10.dp, bottom = 10.dp, top = 48.dp)
+                .align(Alignment.TopEnd)
+                .padding(top = 119.dp, end = 18.dp, bottom = 6.dp)
+                .fillMaxWidth(if (isHomePage) 0.689f else 0.701f)
+                .fillMaxHeight()
+                .graphicsLayer {
+                    alpha = menuAlpha.value
+                    scaleX = menuScale.value
+                    scaleY = menuScale.value
+                    transformOrigin = TransformOrigin(0.5f, 1f)
+                }
+                .clip(RoundedCornerShape(24.dp))
+                .background(MenuSurfaceColor)
+                .testTag("browser_floating_menu")
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = {}
+                )
         ) {
-            Surface(
-                shape = RoundedCornerShape(24.dp),
-                color = cardBg,
-                border = BorderStroke(1.dp, cardBorder),
-                shadowElevation = 18.dp,
-                tonalElevation = 0.dp,
+            Column(
                 modifier = Modifier
-                    .width(popupWidth)
-                    .heightIn(max = popupMaxHeight)
-                    .testTag("browser_floating_menu")
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = {}
-                    )
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .verticalScroll(scrollState)
+                    .padding(top = 10.dp, bottom = 6.dp)
             ) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    // Scrollable menu list with subtle bottom fade when more items lie below
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f, fill = false)
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .verticalScroll(scrollState)
-                                .padding(top = 8.dp, bottom = 10.dp)
-                        ) {
-                            // ── Section 1: Tabs & Groups ──
-                            PopupMenuRow(
-                                imageVector = Icons.Default.Add,
-                                title = stringResource(R.string.new_tab),
-                                iconTint = iconTint,
-                                labelColor = labelColor,
-                                testTag = "menu_new_tab",
-                                onClick = onNewTabClick
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_new_tab,
+                    title = stringResource(R.string.new_tab),
+                    testTag = "menu_new_tab",
+                    onClick = onNewTabClick
+                )
+
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_private_tab,
+                    title = stringResource(R.string.new_incognito_tab),
+                    testTag = "menu_new_incognito_tab",
+                    onClick = onNewIncognitoTabClick
+                )
+
+                if (hasActiveTab) {
+                    BraveMenuRow(
+                        iconRes = R.drawable.ic_menu_tab_group,
+                        title = stringResource(
+                            if (isTabInGroup) R.string.menu_manage_tab_group
+                            else R.string.menu_add_tab_to_group
+                        ),
+                        testTag = "menu_add_tab_to_group",
+                        onClick = onAddTabToGroupClick
+                    )
+                }
+
+                BraveMenuGroupDivider()
+
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_history,
+                    title = stringResource(R.string.history),
+                    testTag = "menu_history",
+                    onClick = onHistoryClick
+                )
+
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_downloads,
+                    title = stringResource(R.string.downloads),
+                    testTag = "menu_downloads",
+                    onClick = onDownloadsClick
+                )
+
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_wallet,
+                    title = stringResource(R.string.menu_wallet),
+                    testTag = "menu_wallet",
+                    onClick = { showUnavailable(R.string.menu_wallet_unavailable) }
+                )
+
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_bookmarks,
+                    title = stringResource(R.string.bookmarks),
+                    testTag = "menu_bookmarks",
+                    onClick = onBookmarksClick
+                )
+
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_recent_tabs,
+                    title = stringResource(R.string.menu_recent_tabs),
+                    testTag = "menu_open_tabs",
+                    onClick = onOpenTabsClick
+                )
+
+                if (!isHomePage) {
+                    BraveMenuRow(
+                        iconRes = if (isBookmarked) R.drawable.ic_bookmark_filled else R.drawable.ic_bookmark_add,
+                        title = stringResource(
+                            if (isBookmarked) R.string.bookmark_menu_remove
+                            else R.string.bookmark_menu_add
+                        ),
+                        iconTint = if (isBookmarked) Color(0xFF434FCF) else MenuIconColor,
+                        testTag = "menu_toggle_bookmark",
+                        onClick = onToggleBookmark
+                    )
+                }
+
+                BraveMenuGroupDivider()
+
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_automation,
+                    title = stringResource(R.string.menu_automation),
+                    testTag = "menu_automation",
+                    onClick = {
+                        onDismiss()
+                        context.startActivity(
+                            Intent(
+                                context,
+                                com.onyx.browser.automation.AutomationActivity::class.java
                             )
+                        )
+                    }
+                )
 
-                            PopupMenuRow(
-                                iconRes = R.drawable.ic_incognito_glasses,
-                                title = stringResource(R.string.new_incognito_tab),
-                                iconTint = iconTint,
-                                labelColor = labelColor,
-                                testTag = "menu_new_incognito_tab",
-                                onClick = onNewIncognitoTabClick
-                            )
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_vpn,
+                    title = stringResource(R.string.menu_brave_vpn),
+                    testTag = "menu_brave_vpn",
+                    onClick = { showUnavailable(R.string.menu_brave_vpn_unavailable) }
+                )
 
-                            if (hasActiveTab) {
-                                PopupMenuRow(
-                                    imageVector = Icons.Outlined.DashboardCustomize,
-                                    title = stringResource(
-                                        if (isTabInGroup) R.string.menu_manage_tab_group
-                                        else R.string.menu_add_tab_to_group
-                                    ),
-                                    iconTint = iconTint,
-                                    labelColor = labelColor,
-                                    testTag = "menu_add_tab_to_group",
-                                    onClick = onAddTabToGroupClick
-                                )
-                            }
+                if (!isHomePage) {
+                    BraveMenuGroupDivider()
 
-                            PopupSectionDivider(dividerColor)
+                    BraveMenuRow(
+                        imageVector = Icons.Outlined.Tune,
+                        title = stringResource(R.string.menu_site_controls),
+                        testTag = "menu_site_controls",
+                        onClick = onSiteControlsClick
+                    )
 
-                            // ── Section 2: History & Site Controls ──
-                            PopupMenuRow(
-                                iconRes = R.drawable.ic_history,
-                                title = stringResource(R.string.history),
-                                iconTint = iconTint,
-                                labelColor = labelColor,
-                                testTag = "menu_history",
-                                onClick = onHistoryClick
-                            )
+                    BraveMenuRow(
+                        imageVector = Icons.Outlined.FindInPage,
+                        title = stringResource(R.string.find_in_page),
+                        testTag = "menu_find_in_page",
+                        onClick = onFindInPageClick
+                    )
 
-                            if (!isHomePage) {
-                                PopupMenuRow(
-                                    imageVector = Icons.Outlined.Tune,
-                                    title = stringResource(R.string.menu_site_controls),
-                                    iconTint = iconTint,
-                                    labelColor = labelColor,
-                                    testTag = "menu_site_controls",
-                                    onClick = onSiteControlsClick
-                                )
-                            }
-
-                            PopupSectionDivider(dividerColor)
-
-                            // ── Section 3: Library & Tabs ──
-                            PopupMenuRow(
-                                iconRes = R.drawable.ic_download,
-                                title = stringResource(R.string.downloads),
-                                iconTint = iconTint,
-                                labelColor = labelColor,
-                                testTag = "menu_downloads",
-                                onClick = onDownloadsClick
-                            )
-
-                            PopupMenuRow(
-                                iconRes = R.drawable.ic_bookmarks_book,
-                                title = stringResource(R.string.bookmarks),
-                                iconTint = iconTint,
-                                labelColor = labelColor,
-                                testTag = "menu_bookmarks",
-                                onClick = onBookmarksClick
-                            )
-
-                            // Automation: available on the home page, search results and every website
-                            val automationContext = androidx.compose.ui.platform.LocalContext.current
-                            PopupMenuRow(
-                                iconRes = R.drawable.ic_automation_24,
-                                title = stringResource(R.string.menu_automation),
-                                iconTint = iconTint,
-                                labelColor = labelColor,
-                                testTag = "menu_automation",
-                                onClick = {
-                                    onDismiss()
-                                    automationContext.startActivity(
-                                        android.content.Intent(
-                                            automationContext,
-                                            com.onyx.browser.automation.AutomationActivity::class.java
-                                        )
-                                    )
-                                }
-                            )
-
-                            if (!isHomePage) {
-                                PopupMenuRow(
-                                    iconRes = if (isBookmarked) R.drawable.ic_bookmark_filled else R.drawable.ic_bookmark_add,
-                                    title = stringResource(
-                                        if (isBookmarked) R.string.bookmark_menu_remove
-                                        else R.string.bookmark_menu_add
-                                    ),
-                                    iconTint = if (isBookmarked) MaterialTheme.colorScheme.primary else iconTint,
-                                    labelColor = labelColor,
-                                    testTag = "menu_toggle_bookmark",
-                                    onClick = onToggleBookmark
-                                )
-                            }
-
-                            PopupMenuRow(
-                                iconRes = R.drawable.ic_tabs,
-                                title = stringResource(R.string.menu_recent_tabs),
-                                iconTint = iconTint,
-                                labelColor = labelColor,
-                                testTag = "menu_open_tabs",
-                                onClick = onOpenTabsClick
-                            )
-
-                            // ── Section 4: Page Tools (only on webpages) ──
-                            if (!isHomePage) {
-                                PopupSectionDivider(dividerColor)
-
-                                PopupMenuRow(
-                                    imageVector = Icons.Outlined.FindInPage,
-                                    title = stringResource(R.string.find_in_page),
-                                    iconTint = iconTint,
-                                    labelColor = labelColor,
-                                    testTag = "menu_find_in_page",
-                                    onClick = onFindInPageClick
-                                )
-
-                                PopupMenuRow(
-                                    iconRes = R.drawable.ic_translate,
-                                    title = stringResource(R.string.menu_translate_ellipsis),
-                                    iconTint = iconTint,
-                                    labelColor = labelColor,
-                                    testTag = "menu_translate",
-                                    trailing = {
-                                        IconButton(
-                                            onClick = onTranslateSettingsClick,
-                                            modifier = Modifier
-                                                .size(40.dp)
-                                                .testTag("menu_translate_settings")
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(R.drawable.ic_settings),
-                                                contentDescription = stringResource(R.string.select_translation_language),
-                                                tint = iconTint.copy(alpha = 0.72f),
-                                                modifier = Modifier.size(18.dp)
-                                            )
-                                        }
-                                    },
-                                    onClick = onTranslateClick
-                                )
-
-                                PopupMenuRow(
-                                    iconRes = R.drawable.ic_desktop,
-                                    title = stringResource(R.string.desktop_site),
-                                    iconTint = iconTint,
-                                    labelColor = labelColor,
-                                    testTag = "menu_desktop_site",
-                                    trailing = {
-                                        Switch(
-                                            checked = isDesktop,
-                                            onCheckedChange = onDesktopToggle,
-                                            colors = appSwitchColors(),
-                                            modifier = Modifier.scale(0.84f)
-                                        )
-                                    },
-                                    onClick = { onDesktopToggle(!isDesktop) }
-                                )
-
-                                if (isAddToHomeScreenVisible) {
-                                    PopupMenuRow(
-                                        iconRes = R.drawable.ic_add_to_home_screen,
-                                        title = stringResource(R.string.add_to_home_screen),
-                                        iconTint = iconTint,
-                                        labelColor = labelColor,
-                                        testTag = "menu_add_to_home_screen",
-                                        onClick = onAddToHomeScreenClick
-                                    )
-                                }
-
-                                PopupMenuRow(
-                                    iconRes = R.drawable.ic_terminal_outline,
-                                    title = stringResource(R.string.developer_tools),
-                                    iconTint = iconTint,
-                                    labelColor = labelColor,
-                                    testTag = "menu_developer_tools",
-                                    onClick = onDevToolsClick
-                                )
-
-                                if (isBlockElementVisible) {
-                                    PopupMenuRow(
-                                        iconRes = R.drawable.ic_block_element,
-                                        title = stringResource(R.string.block_element),
-                                        iconTint = iconTint,
-                                        labelColor = labelColor,
-                                        testTag = "menu_block_element",
-                                        onClick = onBlockElementClick
-                                    )
-                                }
-
-                                if (onCloseTabClick != null) {
-                                    PopupMenuRow(
-                                        iconRes = R.drawable.ic_close,
-                                        title = stringResource(R.string.close_tab),
-                                        iconTint = iconTint,
-                                        labelColor = labelColor,
-                                        testTag = "menu_close_tab",
-                                        onClick = onCloseTabClick
-                                    )
-                                }
-                            }
-
-                            PopupSectionDivider(dividerColor)
-
-                            // ── Section 5: Browser Settings & Default Browser ──
-                            if (isHomePage && !isDefaultBrowser) {
-                                PopupMenuRow(
-                                    iconRes = R.drawable.ic_shield_lock,
-                                    title = stringResource(R.string.set_as_default_browser),
-                                    iconTint = MaterialTheme.colorScheme.primary,
-                                    labelColor = labelColor,
-                                    testTag = "menu_set_default_browser",
-                                    onClick = onSetDefaultBrowserClick
-                                )
-                            }
-
-                            PopupMenuRow(
-                                iconRes = R.drawable.ic_settings,
-                                title = stringResource(R.string.settings),
-                                iconTint = iconTint,
-                                labelColor = labelColor,
-                                testTag = "menu_settings",
-                                onClick = onSettingsClick
-                            )
-                        }
-
-                        // Soft fade-out hint at the bottom of the scrollable region when more items exist below
-                        if (scrollState.canScrollForward) {
-                            Box(
+                    BraveMenuRow(
+                        iconRes = R.drawable.ic_translate,
+                        title = stringResource(R.string.menu_translate_ellipsis),
+                        testTag = "menu_translate",
+                        trailing = {
+                            IconButton(
+                                onClick = onTranslateSettingsClick,
                                 modifier = Modifier
-                                    .align(Alignment.BottomCenter)
-                                    .fillMaxWidth()
-                                    .height(28.dp)
-                                    .background(
-                                        Brush.verticalGradient(
-                                            colors = listOf(Color.Transparent, cardBg)
-                                        )
-                                    )
+                                    .size(36.dp)
+                                    .testTag("menu_translate_settings")
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_settings),
+                                    contentDescription = stringResource(R.string.select_translation_language),
+                                    tint = MenuIconColor.copy(alpha = 0.72f),
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        },
+                        onClick = onTranslateClick
+                    )
+
+                    BraveMenuRow(
+                        iconRes = R.drawable.ic_desktop,
+                        title = stringResource(R.string.desktop_site),
+                        testTag = "menu_desktop_site",
+                        trailing = {
+                            Switch(
+                                checked = isDesktop,
+                                onCheckedChange = onDesktopToggle,
+                                colors = appSwitchColors(),
+                                modifier = Modifier.scale(0.84f)
                             )
-                        }
-                    }
+                        },
+                        onClick = { onDesktopToggle(!isDesktop) }
+                    )
 
-                    // ── Pinned Bottom 4-Button Circular Action Bar ──
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(cardBg)
-                            .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 12.dp),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        PopupCircleActionButton(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = stringResource(R.string.menu_forward),
-                            enabled = canGoForward,
-                            backgroundColor = if (canGoForward) circleButtonBg else circleButtonDisabledBg,
-                            iconTint = iconTint,
-                            testTag = "menu_action_forward",
-                            onClick = onForwardClick
-                        )
-
-                        PopupCircleActionButton(
-                            imageVector = Icons.Outlined.Share,
-                            contentDescription = stringResource(R.string.share),
-                            enabled = true,
-                            backgroundColor = circleButtonBg,
-                            iconTint = iconTint,
-                            testTag = "menu_action_share",
-                            onClick = onShareClick
-                        )
-
-                        PopupCircleActionButton(
-                            iconRes = R.drawable.ic_download,
-                            contentDescription = stringResource(
-                                if (!isHomePage) R.string.menu_save_page else R.string.downloads
-                            ),
-                            enabled = true,
-                            backgroundColor = circleButtonBg,
-                            iconTint = iconTint,
-                            testTag = "menu_action_save_page",
-                            onClick = onSaveOrDownloadClick
-                        )
-
-                        PopupCircleActionButton(
-                            imageVector = Icons.Default.Refresh,
-                            contentDescription = stringResource(R.string.menu_reload),
-                            enabled = canReload,
-                            backgroundColor = if (canReload) circleButtonBg else circleButtonDisabledBg,
-                            iconTint = iconTint,
-                            testTag = "menu_action_reload",
-                            onClick = onReloadClick
+                    if (isAddToHomeScreenVisible) {
+                        BraveMenuRow(
+                            iconRes = R.drawable.ic_add_to_home_screen,
+                            title = stringResource(R.string.add_to_home_screen),
+                            testTag = "menu_add_to_home_screen",
+                            onClick = onAddToHomeScreenClick
                         )
                     }
+
+                    BraveMenuRow(
+                        iconRes = R.drawable.ic_terminal_outline,
+                        title = stringResource(R.string.developer_tools),
+                        testTag = "menu_developer_tools",
+                        onClick = onDevToolsClick
+                    )
+
+                    if (isBlockElementVisible) {
+                        BraveMenuRow(
+                            iconRes = R.drawable.ic_block_element,
+                            title = stringResource(R.string.block_element),
+                            testTag = "menu_block_element",
+                            onClick = onBlockElementClick
+                        )
+                    }
+
+                    if (onCloseTabClick != null) {
+                        BraveMenuRow(
+                            iconRes = R.drawable.ic_close,
+                            title = stringResource(R.string.close_tab),
+                            testTag = "menu_close_tab",
+                            onClick = onCloseTabClick
+                        )
+                    }
+                }
+
+                BraveMenuGroupDivider()
+
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_settings,
+                    title = stringResource(R.string.settings),
+                    testTag = "menu_settings",
+                    onClick = onSettingsClick
+                )
+
+                BraveMenuRow(
+                    iconRes = R.drawable.ic_menu_customise,
+                    title = stringResource(R.string.menu_customise),
+                    testTag = "menu_customise",
+                    onClick = { showUnavailable(R.string.menu_customise_unavailable) }
+                )
+
+                if (isHomePage && !isDefaultBrowser) {
+                    BraveMenuRow(
+                        iconRes = R.drawable.ic_shield_lock,
+                        title = stringResource(R.string.set_as_default_browser),
+                        iconTint = Color(0xFF434FCF),
+                        testTag = "menu_set_default_browser",
+                        onClick = onSetDefaultBrowserClick
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    BraveMenuIconAction(
+                        iconRes = R.drawable.ic_menu_forward,
+                        label = stringResource(R.string.menu_forward),
+                        enabled = canGoForward,
+                        testTag = "menu_action_forward",
+                        onClick = onForwardClick
+                    )
+                }
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    BraveMenuIconAction(
+                        iconRes = R.drawable.ic_menu_share,
+                        label = stringResource(R.string.share),
+                        enabled = !isHomePage,
+                        testTag = "menu_action_share",
+                        onClick = onShareClick
+                    )
+                }
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    BraveMenuIconAction(
+                        iconRes = R.drawable.ic_menu_offline,
+                        label = stringResource(
+                            if (!isHomePage) R.string.menu_save_page else R.string.downloads
+                        ),
+                        enabled = !isHomePage,
+                        testTag = "menu_action_save_page",
+                        onClick = onSaveOrDownloadClick
+                    )
+                }
+                Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    BraveMenuIconAction(
+                        iconRes = R.drawable.ic_menu_reload,
+                        label = stringResource(R.string.menu_reload),
+                        enabled = canReload,
+                        testTag = "menu_action_reload",
+                        onClick = onReloadClick
+                    )
                 }
             }
         }
@@ -926,32 +864,40 @@ fun BrowserFloatingMenuLayout(
 }
 
 @Composable
-private fun PopupSectionDivider(color: Color) {
-    HorizontalDivider(
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-        thickness = 1.dp,
-        color = color
-    )
+private fun BraveMenuGroupDivider() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(11.27.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+                .height(1.dp)
+                .background(MenuSeparatorColor)
+        )
+    }
 }
 
 @Composable
-private fun PopupMenuRow(
+private fun BraveMenuRow(
     title: String,
-    iconTint: Color,
-    labelColor: Color,
     testTag: String,
+    onClick: () -> Unit,
     iconRes: Int? = null,
     imageVector: ImageVector? = null,
-    trailing: (@Composable () -> Unit)? = null,
-    onClick: () -> Unit
+    iconTint: Color = MenuIconColor,
+    trailing: (@Composable () -> Unit)? = null
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .defaultMinSize(minHeight = 50.dp)
+            .height(48.dp)
             .testTag(testTag)
             .clickable(onClick = onClick)
-            .padding(start = 20.dp, end = if (trailing != null) 12.dp else 20.dp, top = 11.dp, bottom = 11.dp),
+            .padding(start = 16.dp, end = if (trailing != null) 8.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (imageVector != null) {
@@ -959,35 +905,74 @@ private fun PopupMenuRow(
                 imageVector = imageVector,
                 contentDescription = null,
                 tint = iconTint,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(24.dp)
             )
         } else if (iconRes != null) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
                 tint = iconTint,
-                modifier = Modifier.size(22.dp)
+                modifier = Modifier.size(24.dp)
             )
         }
 
-        Spacer(modifier = Modifier.width(18.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
         Text(
             text = title,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontSize = 15.5.sp,
-                fontWeight = FontWeight.Medium,
-                letterSpacing = 0.sp
-            ),
-            color = labelColor,
+            color = MenuLabelColor,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Normal,
+            letterSpacing = 0.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier
+                .weight(1f)
+                .offset(y = 0.75.dp)
         )
 
         if (trailing != null) {
             Spacer(modifier = Modifier.width(8.dp))
             trailing()
+        }
+    }
+}
+
+@Composable
+private fun BraveMenuIconAction(
+    iconRes: Int,
+    label: String,
+    enabled: Boolean,
+    testTag: String,
+    onClick: () -> Unit
+) {
+    val background = if (enabled) MenuFooterBgEnabledColor else MenuFooterBgDisabledColor
+    val tint = if (enabled) MenuFooterIconEnabledColor else MenuFooterIconDisabledColor
+    Box(
+        modifier = Modifier
+            .size(48.dp)
+            .semantics { contentDescription = label }
+            .testTag(testTag)
+            .clickable(
+                enabled = enabled,
+                role = Role.Button,
+                onClick = onClick
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(background),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.size(24.dp)
+            )
         }
     }
 }

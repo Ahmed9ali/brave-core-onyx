@@ -688,8 +688,7 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = android.graphics.Color.TRANSPARENT
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)
-        val isNightMode = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        insetsController.isAppearanceLightStatusBars = !isNightMode
+        insetsController.isAppearanceLightStatusBars = true
         
         preferences = BrowserPreferences.getInstance(this)
         preferences.applyTheme()
@@ -799,7 +798,7 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
             binding.statusBarSpace.visibility = if (statusBarHeight > 0) View.VISIBLE else View.GONE
 
             val baseBottomPaddingPx = (8 * resources.displayMetrics.density).toInt()
-            val topPaddingPx = (6 * resources.displayMetrics.density).toInt()
+            val topPaddingPx = (8 * resources.displayMetrics.density).toInt()
             val isBottom = preferences.isAddressBarAtBottom && binding.homeLayout.root.visibility != View.VISIBLE
 
             if (isBottom) {
@@ -1131,6 +1130,20 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         // SSL Lock Icon: opens per-site adblock controls (Brave Shields panel)
         binding.ivSslLock.setOnClickListener {
             showSiteShieldDialog()
+        }
+
+        binding.btnBraveShield.setOnClickListener {
+            showSiteShieldDialog()
+        }
+
+        binding.btnRewardsBat.setOnClickListener {
+            showMenuBottomSheet()
+        }
+
+        binding.ivHomeLion.setOnClickListener {
+            if (!searchController.isSearchMode) {
+                searchController.enterSearchMode()
+            }
         }
 
         // Address Bar Focus & Search Mode

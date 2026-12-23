@@ -277,10 +277,24 @@ class HomeScreenController(
         val searching = binding.searchOverlay.visibility == View.VISIBLE ||
             binding.btnSearchBack.visibility == View.VISIBLE
         val showBottom = !searching
+        val isHome = binding.homeLayout.root.visibility == View.VISIBLE
+        val showHomeChrome = isHome && !searching
 
         val bottomVis = if (showBottom) View.VISIBLE else View.GONE
         if (binding.homeBottomBar.visibility != bottomVis) {
             binding.homeBottomBar.visibility = bottomVis
+        }
+        if (binding.ivHomeLion.visibility != if (showHomeChrome) View.VISIBLE else View.GONE) {
+            binding.ivHomeLion.visibility = if (showHomeChrome) View.VISIBLE else View.GONE
+        }
+        if (binding.btnSearchEngine.visibility != if (showHomeChrome) View.GONE else View.VISIBLE) {
+            binding.btnSearchEngine.visibility = if (showHomeChrome) View.GONE else View.VISIBLE
+        }
+        if (binding.btnBraveShield.visibility != if (searching) View.GONE else View.VISIBLE) {
+            binding.btnBraveShield.visibility = if (searching) View.GONE else View.VISIBLE
+        }
+        if (binding.btnRewardsBat.visibility != if (searching) View.GONE else View.VISIBLE) {
+            binding.btnRewardsBat.visibility = if (searching) View.GONE else View.VISIBLE
         }
         syncBottomBookmarkState()
 

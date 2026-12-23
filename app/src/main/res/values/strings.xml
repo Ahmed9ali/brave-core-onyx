@@ -3,7 +3,7 @@
 
     <!-- Toolbar & Search -->
     <string name="search">Search</string>
-    <string name="search_or_type_url">Search or type URL</string>
+    <string name="search_or_type_url">Search Google or type URL</string>
     <string name="clear_search">Clear search</string>
     <string name="voice_search">Voice search</string>
     <string name="home">Home</string>
@@ -838,7 +838,6 @@
     <string name="userscripts_notification_channel_desc">Alerts and messages posted by active userscripts</string>
     <string name="home_privacy_stats">Privacy Stats</string>
     <string name="home_hide_stats">Hide privacy stats</string>
-    <string name="home_add_new">Add new</string>
     <string name="home_photo_by">Photo by\u0020</string>
     <string name="home_photo_credit_warby">William Warby</string>
     <string name="home_stat_trackers_ads_blocked">Trackers &amp; Ads\nBlocked</string>
@@ -849,6 +848,12 @@
     <string name="menu_add_tab_to_group">Add tab to group</string>
     <string name="menu_manage_tab_group">Change tab group</string>
     <string name="menu_site_controls">Site controls</string>
+    <string name="menu_wallet">Wallet</string>
+    <string name="menu_brave_vpn">Brave VPN</string>
+    <string name="menu_customise">Customise menu</string>
+    <string name="menu_wallet_unavailable">Wallet is not available yet</string>
+    <string name="menu_brave_vpn_unavailable">Brave VPN is not available yet</string>
+    <string name="menu_customise_unavailable">Menu customisation is coming soon</string>
     <string name="menu_recent_tabs">Open tabs</string>
     <string name="menu_translate_ellipsis">Translate…</string>
     <string name="menu_forward">Forward</string>
