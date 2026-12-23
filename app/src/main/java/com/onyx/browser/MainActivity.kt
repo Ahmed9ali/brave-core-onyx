@@ -1102,10 +1102,15 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         updateHomeButtonAppearance()
         binding.btnHome.setOnClickListener {
             val currentTab = tabManager.activeTab.value
+            val activeWebView = tabManager.getActiveWebView()
+            val isOnHome = binding.homeLayout.root.visibility == View.VISIBLE
             if (isLocalFileView(currentTab)) {
                 onBackPressedDispatcher.onBackPressed()
+            } else if (!isOnHome && activeWebView?.canGoBack() == true) {
+                val steps = findPreviousValidHistoryStep(activeWebView)
+                if (steps != null) activeWebView.goBackOrForward(steps) else activeWebView.goBack()
             } else if (preferences.isHomeReplacedWithRefresh) {
-                tabManager.getActiveWebView()?.reload()
+                activeWebView?.reload()
             } else if (currentTab != null && currentTab.url.isNotBlank() && !currentTab.url.startsWith("about:blank", ignoreCase = true)) {
                 val newTab = tabManager.createNewTab(url = "", isIncognito = currentTab.isIncognito)
                 displayTab(newTab)
@@ -2329,8 +2334,11 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         val isLocalDoc = isLocalFileView(currentTab) ||
                 LocalFileLoader.isLocalFile(this, effectiveUrl) ||
                 LocalFileLoader.isPreviewUrl(effectiveUrl)
+        val activeWebView = tabManager.getActiveWebView()
+        val isOnHome = binding.homeLayout.root.visibility == View.VISIBLE
+        val canGoBackOnPage = !isOnHome && !isLocalDoc && activeWebView?.canGoBack() == true
 
-        if (isLocalDoc) {
+        if (isLocalDoc || canGoBackOnPage) {
             binding.btnHome.setImageResource(R.drawable.ic_arrow_back)
             binding.btnHome.contentDescription = getString(R.string.back)
         } else if (preferences.isHomeReplacedWithRefresh) {
@@ -2339,6 +2347,9 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         } else {
             binding.btnHome.setImageResource(R.drawable.ic_home)
             binding.btnHome.contentDescription = getString(R.string.home)
+        }
+        if (::homeScreenController.isInitialized) {
+            homeScreenController.syncHomeBars()
         }
     }
 

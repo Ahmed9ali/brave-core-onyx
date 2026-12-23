@@ -279,6 +279,10 @@ class HomeScreenController(
         val showBottom = !searching
         val isHome = binding.homeLayout.root.visibility == View.VISIBLE
         val showHomeChrome = isHome && !searching
+        val canGoBackOnPage = !isHome && !searching &&
+            (activity.tabManager.getActiveWebView()?.canGoBack() == true) &&
+            !activity.isLocalFileView(activity.tabManager.activeTab.value)
+        val showBackButton = canGoBackOnPage || searching
 
         val bottomVis = if (showBottom) View.VISIBLE else View.GONE
         if (binding.homeBottomBar.visibility != bottomVis) {
@@ -298,21 +302,22 @@ class HomeScreenController(
         }
         syncBottomBookmarkState()
 
-        if (searching) {
+        if (showBackButton) {
             if (binding.flNavAction.visibility != View.VISIBLE) binding.flNavAction.visibility = View.VISIBLE
-            if (binding.btnHome.visibility != View.GONE) binding.btnHome.visibility = View.GONE
-            if (binding.btnSearchBack.visibility != View.VISIBLE) binding.btnSearchBack.visibility = View.VISIBLE
-            if (binding.llTopActions.visibility != View.GONE) binding.llTopActions.visibility = View.GONE
-            if (binding.btnTabSwitcher.visibility != View.GONE) binding.btnTabSwitcher.visibility = View.GONE
-            if (binding.btnMenu.visibility != View.GONE) binding.btnMenu.visibility = View.GONE
+            if (binding.btnHome.visibility != if (canGoBackOnPage) View.VISIBLE else View.GONE) {
+                binding.btnHome.visibility = if (canGoBackOnPage) View.VISIBLE else View.GONE
+            }
+            if (binding.btnSearchBack.visibility != if (searching) View.VISIBLE else View.GONE) {
+                binding.btnSearchBack.visibility = if (searching) View.VISIBLE else View.GONE
+            }
         } else {
             if (binding.flNavAction.visibility != View.GONE) binding.flNavAction.visibility = View.GONE
             if (binding.btnHome.visibility != View.GONE) binding.btnHome.visibility = View.GONE
             if (binding.btnSearchBack.visibility != View.GONE) binding.btnSearchBack.visibility = View.GONE
-            if (binding.llTopActions.visibility != View.GONE) binding.llTopActions.visibility = View.GONE
-            if (binding.btnTabSwitcher.visibility != View.GONE) binding.btnTabSwitcher.visibility = View.GONE
-            if (binding.btnMenu.visibility != View.GONE) binding.btnMenu.visibility = View.GONE
         }
+        if (binding.llTopActions.visibility != View.GONE) binding.llTopActions.visibility = View.GONE
+        if (binding.btnTabSwitcher.visibility != View.GONE) binding.btnTabSwitcher.visibility = View.GONE
+        if (binding.btnMenu.visibility != View.GONE) binding.btnMenu.visibility = View.GONE
     }
 
     /** Brave-style "Privacy Stats" card: trackers & ads blocked, estimated data and time saved. */
