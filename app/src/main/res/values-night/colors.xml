@@ -81,5 +81,11 @@
     <color name="home_wallpaper_center">#10204A</color>
     <color name="home_wallpaper_end">#0B1226</color>
     <color name="bottom_nav_bg">#1C1C1E</color>
+    <color name="search_page_bg">#121214</color>
+    <color name="search_page_field_bg">#1C1C1E</color>
+    <color name="search_page_card_bg">#1C1C1E</color>
+    <color name="search_page_text_primary">#F2F2F7</color>
+    <color name="search_page_text_secondary">#A1A1A6</color>
+    <color name="search_page_divider">#2C2C2E</color>
 </resources>
 

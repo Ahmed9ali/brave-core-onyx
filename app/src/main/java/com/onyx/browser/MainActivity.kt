@@ -1201,6 +1201,7 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
             ) {
                 val input = binding.etUrl.text?.toString()?.trim() ?: ""
                 if (input.isNotEmpty()) {
+                    searchController.recordSearchQuery(input)
                     performSearchOrLoad(input)
                     hideSoftKeyboard()
                     binding.etUrl.clearFocus()

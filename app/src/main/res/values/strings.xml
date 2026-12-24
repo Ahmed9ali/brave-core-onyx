@@ -956,6 +956,17 @@
     <string name="automation_group_name_label">Group name (e.g. Signups)</string>
     <string name="automation_save">Save</string>
     <string name="menu_automation">Automation</string>
+    <string name="search_recent_searches">Recent searches</string>
+    <string name="search_trending_searches">Trending searches</string>
+    <string name="search_link_that_you_copied">Link that you copied</string>
+    <string name="search_text_that_you_copied">Text that you copied</string>
+    <string name="search_share_link">Share link</string>
+    <string name="search_copy_link">Copy link</string>
+    <string name="search_edit_url">Edit URL</string>
+    <string name="search_refine">Refine</string>
+    <string name="search_show_clipboard_contents">Show clipboard contents</string>
+    <string name="search_hide_clipboard_contents">Hide clipboard contents</string>
+    <string name="search_clear_query">Clear</string>
 </resources>
 
 

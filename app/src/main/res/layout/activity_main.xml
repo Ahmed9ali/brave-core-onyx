@@ -761,9 +761,8 @@
         android:id="@+id/searchOverlay"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="?android:attr/windowBackground"
+        android:background="@color/search_page_bg"
         android:clickable="true"
-        android:elevation="8dp"
         android:focusable="true"
         android:orientation="vertical"
         android:visibility="gone"
@@ -772,141 +771,10 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/topBarDivider">
 
-        <!-- Current Webpage Action Card (Share, Copy, Edit) -->
-        <!-- Current Webpage Action Card (Matching sample.png: Single-row pill with Favicon, Title, URL, Share, Copy, Edit) -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardCurrentPage"
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/searchOverlayContent"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="12dp"
-            android:layout_marginBottom="6dp"
-            app:cardBackgroundColor="?attr/colorSurfaceVariant"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="0dp"
-            app:strokeColor="?attr/colorOutline"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="12dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="6dp"
-                android:paddingBottom="8dp">
-
-                <!-- Webpage Info (Favicon + Title + URL) -->
-                <LinearLayout
-                    android:id="@+id/containerPageInfo"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="?attr/selectableItemBackground"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingEnd="4dp">
-
-                    <androidx.appcompat.widget.AppCompatImageView
-                        android:id="@+id/ivCurrentPageFavicon"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginEnd="12dp"
-                        android:contentDescription="Webpage"
-                        android:scaleType="fitCenter"
-                        app:srcCompat="@drawable/ic_web" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvCurrentPageTitle"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:ellipsize="end"
-                            android:maxLines="1"
-                            android:textColor="?android:attr/textColorPrimary"
-                            android:textSize="15sp"
-                            android:textStyle="bold"
-                            tools:text="Facebook" />
-
-                        <TextView
-                            android:id="@+id/tvCurrentPageUrl"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="1dp"
-                            android:ellipsize="end"
-                            android:maxLines="1"
-                            android:textColor="?android:attr/textColorSecondary"
-                            android:textSize="13sp"
-                            tools:text="facebook.com/reel/1100..." />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- Inline Action Buttons: Share, Copy, Edit -->
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <!-- Share -->
-                    <androidx.appcompat.widget.AppCompatImageButton
-                        android:id="@+id/btnCurrentPageShare"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/share"
-                        android:padding="9dp"
-                        android:scaleType="fitCenter"
-                        app:srcCompat="@drawable/ic_share"
-                        app:tint="?android:attr/textColorPrimary" />
-
-                    <!-- Copy -->
-                    <androidx.appcompat.widget.AppCompatImageButton
-                        android:id="@+id/btnCurrentPageCopy"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/copy"
-                        android:padding="9dp"
-                        android:scaleType="fitCenter"
-                        app:srcCompat="@drawable/ic_copy"
-                        app:tint="?android:attr/textColorPrimary" />
-
-                    <!-- Edit -->
-                    <androidx.appcompat.widget.AppCompatImageButton
-                        android:id="@+id/btnCurrentPageEdit"
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="@string/edit"
-                        android:padding="9dp"
-                        android:scaleType="fitCenter"
-                        app:srcCompat="@drawable/ic_edit"
-                        app:tint="?android:attr/textColorPrimary" />
-
-                </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Real-time Search Suggestions List -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvSearchSuggestions"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:overScrollMode="never"
-            android:paddingTop="2dp"
-            android:paddingBottom="16dp" />
+            android:layout_height="match_parent" />
 
     </LinearLayout>
 
