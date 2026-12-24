@@ -103,5 +103,6 @@
     <color name="home_wallpaper_start">#DCE6F7</color>
     <color name="home_wallpaper_center">#E9EFFA</color>
     <color name="home_wallpaper_end">#F5F7FC</color>
+    <color name="bottom_nav_bg">#FFFFFF</color>
 </resources>
 

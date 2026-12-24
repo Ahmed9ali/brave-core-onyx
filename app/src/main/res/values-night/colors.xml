@@ -80,5 +80,6 @@
     <color name="home_wallpaper_start">#070B1A</color>
     <color name="home_wallpaper_center">#10204A</color>
     <color name="home_wallpaper_end">#0B1226</color>
+    <color name="bottom_nav_bg">#1C1C1E</color>
 </resources>
 
