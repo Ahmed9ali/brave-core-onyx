@@ -330,9 +330,8 @@ class SearchController(
         (activity as? com.onyx.browser.MainActivity)?.showToolbar(animated = false)
 
         // 1. Transform top toolbar into search mode & hide home bottom bar
-        binding.flNavAction.visibility = View.VISIBLE
+        binding.flNavAction.visibility = View.GONE
         binding.btnHome.visibility = View.GONE
-        binding.btnSearchBack.visibility = View.VISIBLE
         binding.llTopActions.visibility = View.GONE
         binding.btnTabSwitcher.visibility = View.GONE
         binding.btnMenu.visibility = View.GONE
@@ -388,7 +387,6 @@ class SearchController(
         suggestionJob?.cancel()
 
         // 1. Restore top search bar (without Home, Tabs, 3-Dots) and show bottom navigation bar
-        binding.btnSearchBack.visibility = View.GONE
         binding.flNavAction.visibility = View.GONE
         binding.btnHome.visibility = View.GONE
         binding.llTopActions.visibility = View.GONE

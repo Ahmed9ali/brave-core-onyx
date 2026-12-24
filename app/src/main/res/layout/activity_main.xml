@@ -88,16 +88,6 @@
                     app:srcCompat="@drawable/ic_home"
                     app:tint="?attr/colorControlNormal" />
 
-                <androidx.appcompat.widget.AppCompatImageButton
-                    android:id="@+id/btnSearchBack"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Back"
-                    android:padding="6dp"
-                    android:visibility="gone"
-                    app:srcCompat="@drawable/ic_arrow_back"
-                    app:tint="?attr/colorControlNormal" />
             </FrameLayout>
 
             <!-- 2. Home / Brave Lion and Search Engine Selector Icon -->
@@ -110,17 +100,6 @@
                 android:contentDescription="@string/home"
                 app:srcCompat="@drawable/ic_brave_lion" />
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/btnSearchEngine"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:layout_marginStart="6dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/switch_search_engine"
-                android:padding="1dp"
-                android:visibility="gone"
-                app:srcCompat="@drawable/ic_engine_google" />
-
             <!-- 3. Address / Search Bar Inner Area -->
             <LinearLayout
                 android:id="@+id/searchBarContainer"
@@ -130,7 +109,8 @@
                 android:layout_marginEnd="0dp"
                 android:layout_weight="1"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingStart="8dp">
 
                 <!-- Incognito Badge Indicator -->
                 <androidx.appcompat.widget.AppCompatImageView
@@ -143,18 +123,18 @@
                     app:srcCompat="@drawable/ic_incognito"
                     app:tint="?attr/colorControlNormal" />
 
-                <!-- SSL Lock Icon (Tapping opens Site Shields) -->
+                <!-- Site Controls Icon (replaces SSL lock; styled like BraveReplica) -->
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/ivSslLock"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:layout_marginEnd="4dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:focusable="true"
-                    android:padding="3dp"
-                    android:contentDescription="SSL Lock &amp; Site Shields"
-                    app:srcCompat="@drawable/ic_lock"
+                    android:padding="2dp"
+                    android:contentDescription="@string/menu_site_controls"
+                    app:srcCompat="@drawable/ic_site_controls"
                     app:tint="?attr/colorControlNormal" />
 
                 <!-- Address / Search EditText -->
@@ -201,7 +181,7 @@
                     android:contentDescription="@string/qr_scan"
                     android:padding="5dp"
                     android:visibility="gone"
-                    app:srcCompat="@drawable/ic_qr_code"
+                    app:srcCompat="@drawable/ic_search_qr_code"
                     app:tint="?attr/colorControlNormal" />
 
                 <!-- Voice Search Button (Mic) -->
@@ -215,21 +195,9 @@
                     android:contentDescription="@string/voice_search"
                     android:padding="3dp"
                     android:visibility="gone"
-                    app:srcCompat="@drawable/ic_mic"
+                    app:srcCompat="@drawable/ic_search_microphone"
                     app:tint="?attr/colorControlNormal" />
 
-                <!-- Automation (robot) button: opens the automation HUD on the current page -->
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/btnAutomation"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:layout_marginStart="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/menu_automation"
-                    android:padding="4dp"
-                    android:visibility="gone"
-                    app:srcCompat="@drawable/ic_automation_24"
-                    app:tint="?attr/colorControlNormal" />
             </LinearLayout>
 
             <!-- Brave Shields -->
@@ -251,23 +219,25 @@
                     app:srcCompat="@drawable/ic_brave_shield" />
             </FrameLayout>
 
-            <!-- Brave Rewards -->
+            <!-- Automation (replaces the old BAT slot) -->
             <FrameLayout
-                android:id="@+id/btnRewardsBat"
+                android:id="@+id/btnAutomation"
                 android:layout_width="45dp"
                 android:layout_height="match_parent"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
-                android:contentDescription="@string/menu"
-                android:focusable="true">
+                android:contentDescription="@string/menu_automation"
+                android:focusable="true"
+                android:visibility="gone">
 
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/ivRewardsBat"
+                    android:id="@+id/ivAutomation"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:contentDescription="@null"
-                    app:srcCompat="@drawable/ic_bat" />
+                    app:srcCompat="@drawable/ic_menu_automation"
+                    app:tint="?attr/colorControlNormal" />
             </FrameLayout>
 
             <LinearLayout

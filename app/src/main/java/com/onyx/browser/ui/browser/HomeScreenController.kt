@@ -274,15 +274,14 @@ class HomeScreenController(
             return
         }
 
-        val searching = binding.searchOverlay.visibility == View.VISIBLE ||
-            binding.btnSearchBack.visibility == View.VISIBLE
+        val searching = binding.searchOverlay.visibility == View.VISIBLE
         val showBottom = !searching
         val isHome = binding.homeLayout.root.visibility == View.VISIBLE
         val showHomeChrome = isHome && !searching
         val canGoBackOnPage = !isHome && !searching &&
             (activity.tabManager.getActiveWebView()?.canGoBack() == true) &&
             !activity.isLocalFileView(activity.tabManager.activeTab.value)
-        val showBackButton = canGoBackOnPage || searching
+        val showBackButton = canGoBackOnPage
 
         val bottomVis = if (showBottom) View.VISIBLE else View.GONE
         if (binding.homeBottomBar.visibility != bottomVis) {
@@ -291,14 +290,8 @@ class HomeScreenController(
         if (binding.ivHomeLion.visibility != if (showHomeChrome) View.VISIBLE else View.GONE) {
             binding.ivHomeLion.visibility = if (showHomeChrome) View.VISIBLE else View.GONE
         }
-        if (binding.btnSearchEngine.visibility != if (showHomeChrome) View.GONE else View.VISIBLE) {
-            binding.btnSearchEngine.visibility = if (showHomeChrome) View.GONE else View.VISIBLE
-        }
         if (binding.btnBraveShield.visibility != if (searching) View.GONE else View.VISIBLE) {
             binding.btnBraveShield.visibility = if (searching) View.GONE else View.VISIBLE
-        }
-        if (binding.btnRewardsBat.visibility != if (searching) View.GONE else View.VISIBLE) {
-            binding.btnRewardsBat.visibility = if (searching) View.GONE else View.VISIBLE
         }
         syncBottomBookmarkState()
 
@@ -307,13 +300,9 @@ class HomeScreenController(
             if (binding.btnHome.visibility != if (canGoBackOnPage) View.VISIBLE else View.GONE) {
                 binding.btnHome.visibility = if (canGoBackOnPage) View.VISIBLE else View.GONE
             }
-            if (binding.btnSearchBack.visibility != if (searching) View.VISIBLE else View.GONE) {
-                binding.btnSearchBack.visibility = if (searching) View.VISIBLE else View.GONE
-            }
         } else {
             if (binding.flNavAction.visibility != View.GONE) binding.flNavAction.visibility = View.GONE
             if (binding.btnHome.visibility != View.GONE) binding.btnHome.visibility = View.GONE
-            if (binding.btnSearchBack.visibility != View.GONE) binding.btnSearchBack.visibility = View.GONE
         }
         if (binding.llTopActions.visibility != View.GONE) binding.llTopActions.visibility = View.GONE
         if (binding.btnTabSwitcher.visibility != View.GONE) binding.btnTabSwitcher.visibility = View.GONE

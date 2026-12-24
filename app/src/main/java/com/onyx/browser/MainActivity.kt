@@ -26,6 +26,7 @@ import android.os.Build
 import android.os.Bundle
 import android.speech.RecognizerIntent
 import android.util.Rational
+import android.util.TypedValue
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -77,8 +78,6 @@ import com.onyx.browser.ui.bookmarks.BookmarksActivity
 import com.onyx.browser.ui.browser.*
 import com.onyx.browser.ui.viewmodel.BrowserViewModel
 import com.onyx.browser.ui.common.SearchEnginePickerBottomSheet
-import com.onyx.browser.ui.common.SearchEnginePopupMenu
-import com.onyx.browser.ui.common.SearchEngineIconHelper
 import com.onyx.browser.ui.downloads.DownloadsActivity
 import com.onyx.browser.ui.history.HistoryActivity
 import com.onyx.browser.ui.home.EditShortcutDialog
@@ -1074,30 +1073,6 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
     }
 
     private fun setupTopToolbar() {
-        // Back Button in Search Mode (returns to page or homepage)
-        binding.btnSearchBack.setOnClickListener {
-            searchController.exitSearchMode()
-        }
-
-        // Search Engine Icon
-        updateSearchEngineIcon()
-        binding.btnSearchEngine.setOnClickListener {
-            val popup = SearchEnginePopupMenu(
-                context = this,
-                currentEngine = preferences.searchEngine,
-                onEngineSelected = { engine ->
-                    preferences.searchEngine = engine
-                    updateSearchEngineIcon()
-                    com.onyx.browser.ui.widget.SearchWidgetProvider.updateAllWidgets(this)
-                    val currentQuery = binding.etUrl.text?.toString()?.trim() ?: ""
-                    if (searchController.isSearchMode && currentQuery.isNotEmpty()) {
-                        searchController.fetchSearchSuggestions(currentQuery)
-                    }
-                }
-            )
-            popup.show(binding.btnSearchEngine)
-        }
-
         // Home / Refresh / Back Button
         updateHomeButtonAppearance()
         binding.btnHome.setOnClickListener {
@@ -1141,10 +1116,6 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
 
         binding.btnBraveShield.setOnClickListener {
             showSiteShieldDialog()
-        }
-
-        binding.btnRewardsBat.setOnClickListener {
-            showMenuBottomSheet()
         }
 
         binding.ivHomeLion.setOnClickListener {
@@ -1577,6 +1548,7 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         }
         binding.etUrl.setText("")
         binding.ivSslLock.visibility = View.GONE
+        binding.btnAutomation.visibility = View.GONE
         binding.progressBar.visibility = View.GONE
         binding.swipeRefreshLayout.isEnabled = false
         updateHomeButtonAppearance()
@@ -2325,10 +2297,6 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         }
     }
 
-    private fun updateSearchEngineIcon() {
-        SearchEngineIconHelper.loadSearchEngineIcon(this, binding.btnSearchEngine, preferences.searchEngine)
-    }
-
     fun updateHomeButtonAppearance(displayUrl: String = "") {
         val currentTab = tabManager.activeTab.value
         val effectiveUrl = displayUrl.ifBlank { currentTab?.url ?: "" }
@@ -2355,9 +2323,15 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
     }
 
     private fun updateTabBadgeCount() {
-        val count = tabManager.getOpenTabCount().toString()
-        binding.tvTabCount.text = count
-        binding.tvBottomTabCount.text = count
+        val totalTabs = tabManager.normalTabs.value.size + tabManager.incognitoTabs.value.size
+        val count = totalTabs.coerceAtLeast(1)
+        val label = if (count > 99) "99+" else count.toString()
+        binding.tvTabCount.text = label
+        binding.tvBottomTabCount.text = label
+        binding.tvBottomTabCount.setTextSize(
+            TypedValue.COMPLEX_UNIT_SP,
+            if (count > 99) 7f else 10f
+        )
     }
 
     fun checkNotificationPermissionForDownloads() {
@@ -3208,8 +3182,7 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
             return
         }
 
-        // 2. Sync search engine, address bar position & update home widgets
-        updateSearchEngineIcon()
+        // 2. Sync address bar position & update home widgets
         updateHomeButtonAppearance()
         val currentAddressBarAtBottom = preferences.isAddressBarAtBottom && binding.homeLayout.root.visibility != View.VISIBLE
         if (lastAddressBarAtBottom != null && lastAddressBarAtBottom != currentAddressBarAtBottom) {
