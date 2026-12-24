@@ -20,6 +20,7 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.biometric.BiometricPrompt
 import androidx.compose.animation.*
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.Spring
@@ -84,9 +85,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
@@ -113,10 +116,17 @@ import com.onyx.browser.ui.home.rememberFavicon
 import com.onyx.browser.web.LocalFileLoader
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.window.PopupProperties
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.fragment.app.DialogFragment
@@ -149,6 +159,13 @@ private val BraveTabText = Color(0xFF1C1C1D)
 private val BraveTabSecondary = Color(0xFF47454F)
 private val BraveTabAccent = Color(0xFF434FCF)
 private val BraveTabMenuTint = Color(0xFF47454F)
+
+private data class TabSwitcherMenuItem(
+    val label: String,
+    val iconRes: Int,
+    val onClick: () -> Unit,
+    val enabled: Boolean = true
+)
 
 class TabSwitcherBottomSheet @JvmOverloads constructor(
     tabManager: TabCoordinator? = TabCoordinator.activeInstance,
@@ -497,6 +514,14 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             overflowMenuExpanded = false
                             if (!isDismissing) showClearBrowsingDataDialog()
                         },
+                        onSettingsClick = {
+                            overflowMenuExpanded = false
+                            if (!isDismissing) {
+                                startActivity(Intent(context, com.onyx.browser.ui.settings.SettingsActivity::class.java))
+                                isDismissing = true
+                                dismissAllowingStateLoss()
+                            }
+                        },
                         onGroupSelectedTabs = {
                             if (selectedTabIds.isNotEmpty()) {
                                 preselectedTabIdsForNewGroup = selectedTabIds.toList()
@@ -541,7 +566,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 0.dp)
+                                    .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 0.dp)
                                     .height(48.dp),
                                 contentAlignment = Alignment.Center
                             ) {
@@ -2035,7 +2060,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                         painter = painterResource(R.drawable.ic_incognito),
                         contentDescription = stringResource(R.string.incognito_mode),
                         tint = textColor,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                     if (incognitoCount > 0 && !incognitoSelected) {
                         Box(
@@ -2084,7 +2109,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             tonalElevation = 0.dp,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 0.dp)
+                .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 0.dp)
                 .height(40.dp)
                 .testTag("tab_switcher_search_bar")
         ) {
@@ -2874,6 +2899,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         onArchivedTabsClick: () -> Unit,
         onCloseAllTabsClick: () -> Unit,
         onClearBrowsingDataClick: () -> Unit,
+        onSettingsClick: () -> Unit,
         onGroupSelectedTabs: () -> Unit,
         onCloseSelectedTabs: () -> Unit
     ) {
@@ -2949,201 +2975,164 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                 }
 
                 // Bottom-Right 3-dot Overflow Menu (matches reference)
-                Box(modifier = Modifier.align(Alignment.CenterEnd)) {
-                    Box(
-                        modifier = Modifier
-                            .size(width = 56.dp, height = 48.dp)
-                            .testTag("tab_switcher_overflow_button")
-                            .clickable(onClick = onOverflowClick),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_more_vert),
-                            contentDescription = "More options",
-                            tint = textColor,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    }
-
-                    DropdownMenu(
-                        expanded = overflowMenuExpanded,
-                        onDismissRequest = onDismissOverflow,
-                        modifier = Modifier.width(236.dp),
-                        shape = RoundedCornerShape(18.dp),
-                        containerColor = if (isDark) Color(0xFF2C2C30) else MaterialTheme.colorScheme.surface,
-                        tonalElevation = 0.dp,
-                        shadowElevation = 14.dp,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
-                    ) {
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = stringResource(R.string.new_tab),
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = Icons.Default.Add,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(20.dp),
-                                    tint = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-                            modifier = Modifier.height(46.dp),
-                            onClick = onNewNormalTabMenuClick
-                        )
-
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = stringResource(R.string.new_incognito_tab),
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_incognito),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(20.dp),
-                                    tint = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-                            modifier = Modifier.height(46.dp),
-                            onClick = onNewIncognitoTabMenuClick
-                        )
-
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = stringResource(R.string.new_tab_group),
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = Icons.Outlined.DashboardCustomize,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(20.dp),
-                                    tint = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-                            modifier = Modifier.height(46.dp),
-                            onClick = onNewTabGroupClick
-                        )
-
-                        if (hasTabs) {
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text = "Select tabs",
-                                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Edit,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(20.dp),
-                                        tint = MaterialTheme.colorScheme.onSurface
-                                    )
-                                },
-                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-                                modifier = Modifier.height(46.dp),
-                                onClick = onSelectTabsClick
-                            )
-                        }
-
-                        if (!isViewingIncognito) {
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text = if (archivedCount > 0) "Archived Tabs ($archivedCount)" else stringResource(R.string.archived_tabs),
-                                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Archive,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(20.dp),
-                                        tint = MaterialTheme.colorScheme.onSurface
-                                    )
-                                },
-                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-                                modifier = Modifier.height(46.dp),
-                                onClick = onArchivedTabsClick
-                            )
-                        }
-
-                        HorizontalDivider(
-                            modifier = Modifier.padding(vertical = 4.dp),
-                            thickness = 1.dp,
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
-                        )
-
-                        val closeAllColor = if (hasTabs) {
-                            MaterialTheme.colorScheme.onSurface
-                        } else {
-                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                        }
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = if (isViewingIncognito) {
-                                        stringResource(R.string.close_all_incognito_tabs)
-                                    } else {
-                                        stringResource(R.string.close_all_tabs)
-                                    },
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                                    color = closeAllColor
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_tab_close),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(20.dp),
-                                    tint = closeAllColor
-                                )
-                            },
-                            enabled = hasTabs,
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-                            modifier = Modifier.height(46.dp),
-                            onClick = onCloseAllTabsClick
-                        )
-
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = stringResource(R.string.delete_browsing_data),
-                                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_shred_data),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(20.dp),
-                                    tint = MaterialTheme.colorScheme.onSurface
-                                )
-                            },
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
-                            modifier = Modifier.height(46.dp),
-                            onClick = onClearBrowsingDataClick
-                        )
-                    }
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .size(width = 56.dp, height = 48.dp)
+                        .testTag("tab_switcher_overflow_button")
+                        .clickable(onClick = onOverflowClick),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_more_vert),
+                        contentDescription = "More options",
+                        tint = textColor,
+                        modifier = Modifier.size(24.dp)
+                    )
                 }
             }
+        }
+
+        if (overflowMenuExpanded) {
+            val menuContainerColor = if (isDark) Color(0xFF2C2C30) else Color.White
+            val menuTextColor = if (isDark) Color(0xFFE8EAED) else BraveTabText
+            val menuIconTint = if (isDark) Color(0xFFB8B9BF) else BraveTabMenuTint
+            val menuItems = buildList {
+                add(TabSwitcherMenuItem("New tab", R.drawable.ic_add, onNewNormalTabMenuClick))
+                add(TabSwitcherMenuItem("New Private tab", R.drawable.ic_incognito, onNewIncognitoTabMenuClick))
+                add(TabSwitcherMenuItem("New tab group", R.drawable.brave_menu_group, onNewTabGroupClick))
+                add(
+                    TabSwitcherMenuItem(
+                        "Close all tabs",
+                        R.drawable.brave_menu_close,
+                        onCloseAllTabsClick,
+                        enabled = hasTabs
+                    )
+                )
+                if (hasTabs) {
+                    add(TabSwitcherMenuItem("Select tabs", R.drawable.brave_menu_select, onSelectTabsClick))
+                }
+                if (!isViewingIncognito && archivedCount > 0) {
+                    add(
+                        TabSwitcherMenuItem(
+                            "Archived Tabs ($archivedCount)",
+                            R.drawable.brave_menu_archive,
+                            onArchivedTabsClick
+                        )
+                    )
+                }
+                add(TabSwitcherMenuItem("Delete browsing data", R.drawable.brave_menu_delete, onClearBrowsingDataClick))
+                add(TabSwitcherMenuItem("Settings", R.drawable.brave_menu_settings, onSettingsClick))
+            }
+            BottomAnchoredSwitcherMenu(
+                items = menuItems,
+                containerColor = menuContainerColor,
+                textColor = menuTextColor,
+                iconTint = menuIconTint,
+                onDismiss = onDismissOverflow
+            )
+        }
+    }
+
+    @Composable
+    private fun BottomAnchoredSwitcherMenu(
+        items: List<TabSwitcherMenuItem>,
+        containerColor: Color,
+        textColor: Color,
+        iconTint: Color,
+        onDismiss: () -> Unit
+    ) {
+        val density = LocalDensity.current
+        val statusBarPx = WindowInsets.statusBars.getTop(density)
+        val provider = remember(items.size, density, statusBarPx) {
+            object : PopupPositionProvider {
+                override fun calculatePosition(
+                    anchorBounds: IntRect,
+                    windowSize: IntSize,
+                    layoutDirection: LayoutDirection,
+                    popupContentSize: IntSize
+                ): IntOffset {
+                    val right = with(density) { 18.dp.roundToPx() }
+                    val bottom = with(density) { 6.dp.roundToPx() }
+                    return IntOffset(
+                        x = windowSize.width - right - popupContentSize.width,
+                        y = windowSize.height + statusBarPx - bottom - popupContentSize.height
+                    )
+                }
+            }
+        }
+        val appear = remember { Animatable(0f) }
+        LaunchedEffect(Unit) {
+            appear.animateTo(1f, tween(durationMillis = 180, easing = FastOutSlowInEasing))
+        }
+        Popup(
+            popupPositionProvider = provider,
+            onDismissRequest = onDismiss,
+            properties = PopupProperties(focusable = true, clippingEnabled = false)
+        ) {
+            Column(
+                modifier = Modifier
+                    .width(258.dp)
+                    .graphicsLayer {
+                        val progress = appear.value
+                        alpha = progress
+                        val scale = 0.8f + 0.2f * progress
+                        scaleX = scale
+                        scaleY = scale
+                        transformOrigin = TransformOrigin(1f, 1f)
+                    }
+                    .shadow(8.dp, RoundedCornerShape(24.dp))
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(containerColor)
+                    .padding(vertical = 10.dp)
+            ) {
+                items.forEach { item ->
+                    SwitcherMenuRow(
+                        item = item,
+                        textColor = textColor,
+                        iconTint = iconTint,
+                        onDismiss = onDismiss
+                    )
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun SwitcherMenuRow(
+        item: TabSwitcherMenuItem,
+        textColor: Color,
+        iconTint: Color,
+        onDismiss: () -> Unit
+    ) {
+        val contentAlpha = if (item.enabled) 1f else 0.38f
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+                .clickable(enabled = item.enabled) {
+                    onDismiss()
+                    item.onClick()
+                }
+                .padding(start = 16.dp, end = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                painter = painterResource(item.iconRes),
+                contentDescription = null,
+                tint = iconTint.copy(alpha = contentAlpha),
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = item.label,
+                color = textColor.copy(alpha = contentAlpha),
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                letterSpacing = 0.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 
