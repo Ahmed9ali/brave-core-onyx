@@ -170,6 +170,9 @@ private enum class BookmarkViewMode { COMPACT, VISUAL }
 
 private data class BookmarkFolderCrumb(val id: Long, val title: String)
 
+private const val MOBILE_BOOKMARKS_ID = -1L
+private const val READING_LIST_ID = -2L
+
 @Composable
 fun BookmarkScreen(
     isDark: Boolean,
@@ -197,6 +200,26 @@ fun BookmarkScreen(
     val scope = rememberCoroutineScope()
 
     var folderIds by remember { mutableStateOf(listOf(0L)) }
+    val rootRows = remember {
+        listOf(
+            BookmarkItem(
+                id = MOBILE_BOOKMARKS_ID,
+                url = "",
+                title = "Mobile bookmarks",
+                parentId = 0L,
+                position = 0,
+                isFolder = true,
+            ),
+            BookmarkItem(
+                id = READING_LIST_ID,
+                url = "",
+                title = "Reading list",
+                parentId = 0L,
+                position = 1,
+                isFolder = true,
+            ),
+        )
+    }
     var searchQuery by remember { mutableStateOf("") }
     var sortOrder by remember { mutableStateOf(BookmarkSortOrder.NEWEST) }
     var viewMode by remember { mutableStateOf(BookmarkViewMode.COMPACT) }
@@ -257,20 +280,36 @@ fun BookmarkScreen(
     }
 
     val currentFolderId = folderIds.last()
+    val isAtRoot = folderIds.size == 1
     val folderPath = folderIds.map { id ->
-        if (id == 0L) {
-            BookmarkFolderCrumb(0L, "Bookmarks")
-        } else {
-            val folder = bookmarks.firstOrNull { it.id == id }
-            BookmarkFolderCrumb(id, folder?.title ?: "Bookmarks")
+        when (id) {
+            0L -> BookmarkFolderCrumb(0L, "Bookmarks")
+            MOBILE_BOOKMARKS_ID -> BookmarkFolderCrumb(id, "Mobile bookmarks")
+            READING_LIST_ID -> BookmarkFolderCrumb(id, "Reading list")
+            else -> {
+                val folder = bookmarks.firstOrNull { it.id == id }
+                BookmarkFolderCrumb(id, folder?.title ?: "Bookmarks")
+            }
         }
     }
     val currentTitle = folderPath.last().title
+    val currentStorageFolderId = when (currentFolderId) {
+        MOBILE_BOOKMARKS_ID, READING_LIST_ID -> 0L
+        else -> currentFolderId
+    }
 
-    val baseItems = bookmarks
-        .filter { it.parentId == currentFolderId }
-        .sortedWith(compareBy<BookmarkItem> { it.position }.thenBy { it.createdAt })
     val isSearching = searchQuery.isNotEmpty()
+    val sourceItems = when {
+        isAtRoot -> rootRows
+        currentFolderId == MOBILE_BOOKMARKS_ID -> bookmarks.filter { it.parentId == 0L }
+        currentFolderId == READING_LIST_ID -> emptyList()
+        else -> bookmarks.filter { it.parentId == currentFolderId }
+    }
+    val baseItems = if (isAtRoot) {
+        sourceItems
+    } else {
+        sourceItems.sortedWith(compareBy<BookmarkItem> { it.position }.thenBy { it.createdAt })
+    }
     val visibleItems = if (isSearching) {
         baseItems.filter {
             it.title.contains(searchQuery, ignoreCase = true) ||
@@ -279,7 +318,7 @@ fun BookmarkScreen(
     } else {
         baseItems
     }
-    val sortedItems = applySort(visibleItems, sortOrder)
+    val sortedItems = if (isAtRoot) visibleItems else applySort(visibleItems, sortOrder)
     val isVisual = viewMode == BookmarkViewMode.VISUAL
 
     fun collectDescendants(rootIds: Set<Long>): Set<Long> {
@@ -312,6 +351,7 @@ fun BookmarkScreen(
     }
 
     fun toggleSelection(id: Long) {
+        if (id < 0L) return
         val selection = if (selectedItems.contains(id)) selectedItems - id else selectedItems + id
         selectedItems = selection
         isSelectionMode = selection.isNotEmpty()
@@ -329,7 +369,7 @@ fun BookmarkScreen(
         CompositionLocalProvider(LocalBookmarkPalette provides palette) {
             BookmarkEditScreen(
                 bookmark = editing,
-                initialParentId = editing?.parentId ?: currentFolderId,
+                initialParentId = editing?.parentId ?: currentStorageFolderId,
                 allBookmarks = bookmarks,
                 onClose = {
                     editTarget = null
@@ -409,7 +449,7 @@ fun BookmarkScreen(
                 selectedCount = selectedItems.size,
                 title = if (isSearching) "Search" else currentTitle,
                 inFolder = folderIds.size > 1,
-                canCreateFolder = currentTitle != "Reading list" && !isSearching,
+                canCreateFolder = folderIds.size > 1 && currentTitle != "Reading list" && !isSearching,
                 onBack = ::navigateUp,
                 onMenu = { showFilterMenu = true },
                 onMenuAnchor = { filterAnchorY = it },
@@ -540,7 +580,7 @@ fun BookmarkScreen(
                 onMoveDown = {
                     val idx = baseItems.indexOfFirst { it.id == bookmark.id }
                     if (idx >= 0 && idx < baseItems.lastIndex) {
-                        onMoveBookmark(bookmark.id, currentFolderId, idx + 1)
+                        onMoveBookmark(bookmark.id, currentStorageFolderId, idx + 1)
                     }
                     rowMenuBookmark = null
                 },
@@ -560,7 +600,7 @@ fun BookmarkScreen(
                 onDismiss = { showAddFolder = false },
                 onSave = { title ->
                     if (title.isNotBlank()) {
-                        onAddFolder(title.trim(), currentFolderId)
+                        onAddFolder(title.trim(), currentStorageFolderId)
                     }
                     showAddFolder = false
                 },
@@ -837,10 +877,11 @@ private fun BookmarkList(
 ) {
     LazyColumn(Modifier.fillMaxSize()) {
         items(items, key = { it.id }) { bookmark ->
-            val childCount = if (bookmark.isFolder) {
-                allBookmarks.count { it.parentId == bookmark.id }
-            } else {
-                0
+            val childCount = when {
+                bookmark.id == MOBILE_BOOKMARKS_ID -> allBookmarks.count { it.parentId == 0L }
+                bookmark.id == READING_LIST_ID -> 0
+                bookmark.isFolder -> allBookmarks.count { it.parentId == bookmark.id }
+                else -> 0
             }
             BookmarkRow(
                 bookmark = bookmark,
@@ -1070,9 +1111,7 @@ private fun BookmarkEmptyState(isReadingList: Boolean) {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Image(
-                painter = painterResource(
-                    if (isReadingList) R.drawable.bm_empty_reading else R.drawable.bm_empty_bookmarks
-                ),
+                painter = painterResource(R.drawable.bookmark_empty_state_illustration),
                 contentDescription = null,
                 modifier = Modifier.size(96.dp),
                 contentScale = ContentScale.Fit,
@@ -1559,7 +1598,7 @@ private fun BookmarkEditScreen(
     BackHandler { commitAndClose() }
 
     val parentTitle = if (parentId == 0L) {
-        "Bookmarks"
+        "Mobile bookmarks"
     } else {
         allBookmarks.firstOrNull { it.id == parentId }?.title ?: "Bookmarks"
     }
@@ -1774,7 +1813,7 @@ private fun BookmarkMoveScreen(
                 .verticalScroll(rememberScrollState())
         ) {
             MoveFolderRow(
-                title = "Bookmarks",
+                title = "Mobile bookmarks",
                 count = allBookmarks.count { it.parentId == 0L },
                 icon = R.drawable.ic_folder_blue,
                 selected = selectedId == 0L,
@@ -1877,7 +1916,7 @@ private fun MoveFolderRow(
 
 private fun folderIconFor(title: String, isVisual: Boolean): Int = when {
     title == "Bookmarks bar" -> R.drawable.ic_bookmarks_bar
-    title == "Reading list" -> R.drawable.ic_reading_list_folder
+    title == "Reading list" -> R.drawable.ic_reading_list
     isVisual -> R.drawable.ic_folder_outline
     else -> R.drawable.ic_folder_blue
 }
