@@ -1,10 +1,6 @@
 name: Build Onyx Browser
 
 on:
-  push:
-    branches:
-      - main
-
   workflow_dispatch:
     inputs:
       build_type:
