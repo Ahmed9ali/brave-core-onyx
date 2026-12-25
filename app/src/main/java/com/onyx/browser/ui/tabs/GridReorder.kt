@@ -500,42 +500,24 @@ private suspend fun AwaitPointerEventScope.awaitLongPressInitial(down: PointerIn
 }
 
 /**
- * Visual treatment (Brave-like): the card being dragged shrinks to a small card that stays under the finger;
- * the card it hovers over grows slightly and gets a highlighted ring + subtle tint to show it will merge.
+ * Visual treatment: the card being dragged shrinks to a small card that stays under the finger.
  */
 internal fun Modifier.tabDragVisual(
     key: Any,
-    state: TabGridDragState,
-    ringColor: Color,
-    cornerRadiusPx: Float
+    state: TabGridDragState
 ): Modifier = composed {
     val isDragged = state.draggingKey == key
-    val isMergeTarget = state.mergeTargetKey == key
-    val hasMergeTarget = state.mergeTargetKey != null
     val dragScale by animateFloatAsState(
-        targetValue = when {
-            isDragged && hasMergeTarget -> TabGridDragState.DRAG_CARD_MERGE_SCALE
-            isDragged -> TabGridDragState.DRAG_CARD_SCALE
-            else -> 1f
-        },
+        targetValue = if (isDragged) TabGridDragState.DRAG_CARD_SCALE else 1f,
         animationSpec = spring(dampingRatio = 0.72f, stiffness = Spring.StiffnessMedium),
         label = "dragScale"
     )
-    val targetScale by animateFloatAsState(
-        targetValue = if (isMergeTarget) 1.035f else 1f,
-        animationSpec = spring(dampingRatio = 0.68f, stiffness = Spring.StiffnessMedium),
-        label = "mergeTargetScale"
-    )
-    val ringAlpha by animateFloatAsState(
-        targetValue = if (isMergeTarget) 1f else 0f,
-        label = "mergeRingAlpha"
-    )
 
     this
-        .zIndex(if (isDragged) 2f else if (isMergeTarget) 1f else 0f)
+        .zIndex(if (isDragged) 2f else 0f)
         .graphicsLayer {
-            transformOrigin = state.pivotFor(key)
-            if (state.draggingKey == key) {
+            if (isDragged) {
+                transformOrigin = state.pivotFor(key)
                 val t = state.translationFor(
                     key = key,
                     currentScale = dragScale,
@@ -547,31 +529,6 @@ internal fun Modifier.tabDragVisual(
                 scaleY = dragScale
                 alpha = if (state.isOutside) 0.65f else 0.96f
                 shadowElevation = 20f
-            } else {
-                scaleX = maxOf(dragScale, targetScale)
-                scaleY = maxOf(dragScale, targetScale)
-            }
-        }
-        .drawWithContent {
-            drawContent()
-            if (ringAlpha > 0.01f) {
-                val strokePx = 3.dp.toPx()
-                val halfStroke = strokePx / 2f
-                val insetRadius = (cornerRadiusPx - halfStroke).coerceAtLeast(0f)
-                drawRoundRect(
-                    color = ringColor.copy(alpha = 0.14f * ringAlpha),
-                    cornerRadius = CornerRadius(cornerRadiusPx, cornerRadiusPx)
-                )
-                drawRoundRect(
-                    color = ringColor.copy(alpha = ringAlpha),
-                    topLeft = Offset(halfStroke, halfStroke),
-                    size = Size(
-                        (size.width - strokePx).coerceAtLeast(0f),
-                        (size.height - strokePx).coerceAtLeast(0f)
-                    ),
-                    cornerRadius = CornerRadius(insetRadius, insetRadius),
-                    style = Stroke(width = strokePx)
-                )
             }
         }
 }

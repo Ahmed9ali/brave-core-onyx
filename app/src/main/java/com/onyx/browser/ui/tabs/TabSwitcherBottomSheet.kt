@@ -567,44 +567,13 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                         .fillMaxSize()
                         .padding(innerPadding)
                 ) {
-                    // Full-width "Search your tabs" pill bar (switches cleanly to the drop hint pill when merging)
+                    // Full-width "Search your tabs" pill bar.
                     if (!isSelectionMode) {
-                        val activeMergeTargetHeader = dragState.mergeTargetKey
-                        if (activeMergeTargetHeader != null) {
-                            val hintText = if (isGroupGridKey(activeMergeTargetHeader)) {
-                                "Drop to add to group"
-                            } else {
-                                "Drop to create tab group"
-                            }
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 0.dp)
-                                    .height(48.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Surface(
-                                    shape = RoundedCornerShape(50),
-                                    color = MaterialTheme.colorScheme.primary,
-                                    shadowElevation = 4.dp,
-                                    modifier = Modifier.testTag("drag_merge_hint_pill")
-                                ) {
-                                    Text(
-                                        text = hintText,
-                                        style = MaterialTheme.typography.labelLarge,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = MaterialTheme.colorScheme.onPrimary,
-                                        modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp)
-                                    )
-                                }
-                            }
-                        } else {
-                            TabSwitcherSearchBar(
-                                query = tabSearchQuery,
-                                onQueryChange = { tabSearchQuery = it },
-                                placeholderText = if (isViewingGroupsOnly) "Search your tab groups" else "Search your tabs"
-                            )
-                        }
+                        TabSwitcherSearchBar(
+                            query = tabSearchQuery,
+                            onQueryChange = { tabSearchQuery = it },
+                            placeholderText = if (isViewingGroupsOnly) "Search your tab groups" else "Search your tabs"
+                        )
                     }
 
                     val isIncognitoLocked = isViewingIncognito && prefs.isBiometricIncognitoEnabled && !tabManager.isIncognitoUnlocked
@@ -734,8 +703,6 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                         )
                     } else {
                         val displayKeys = if (dragEnabled && dragState.useLocalOrder) dragState.order.toList() else gridKeys
-                        val ringColor = MaterialTheme.colorScheme.primary
-                        val cardCornerPx = with(LocalDensity.current) { 20.dp.toPx() }
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -754,7 +721,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             items(displayKeys, key = { it }) { key ->
                                 val itemModifier = Modifier
                                     .then(if (dragEnabled && dragState.draggingKey == key) Modifier else Modifier.animateItem())
-                                    .then(if (dragEnabled) Modifier.tabDragVisual(key, dragState, ringColor, cardCornerPx) else Modifier)
+                                    .then(if (dragEnabled) Modifier.tabDragVisual(key, dragState) else Modifier)
 
                                 if (isGroupGridKey(key)) {
                                     val groupId = groupIdFromGridKey(key)
@@ -895,6 +862,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                     spanCount = spanCount,
                     snapshotRevision = rev,
                     homeThumbnail = homeThumbnail,
+                    reserveBottomBar = !directPreviewOnly,
                     onBack = {
                         if (directPreviewOnly) {
                             if (!isDismissing) {
@@ -1708,6 +1676,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         spanCount: Int,
         snapshotRevision: Int,
         homeThumbnail: Bitmap? = null,
+        reserveBottomBar: Boolean = true,
         onBack: () -> Unit,
         onEditGroupClick: () -> Unit,
         onChangeColorClick: () -> Unit = {},
@@ -1737,7 +1706,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                 allowDropOutside = true,
                 canMerge = { _, _ -> false },
                 performHaptic = { previewHaptic.performHapticFeedback(HapticFeedbackType.LongPress) },
-                contentPaddingStartPx = with(previewDensity) { 14.dp.toPx() },
+                contentPaddingStartPx = with(previewDensity) { 12.dp.toPx() },
                 mergeStickyMarginPx = with(previewDensity) { 8.dp.toPx() }
             )
         }
@@ -1755,44 +1724,58 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         val groupColor = parseHexColor(group.colorHex, Color(0xFF8AB4F8))
         val isDark = isSystemInDarkTheme()
         val containerColor = if (isDark) Color(0xFF212124) else MaterialTheme.colorScheme.surface
+        val navigationBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        val bottomBarHeight = 48.dp + navigationBarBottom
+        val scrimBottomInset = if (reserveBottomBar) bottomBarHeight else 0.dp
 
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.55f))
-                .clickable(
-                    interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                    indication = null,
-                    onClick = onBack
-                )
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(horizontal = 6.dp, vertical = 14.dp)
-        ) {
-            Surface(
-                shape = RoundedCornerShape(28.dp),
-                color = containerColor,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.22f)),
-                shadowElevation = 16.dp,
-                tonalElevation = 0.dp,
+        Box(modifier = Modifier.fillMaxSize()) {
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .clip(RoundedCornerShape(28.dp))
+                    .padding(bottom = scrimBottomInset)
+                    .background(Color.Black.copy(alpha = 0.655f))
                     .clickable(
                         interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                         indication = null,
-                        onClick = {}
+                        onClick = onBack
+                    )
+            )
+
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .padding(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = 78.5.dp,
+                        bottom = bottomBarHeight + 78.5.dp
                     )
             ) {
-                Box(modifier = Modifier.fillMaxSize()) {
-                    Column(modifier = Modifier.fillMaxSize()) {
-                        // Top Header Bar: Back Arrow | Centered Color Circle + Group Title | Add + 3-dot Menu
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 8.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
+                Surface(
+                    shape = RoundedCornerShape(24.dp),
+                    color = containerColor,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.22f)),
+                    shadowElevation = 16.dp,
+                    tonalElevation = 0.dp,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(RoundedCornerShape(24.dp))
+                        .clickable(
+                            interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                            indication = null,
+                            onClick = {}
+                        )
+                ) {
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        Column(modifier = Modifier.fillMaxSize()) {
+                            // Top Header Bar: Back Arrow | Centered Color Circle + Group Title | Add + 3-dot Menu
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 8.dp, vertical = 2.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
                             IconButton(
                                 onClick = onBack,
                                 modifier = Modifier.size(44.dp)
@@ -1879,7 +1862,6 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                         } else {
                             val previewKeys = if (dragState.useLocalOrder) dragState.order.toList() else groupTabs.map { it.id }
                             val previewTabById = groupTabs.associateBy { it.id }
-                            val previewCornerPx = with(LocalDensity.current) { 18.dp.toPx() }
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -1889,13 +1871,13 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                     columns = GridCells.Fixed(spanCount),
                                     state = previewGridState,
                                     contentPadding = PaddingValues(
-                                        start = 14.dp,
-                                        end = 14.dp,
-                                        top = 14.dp,
-                                        bottom = 14.dp
+                                        start = 12.dp,
+                                        end = 12.dp,
+                                        top = 8.dp,
+                                        bottom = 8.dp
                                     ),
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .tabGridDrag(dragState)
@@ -1905,7 +1887,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                         if (tab != null) {
                                             val itemModifier = Modifier
                                                 .then(if (dragState.draggingKey == key) Modifier else Modifier.animateItem())
-                                                .tabDragVisual(key, dragState, groupColor, previewCornerPx)
+                                                .tabDragVisual(key, dragState)
                                             val isActive = tab.id == activeTabId
                                             val snapshot = remember(tab.id, snapshotRevision, homeThumbnail) {
                                                 if (tab.isHomeTab()) homeThumbnail else tabManager.getSnapshot(tab.id)
@@ -1947,6 +1929,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
 
                 }
             }
+        }
         }
     }
 
@@ -2224,9 +2207,24 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
     ) {
         val menuBg = if (isDarkTheme) Color(0xFF2C2C30) else MaterialTheme.colorScheme.surface
         val contentColor = MaterialTheme.colorScheme.onSurface
+        val appear = remember { Animatable(0f) }
+        val scope = rememberCoroutineScope()
+        var isClosing by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            appear.animateTo(1f, tween(180, easing = FastOutSlowInEasing))
+        }
+        val closeWith: (() -> Unit) -> Unit = { action ->
+            if (!isClosing) {
+                isClosing = true
+                scope.launch {
+                    appear.animateTo(0f, tween(120, easing = FastOutLinearInEasing))
+                    action()
+                }
+            }
+        }
 
         Dialog(
-            onDismissRequest = onDismiss,
+            onDismissRequest = { closeWith(onDismiss) },
             properties = DialogProperties(
                 dismissOnBackPress = true,
                 dismissOnClickOutside = true,
@@ -2240,7 +2238,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                     .clickable(
                         interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                         indication = null,
-                        onClick = onDismiss
+                        onClick = { closeWith(onDismiss) }
                     )
                     .padding(horizontal = 24.dp, vertical = 48.dp)
             ) {
@@ -2256,6 +2254,14 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                     modifier = Modifier
                         .align(if (anchorOnRight) Alignment.CenterEnd else Alignment.CenterStart)
                         .width(256.dp)
+                        .graphicsLayer {
+                            val progress = appear.value
+                            alpha = progress
+                            val scale = 0.88f + 0.12f * progress
+                            scaleX = scale
+                            scaleY = scale
+                            transformOrigin = TransformOrigin(if (anchorOnRight) 1f else 0f, 0.5f)
+                        }
                         .clickable(
                             interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                             indication = null,
@@ -2273,7 +2279,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             label = if (currentGroup != null) "Change tab group" else "Add tab to group",
                             tint = contentColor,
                             tag = "tab_menu_add_to_group",
-                            onClick = onAddOrChangeGroup
+                            onClick = { closeWith(onAddOrChangeGroup) }
                         )
 
                         if (currentGroup != null) {
@@ -2282,7 +2288,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                 label = stringResource(R.string.remove_from_group),
                                 tint = contentColor,
                                 tag = "tab_menu_remove_from_group",
-                                onClick = onRemoveFromGroup
+                                onClick = { closeWith(onRemoveFromGroup) }
                             )
                         }
 
@@ -2292,7 +2298,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                 label = if (isBookmarked) "Remove bookmark" else "Add to bookmarks",
                                 tint = contentColor,
                                 tag = "tab_menu_bookmark",
-                                onClick = onToggleBookmark
+                                onClick = { closeWith(onToggleBookmark) }
                             )
 
                             FloatingMenuRow(
@@ -2300,7 +2306,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                 label = stringResource(R.string.share),
                                 tint = contentColor,
                                 tag = "tab_menu_share",
-                                onClick = onShare
+                                onClick = { closeWith(onShare) }
                             )
 
                             FloatingMenuRow(
@@ -2308,7 +2314,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                 label = stringResource(R.string.copy_link),
                                 tint = contentColor,
                                 tag = "tab_menu_copy_link",
-                                onClick = onCopyLink
+                                onClick = { closeWith(onCopyLink) }
                             )
                         }
 
@@ -2317,7 +2323,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             label = stringResource(R.string.duplicate_tab),
                             tint = contentColor,
                             tag = "tab_menu_duplicate",
-                            onClick = onDuplicateTab
+                            onClick = { closeWith(onDuplicateTab) }
                         )
 
                         if (!isIncognito && canBookmarkOrShare) {
@@ -2326,7 +2332,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                 label = stringResource(R.string.archive_tab),
                                 tint = contentColor,
                                 tag = "tab_menu_archive",
-                                onClick = onArchiveTab
+                                onClick = { closeWith(onArchiveTab) }
                             )
                         }
 
@@ -2335,7 +2341,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             label = "Select tab",
                             tint = contentColor,
                             tag = "tab_menu_select_tab",
-                            onClick = onSelectTab
+                            onClick = { closeWith(onSelectTab) }
                         )
 
                         FloatingMenuRow(
@@ -2343,7 +2349,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             label = stringResource(R.string.close_tab),
                             tint = contentColor,
                             tag = "tab_menu_close_tab",
-                            onClick = onCloseTab
+                            onClick = { closeWith(onCloseTab) }
                         )
                     }
                 }
@@ -2361,40 +2367,56 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         onDeleteGroup: () -> Unit,
         onDismiss: () -> Unit
     ) {
-        val menuBg = if (isDarkTheme) Color(0xFF2C2C30) else MaterialTheme.colorScheme.surface
+        val menuBg = if (isDarkTheme) Color(0xFF2C2C30) else Color(0xFFFDF8FA)
         val contentColor = MaterialTheme.colorScheme.onSurface
+        val iconTint = if (isDarkTheme) Color(0xFFE3E2E6) else Color(0xFF47454F)
+        val appear = remember { Animatable(0f) }
+        val scope = rememberCoroutineScope()
+        var isClosing by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            appear.animateTo(1f, tween(180, easing = FastOutSlowInEasing))
+        }
+        val closeWith: (() -> Unit) -> Unit = { action ->
+            if (!isClosing) {
+                isClosing = true
+                scope.launch {
+                    appear.animateTo(0f, tween(120, easing = FastOutLinearInEasing))
+                    action()
+                }
+            }
+        }
+        BackHandler(onBack = { closeWith(onDismiss) })
 
-        Dialog(
-            onDismissRequest = onDismiss,
-            properties = DialogProperties(
-                dismissOnBackPress = true,
-                dismissOnClickOutside = true,
-                usePlatformDefaultWidth = false
-            )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clickable(
+                    interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                    indication = null,
+                    onClick = { closeWith(onDismiss) }
+                )
         ) {
             Box(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.25f))
-                    .clickable(
-                        interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                        indication = null,
-                        onClick = onDismiss
-                    )
-                    .padding(horizontal = 24.dp, vertical = 48.dp)
+                    .align(Alignment.TopEnd)
+                    .statusBarsPadding()
+                    .padding(top = 88.5.dp, end = 38.dp)
             ) {
                 Surface(
-                    shape = RoundedCornerShape(22.dp),
+                    shape = RoundedCornerShape(20.dp),
                     color = menuBg,
                     tonalElevation = 0.dp,
-                    shadowElevation = 16.dp,
-                    border = BorderStroke(
-                        1.dp,
-                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (isDarkTheme) 0.18f else 0.35f)
-                    ),
+                    shadowElevation = 14.dp,
                     modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .width(256.dp)
+                        .width(245.dp)
+                        .graphicsLayer {
+                            val progress = appear.value
+                            alpha = progress
+                            val scale = 0.88f + 0.12f * progress
+                            scaleX = scale
+                            scaleY = scale
+                            transformOrigin = TransformOrigin(1f, 0f)
+                        }
                         .clickable(
                             interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                             indication = null,
@@ -2405,50 +2427,91 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 8.dp)
+                            .padding(vertical = 4.dp)
                     ) {
-                        FloatingMenuRow(
-                            icon = Icons.Outlined.CheckCircle,
+                        BraveGroupMenuRow(
+                            iconRes = R.drawable.brave_group_select_tabs,
                             label = "Select tabs",
                             tint = contentColor,
+                            iconTint = iconTint,
                             tag = "group_menu_select_tabs",
-                            onClick = onSelectTabs
+                            onClick = { closeWith(onSelectTabs) }
                         )
 
-                        FloatingMenuRow(
-                            icon = Icons.Outlined.Edit,
+                        BraveGroupMenuRow(
+                            iconRes = R.drawable.brave_group_edit_name,
                             label = "Edit group name",
                             tint = contentColor,
+                            iconTint = iconTint,
                             tag = "group_menu_edit_name",
-                            onClick = onEditGroupName
+                            onClick = { closeWith(onEditGroupName) }
                         )
 
-                        FloatingMenuRow(
-                            icon = Icons.Outlined.Palette,
+                        BraveGroupMenuRow(
+                            iconRes = R.drawable.brave_group_edit_color,
                             label = "Edit group color",
                             tint = contentColor,
+                            iconTint = iconTint,
                             tag = "group_menu_edit_color",
-                            onClick = onEditGroupColor
+                            onClick = { closeWith(onEditGroupColor) }
                         )
 
-                        FloatingMenuRow(
-                            icon = Icons.Default.Close,
+                        BraveGroupMenuRow(
+                            iconRes = R.drawable.brave_group_close,
                             label = stringResource(R.string.close_group),
                             tint = contentColor,
+                            iconTint = iconTint,
                             tag = "group_menu_close_group",
-                            onClick = onCloseGroup
+                            onClick = { closeWith(onCloseGroup) }
                         )
 
-                        FloatingMenuRow(
-                            icon = Icons.Outlined.Delete,
+                        BraveGroupMenuRow(
+                            iconRes = R.drawable.brave_group_delete,
                             label = "Delete group",
                             tint = contentColor,
+                            iconTint = iconTint,
                             tag = "group_menu_delete_group",
-                            onClick = onDeleteGroup
+                            onClick = { closeWith(onDeleteGroup) }
                         )
                     }
                 }
             }
+        }
+    }
+
+    @Composable
+    private fun BraveGroupMenuRow(
+        iconRes: Int,
+        label: String,
+        tint: Color,
+        iconTint: Color,
+        tag: String,
+        onClick: () -> Unit
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+                .testTag(tag)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 18.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                tint = iconTint,
+                modifier = Modifier.size(22.dp)
+            )
+            Spacer(modifier = Modifier.width(16.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp),
+                fontWeight = FontWeight.Normal,
+                color = tint,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 
@@ -3198,12 +3261,23 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             }
         }
         val appear = remember { Animatable(0f) }
+        val scope = rememberCoroutineScope()
+        var isClosing by remember { mutableStateOf(false) }
         LaunchedEffect(Unit) {
             appear.animateTo(1f, tween(durationMillis = 180, easing = FastOutSlowInEasing))
         }
+        val closeWith: (() -> Unit) -> Unit = { action ->
+            if (!isClosing) {
+                isClosing = true
+                scope.launch {
+                    appear.animateTo(0f, tween(durationMillis = 120, easing = FastOutLinearInEasing))
+                    action()
+                }
+            }
+        }
         Popup(
             popupPositionProvider = provider,
-            onDismissRequest = onDismiss,
+            onDismissRequest = { closeWith(onDismiss) },
             properties = PopupProperties(focusable = true, clippingEnabled = false)
         ) {
             Column(
@@ -3227,7 +3301,12 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                         item = item,
                         textColor = textColor,
                         iconTint = iconTint,
-                        onDismiss = onDismiss
+                        onClick = {
+                            closeWith {
+                                onDismiss()
+                                item.onClick()
+                            }
+                        }
                     )
                 }
             }
@@ -3239,17 +3318,14 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         item: TabSwitcherMenuItem,
         textColor: Color,
         iconTint: Color,
-        onDismiss: () -> Unit
+        onClick: () -> Unit
     ) {
         val contentAlpha = if (item.enabled) 1f else 0.38f
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
-                .clickable(enabled = item.enabled) {
-                    onDismiss()
-                    item.onClick()
-                }
+                .clickable(enabled = item.enabled, onClick = onClick)
                 .padding(start = 16.dp, end = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

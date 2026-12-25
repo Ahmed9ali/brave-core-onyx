@@ -1,5 +1,9 @@
 package com.onyx.browser.ui.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,9 +28,16 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -36,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.onyx.browser.R
+import kotlinx.coroutines.launch
 
 /**
  * Canonical modal confirmation dialog conforming to Onyx design standards:
@@ -58,8 +70,24 @@ fun AppAlertDialog(
     icon: @Composable (() -> Unit)? = null,
     text: @Composable (() -> Unit)? = null
 ) {
+    val appear = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    var isClosing by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        appear.animateTo(1f, tween(180, easing = FastOutSlowInEasing))
+    }
+    val closeWith: (() -> Unit) -> Unit = { action ->
+        if (!isClosing) {
+            isClosing = true
+            scope.launch {
+                appear.animateTo(0f, tween(120, easing = FastOutLinearInEasing))
+                action()
+            }
+        }
+    }
+
     Dialog(
-        onDismissRequest = onDismissRequest,
+        onDismissRequest = { closeWith(onDismissRequest) },
         properties = DialogProperties(
             dismissOnBackPress = true,
             dismissOnClickOutside = true,
@@ -76,6 +104,13 @@ fun AppAlertDialog(
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp)
                 .widthIn(max = 420.dp)
+                .graphicsLayer {
+                    val progress = appear.value
+                    alpha = progress
+                    val scale = 0.92f + 0.08f * progress
+                    scaleX = scale
+                    scaleY = scale
+                }
         ) {
             Column(
                 modifier = Modifier
@@ -148,7 +183,7 @@ fun AppAlertDialog(
                 ) {
                     if (dismissButtonText != null) {
                         Button(
-                            onClick = onDismissRequest,
+                            onClick = { closeWith(onDismissRequest) },
                             modifier = Modifier
                                 .weight(1f)
                                 .height(48.dp),
@@ -170,7 +205,7 @@ fun AppAlertDialog(
                     }
 
                     Button(
-                        onClick = onConfirm,
+                        onClick = { closeWith(onConfirm) },
                         modifier = Modifier
                             .then(if (dismissButtonText != null) Modifier.weight(1f) else Modifier.fillMaxWidth())
                             .height(48.dp),
