@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.onyx.browser.app-mergeDebugResources-90:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "/home/ahmed/.gradle/caches/8.10.2/transforms/fbbe09bdca7fc1188c481ba3c8410484/transformed/material3-release/res/values-v30/values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}

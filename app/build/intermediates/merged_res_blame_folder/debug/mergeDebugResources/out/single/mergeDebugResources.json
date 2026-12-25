@@ -1,0 +1,1534 @@
+[
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/xml_network_security_config.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_tab_groups_switcher.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_tab_groups_switcher.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_userscript_editor.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_userscript_editor.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_offline.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_offline.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_microphone.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_microphone.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_aspect_ratio.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_aspect_ratio.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_keyboard_arrow_up.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_keyboard_arrow_up.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_widget.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_widget.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_bar_gocharting.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_bar_gocharting.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_desktop.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_desktop.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_sun.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_sun.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_braze.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_braze.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_clear_on_exit.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_clear_on_exit.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_select_downloader.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_select_downloader.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_history_icon_placeholder.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_history_icon_placeholder.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_filter_list.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_filter_list.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_add_filter_url.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_add_filter_url.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_chevron_down.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_chevron_down.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_home_add.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_home_add.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_dropdown_popup.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_dropdown_popup.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_tab_action_button.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_tab_action_button.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_bombit.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_bombit.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_wallet.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_wallet.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_update_progress.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_update_progress.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_tab.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_tab.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_custom_rules.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_custom_rules.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_ic_brand_github.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/ic_brand_github.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_import_script_url.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_import_script_url.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bookmark_remove.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bookmark_remove.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-xxxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_tab_pill_container.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_tab_pill_container.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_filter_list.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_filter_list.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_incognito_glasses.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_incognito_glasses.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_bar_ivasms.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_bar_ivasms.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_qwen.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_qwen.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_bookmarks.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_bookmarks.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_image_preview.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_image_preview.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_move.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_move.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_home_shortcut.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_home_shortcut.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_layers.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_layers.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_check_circle.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_check_circle.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_launcher_monochrome.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_launcher_monochrome.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_public.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_public.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_search.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_search.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_site_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_site_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bookmark_filled.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bookmark_filled.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bm_delete.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bm_delete.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_qr_scanner.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_qr_scanner.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bookmarks_book.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bookmarks_book.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_broom.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_broom.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_open_in_app_prompt.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_open_in_app_prompt.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_brave_menu_select.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/brave_menu_select.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_material_box.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_material_box.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_address_bar_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_address_bar_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_https_mode_picker.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_https_mode_picker.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_arrow_back.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_arrow_back.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_edit.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_edit.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_home.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/xml_file_paths.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/xml/file_paths.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_popup_search_engine_picker.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/popup_search_engine_picker.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_folder_outline.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_folder_outline.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-xxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_main.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_history.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_history.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_ic_brand_wikipedia.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/ic_brand_wikipedia.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_banner_default.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_banner_default.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_empty_bookmarks.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_empty_bookmarks.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bm_check.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bm_check.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_confirm_close_all_tabs.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_confirm_close_all_tabs.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_circle_primary.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_circle_primary.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_more_vert.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_more_vert.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_copy.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_copy.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bm_more_vert.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bm_more_vert.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_visibility.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_visibility.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_widget_pill.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_widget_pill.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_tab_badge.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_tab_badge.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_brave_menu_delete.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/brave_menu_delete.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_theme_light.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_theme_light.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_fast_rewind.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_fast_rewind.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_box_tile.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_box_tile.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_incognito.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_incognito.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_adjust_quick_action.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_adjust_quick_action.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_link.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_link.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_suggestion_chip.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_suggestion_chip.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_download.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_download.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/menu_menu_bookmark_item.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/menu/menu_bookmark_item.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_floating_window.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_floating_window.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_history.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_history.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_open_in_new.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_open_in_new.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_edit.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_edit.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_drag_handle.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_drag_handle.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_home_search_pill.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_home_search_pill.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_automation.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_automation.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_launcher_background.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_close.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_close.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_how.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_how.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_web_permission_request.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_web_permission_request.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bat.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bat.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_search_input.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_search_input.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_player_box.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_player_box.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_arrow_warm_up_24px.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/arrow_warm_up_24px.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_address_bar_pill.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_address_bar_pill.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_install_userscript.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_install_userscript.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_eye.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_eye.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bug_report.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bug_report.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_eye_off.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_eye_off.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-mdpi_ic_launcher_foreground.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-mdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_user_agent_picker.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_user_agent_picker.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_location.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_location.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_address_bar_check_badge.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_address_bar_check_badge.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_downloads.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_downloads.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_folder_blue.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_folder_blue.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_deepseek.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_deepseek.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_notification_dot.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_notification_dot.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_manage_shortcut.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_manage_shortcut.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_private_tab.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_private_tab.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_qr_viewfinder.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_qr_viewfinder.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_quick_action.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_quick_action.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_play_circle.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_play_circle.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_popup_bookmark_menu.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/popup_bookmark_menu.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_clear_browsing_data.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_clear_browsing_data.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_pill_badge.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_pill_badge.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-debug-92:/drawable_brave_group_close.xml.flat",
+        "source": "com.onyx.browser.app-main-94:/drawable/brave_group_close.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_share.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_share.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_engine_startpage.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_engine_startpage.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_edit_bookmark.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_edit_bookmark.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_ic_brand_youtube.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/ic_brand_youtube.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_content_filter.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_content_filter.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_share.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_share.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_pause.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_pause.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_download_item_menu.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_download_item_menu.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_check_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_check_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_autofill_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_autofill_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_brave_menu_close.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/brave_menu_close.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_address_bar_radio_unselected.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_address_bar_radio_unselected.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_camera.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_camera.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_downloads_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_downloads_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_ic_brand_facebook.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/ic_brand_facebook.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_userscripts.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_userscripts.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_image.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_image.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_shield_check_small.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_shield_check_small.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_brave_menu_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/brave_menu_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_history_card_collapsed.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_history_card_collapsed.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_play_arrow_24px.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/play_arrow_24px.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_create_custom_filter.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_create_custom_filter.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_download_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_download_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_reading_list_folder.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_reading_list_folder.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_search_engine_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_search_engine_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_googleai.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_googleai.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-xhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_search_page_field.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_search_page_field.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_picture_in_picture.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_picture_in_picture.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_brand_telegram.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_brand_telegram.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_empty_reading.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_empty_reading.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_shields.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_shields.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_keyboard_arrow_down.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_keyboard_arrow_down.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_engine_bing.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_engine_bing.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_insert_query.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_insert_query.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_bar_github.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_bar_github.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bookmarks_bar.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bookmarks_bar.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_download.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_download.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bm_close.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bm_close.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_qr_laser.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_qr_laser.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bm_arrow_back.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bm_arrow_back.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_address_bar_option_selected.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_address_bar_option_selected.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-debug-92:/drawable_brave_group_edit_color.xml.flat",
+        "source": "com.onyx.browser.app-main-94:/drawable/brave_group_edit_color.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_document_download_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_document_download_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_folder.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_folder.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_brave_menu_archive.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/brave_menu_archive.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_search_widget.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_search_widget.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_history.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_history.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_download_details.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_download_details.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_chevron_right.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_chevron_right.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_app_emblem.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_app_emblem.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_add_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_add_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_image_search.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_image_search.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_tab_group.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_tab_group.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_manage_shortcuts.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_manage_shortcuts.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_history_header.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_history_header.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bottom_search.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bottom_search.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_external.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_external.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_search_engine_setting.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_search_engine_setting.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_content_filters.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_content_filters.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_translate.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_translate.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_language_option.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_language_option.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_update_available.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_update_available.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-hdpi_ic_launcher_foreground.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-hdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_download_prompt.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_download_prompt.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_arrow_cool_down_24px.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/arrow_cool_down_24px.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap_ic_launcher_round.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap/ic_launcher_round.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_single_site_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_single_site_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_home_attribution.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_home_attribution.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_history_card_bottom.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_history_card_bottom.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_confirm_clear_history.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_confirm_clear_history.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_tabs.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_tabs.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_bottom_sheet_soft_menu.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_bottom_sheet_soft_menu.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_suggested_shortcut.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_suggested_shortcut.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-debug-92:/drawable_brave_group_edit_name.xml.flat",
+        "source": "com.onyx.browser.app-main-94:/drawable/brave_group_edit_name.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bookmark_add.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bookmark_add.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_widget_action.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_widget_action.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_ic_brave_lion.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/ic_brave_lion.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_headphones.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_headphones.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_qr_code.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_qr_code.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_add.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_add.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/raw_keep.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/raw/keep.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_widget_badge.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_widget_badge.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_dex.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_dex.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_circle_action.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_circle_action.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_block_element.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_block_element.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_popup_tab_switcher_menu.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/popup_tab_switcher_menu.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_add_script_options.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_add_script_options.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_download_prompt.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_download_prompt.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-debug-92:/drawable_brave_group_select_tabs.xml.flat",
+        "source": "com.onyx.browser.app-main-94:/drawable/brave_group_select_tabs.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_bar_kimi.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_bar_kimi.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_sensors.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_sensors.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_bookmarks.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_bookmarks.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_theme_picker.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_theme_picker.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_info.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_info.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_tab_close.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_tab_close.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_package.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_package.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-xxxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bookmark_solid_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bookmark_solid_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_edit_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_edit_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_volume.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_volume.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_engine_duckduckgo.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_engine_duckduckgo.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_engine_google.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_engine_google.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_blocking_level_picker.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_blocking_level_picker.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_site_permission_category.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_site_permission_category.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_address_bar_option_unselected.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_address_bar_option_unselected.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_check.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_check.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_ic_brand_reddit.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/ic_brand_reddit.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bookmarks_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bookmarks_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_accessibility_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_accessibility_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bookmark.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bookmark.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_fire_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_fire_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_eye_off.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_eye_off.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_set_as_default_browser.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_set_as_default_browser.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_history_card_middle.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_history_card_middle.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_history_card_top.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_history_card_top.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_undo_toast.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_undo_toast.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_anime.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_anime.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_android.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_android.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bot.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bot.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_downloader_picker.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_downloader_picker.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_chip_suggestion.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_chip_suggestion.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_engine_yahoo.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_engine_yahoo.png"
+    },
+    {
+        "merged": "com.onyx.browser.app-debug-92:/drawable_brave_group_delete.xml.flat",
+        "source": "com.onyx.browser.app-main-94:/drawable/brave_group_delete.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_terminal_outline.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_terminal_outline.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_site_shield.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_site_shield.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_network.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_network.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bottom_tabs.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bottom_tabs.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_brave_shield.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_brave_shield.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bottom_bookmark.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bottom_bookmark.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_brush.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_brush.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_play_arrow.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_play_arrow.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_customise.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_customise.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_visibility_off.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_visibility_off.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_theme_system.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_theme_system.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_tab_count_box.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_tab_count_box.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_history.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_history.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/xml_shortcuts.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/xml/shortcuts.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_file.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_file.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_flash_off.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_flash_off.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_recent_tabs.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_recent_tabs.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_brand_google.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_brand_google.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_bookmark.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_bookmark.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_qr_frame.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_qr_frame.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_create_new_folder.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_create_new_folder.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_web.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_web.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_shield_lock.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_shield_lock.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_history.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_history.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_add_search_engine.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_add_search_engine.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_tab_mode_selector.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_tab_mode_selector.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_filter_lists.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_filter_lists.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_bar_claude.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_bar_claude.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_tab_switcher.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_tab_switcher.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_best.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_best.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_bar_matrix.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_bar_matrix.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_fast_forward.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_fast_forward.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_widget_container.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_widget_container.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_bar_unizone.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_bar_unizone.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_reload.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_reload.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_home_wallpaper.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_home_wallpaper.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_mic.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_mic.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_video_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_video_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_clipboard.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_clipboard.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_user_agent_template.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_user_agent_template.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_about.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_about.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_delete.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_delete.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_hamburger_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_hamburger_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_search_bar.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_search_bar.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_qr_code.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_qr_code.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/color_tab_mode_icon_tint.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/color/tab_mode_icon_tint.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bookmark_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bookmark_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_shred_data.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_shred_data.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_copy.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_copy.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_vector_phone_top_silhouette.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/vector_phone_top_silhouette.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_home_card.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_home_card.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_edit_shortcut.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_edit_shortcut.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bottom_home.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bottom_home.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_widget_search_bar.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/widget_search_bar.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_brave_menu_group.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/brave_menu_group.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_site_controls.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_site_controls.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_arrow_left_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_arrow_left_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_appearance.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_appearance.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_top_bar_box.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_top_bar_box.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_search_engine.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_search_engine.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_alpha.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_alpha.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_code.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_code.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_clipboard.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_clipboard.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_reading_list.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_reading_list.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_lock.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_lock.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bottom_more_vert.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bottom_more_vert.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_engine_brave.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_engine_brave.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bottom_bookmark_filled.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bottom_bookmark_filled.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_vpn.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_vpn.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_dns_provider_picker.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_dns_provider_picker.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_forward.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_forward.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bookmark_empty_state_illustration.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bookmark_empty_state_illustration.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_warning_banner.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_warning_banner.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_phone.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_phone.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_shield.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_shield.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_theme_dark.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_theme_dark.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_downloads.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_downloads.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_ic_home_brand_google.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/ic_home_brand_google.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_fragment_home.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_pill_danger.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_pill_danger.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_flash_on.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_flash_on.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_select_language.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_select_language.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_tab_pill_selected.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_tab_pill_selected.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_bar_tradingview.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_bar_tradingview.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_app_logo.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_app_logo.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_download_manager_picker.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_download_manager_picker.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_circle_frosted.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_circle_frosted.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_userscript.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_userscript.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_item_dropdown_time_range.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/item_dropdown_time_range.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_context_menu.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_context_menu.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_share.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_share.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_circle_danger.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_circle_danger.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/mipmap_ic_launcher.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/mipmap/ic_launcher.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_activity_settings.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_widget_circle_button.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_widget_circle_button.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bg_bridge_warby.jpg.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bg_bridge_warby.jpg"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_trending.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_trending.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_add_to_home_screen.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_add_to_home_screen.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_dialog_adjust_quick_actions.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/dialog_adjust_quick_actions.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_bar_unhcr.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_bar_unhcr.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_cookie_mode_picker.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_cookie_mode_picker.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_shortcut_circle.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_shortcut_circle.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_menu.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_menu.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_vector_phone_bottom_silhouette.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/vector_phone_bottom_silhouette.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_automation_24.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_automation_24.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_card_tab.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_card_tab.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bell.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bell.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-night_bookmark_empty_state_illustration.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-night/bookmark_empty_state_illustration.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bm_chevron_right.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bm_chevron_right.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_refresh.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_refresh.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_take.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_take.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_search_arrow.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_search_arrow.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_tab_pill_unselected.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_tab_pill_unselected.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_search_engine_picker.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_search_engine_picker.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_wifi.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_wifi.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable-nodpi_bm_fav_customize.png.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable-nodpi/bm_fav_customize.png"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/layout_bottom_sheet_all_sites.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/layout/bottom_sheet_all_sites.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_tablet.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_tablet.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_bookmark_border.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_bookmark_border.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_menu_new_tab.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_menu_new_tab.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/xml_search_widget_info.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/xml/search_widget_info.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_ic_alert_triangle.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/ic_alert_triangle.xml"
+    },
+    {
+        "merged": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-debug-92:/drawable_bg_pill_frosted.xml.flat",
+        "source": "/home/ahmed/.gradle/daemon/8.10.2/com.onyx.browser.app-main-94:/drawable/bg_pill_frosted.xml"
+    }
+]

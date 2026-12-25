@@ -1,0 +1,350 @@
+[
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_clear_browsing_data.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_clear_browsing_data.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_content_filters.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_content_filters.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_settings.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_download_prompt.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_download_prompt.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_content_filter.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_content_filter.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_about.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_about.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_manage_shortcut.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_manage_shortcut.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_import_script_url.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_import_script_url.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/popup_search_engine_picker.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/popup_search_engine_picker.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_select_language.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_select_language.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_menu.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_menu.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_cookie_mode_picker.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_cookie_mode_picker.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_userscript_editor.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_userscript_editor.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_select_downloader.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_select_downloader.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_download_settings.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_download_settings.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_add_search_engine.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_add_search_engine.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_web_permission_request.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_web_permission_request.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_user_agent_picker.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_user_agent_picker.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_edit_shortcut.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_edit_shortcut.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_all_sites.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_all_sites.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_manage_shortcuts.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_manage_shortcuts.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_download_details.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_download_details.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_add_script_options.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_add_script_options.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/popup_bookmark_menu.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/popup_bookmark_menu.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_theme_picker.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_theme_picker.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_update_progress.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_update_progress.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_shields.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_shields.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_dropdown_time_range.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_dropdown_time_range.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_userscript.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_userscript.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_single_site_settings.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_single_site_settings.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_autofill_settings.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_autofill_settings.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_site_settings.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_site_settings.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_adjust_quick_action.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_adjust_quick_action.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_site_permission_category.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_site_permission_category.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_search_engine_setting.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_search_engine_setting.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_search_engine.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_search_engine.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_bookmark.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_bookmark.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_image_search.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_image_search.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_qr_scanner.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_qr_scanner.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_filter_list.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_filter_list.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_site_shield.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_site_shield.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_add_filter_url.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_add_filter_url.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_bookmarks.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_bookmarks.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_accessibility_settings.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_accessibility_settings.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_context_menu.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_context_menu.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_download_prompt.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_download_prompt.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_downloads.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_downloads.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_suggested_shortcut.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_suggested_shortcut.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_downloader_picker.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_downloader_picker.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_open_in_app_prompt.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_open_in_app_prompt.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/popup_tab_switcher_menu.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/popup_tab_switcher_menu.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_https_mode_picker.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_https_mode_picker.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_dns_provider_picker.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_dns_provider_picker.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_search_engine_settings.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_search_engine_settings.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_clear_on_exit.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_clear_on_exit.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_suggestion_chip.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_suggestion_chip.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/fragment_home.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_history_header.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_history_header.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_filter_lists.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_filter_lists.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_download.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_download.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_history.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_history.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_video_settings.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_video_settings.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_appearance.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_appearance.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_custom_rules.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_custom_rules.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_tab_switcher.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_tab_switcher.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_user_agent_template.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_user_agent_template.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_confirm_clear_history.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_confirm_clear_history.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_adjust_quick_actions.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_adjust_quick_actions.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_language_option.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_language_option.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_edit_bookmark.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_edit_bookmark.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_quick_action.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_quick_action.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_download_manager_picker.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_download_manager_picker.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_history.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_history.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_install_userscript.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_install_userscript.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_userscripts.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_userscripts.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_main.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/widget_search_bar.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/widget_search_bar.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/activity_address_bar_settings.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/activity_address_bar_settings.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_image_preview.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_image_preview.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_blocking_level_picker.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_blocking_level_picker.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_search_engine_picker.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_search_engine_picker.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_update_available.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_update_available.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_create_custom_filter.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_create_custom_filter.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_home_shortcut.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_home_shortcut.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/item_tab.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/item_tab.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/bottom_sheet_download_item_menu.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/bottom_sheet_download_item_menu.xml"
+    },
+    {
+        "merged": "com.onyx.browser.app-mergeDebugResources-91:/layout/dialog_confirm_close_all_tabs.xml",
+        "source": "com.onyx.browser.app-main-94:/layout/dialog_confirm_close_all_tabs.xml"
+    }
+]

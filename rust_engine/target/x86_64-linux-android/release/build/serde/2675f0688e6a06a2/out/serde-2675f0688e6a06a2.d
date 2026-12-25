@@ -1,0 +1,14 @@
+/home/ahmed/Desktop/onyixo/rust_engine/target/x86_64-linux-android/release/build/serde/2675f0688e6a06a2/out/serde-2675f0688e6a06a2.d: /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/ahmed/Desktop/onyixo/rust_engine/target/x86_64-linux-android/release/build/serde/6aaf3a6fe5e05782/out/private.rs
+
+/home/ahmed/Desktop/onyixo/rust_engine/target/x86_64-linux-android/release/build/serde/2675f0688e6a06a2/out/libserde-2675f0688e6a06a2.rlib: /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/ahmed/Desktop/onyixo/rust_engine/target/x86_64-linux-android/release/build/serde/6aaf3a6fe5e05782/out/private.rs
+
+/home/ahmed/Desktop/onyixo/rust_engine/target/x86_64-linux-android/release/build/serde/2675f0688e6a06a2/out/libserde-2675f0688e6a06a2.rmeta: /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /home/ahmed/Desktop/onyixo/rust_engine/target/x86_64-linux-android/release/build/serde/6aaf3a6fe5e05782/out/private.rs
+
+/home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs:
+/home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs:
+/home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs:
+/home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs:
+/home/ahmed/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs:
+/home/ahmed/Desktop/onyixo/rust_engine/target/x86_64-linux-android/release/build/serde/6aaf3a6fe5e05782/out/private.rs:
+
+# env-dep:OUT_DIR=/home/ahmed/Desktop/onyixo/rust_engine/target/x86_64-linux-android/release/build/serde/6aaf3a6fe5e05782/out

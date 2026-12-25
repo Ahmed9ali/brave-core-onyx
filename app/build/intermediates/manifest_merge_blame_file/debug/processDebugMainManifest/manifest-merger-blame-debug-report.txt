@@ -1,0 +1,1640 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.onyx.browser.wyclch"
+4    android:versionCode="1010"
+5    android:versionName="1.0.10" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="35" />
+10
+11    <!-- Networking Permissions -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:5:5-67
+12-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:5:22-64
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:6:5-79
+13-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:6:22-76
+14
+15    <!-- Notification Permission (Android 13+ / API 33+) for download progress & alerts -->
+16    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+16-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:9:5-77
+16-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:9:22-74
+17
+18    <!-- Package Installation Permission (Android 8.0+ / API 26+) for installing downloaded APKs -->
+19    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+19-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:12:5-83
+19-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:12:22-80
+20
+21    <!-- Storage Permissions (Legacy Android 8.0-9.0 / API 26-28 compatibility) -->
+22    <uses-permission
+22-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:15:5-108
+23        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+23-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:15:22-78
+24        android:maxSdkVersion="28" />
+24-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:15:79-105
+25    <uses-permission
+25-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:16:5-107
+26        android:name="android.permission.READ_EXTERNAL_STORAGE"
+26-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:16:22-77
+27        android:maxSdkVersion="32" />
+27-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:16:78-104
+28
+29    <!-- Media Permissions (Android 13+ / API 33+) for photo, video, and audio selection & uploads -->
+30    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+30-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:19:5-76
+30-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:19:22-73
+31    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+31-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:20:5-75
+31-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:20:22-72
+32    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+32-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:21:5-75
+32-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:21:22-72
+33    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+33-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:22:5-90
+33-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:22:22-87
+34
+35    <!-- Audio / Microphone Permissions for Voice Search & WebRTC web calls -->
+36    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+36-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:25:5-71
+36-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:25:22-68
+37    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+37-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:26:5-80
+37-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:26:22-77
+38
+39    <!-- Geolocation Permissions for websites requiring location access (Maps, Weather) -->
+40    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+40-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:29:5-79
+40-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:29:22-76
+41    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+41-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:30:5-81
+41-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:30:22-78
+42
+43    <!-- Camera Permission for web uploads and WebRTC video conferencing -->
+44    <uses-permission android:name="android.permission.CAMERA" />
+44-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:33:5-65
+44-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:33:22-62
+45
+46    <!-- Credential Manager Passkey Origin Permission for Browsers (Android 14+ / API 34+) -->
+47    <uses-permission android:name="android.permission.CREDENTIAL_MANAGER_SET_ORIGIN" />
+47-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:36:5-88
+47-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:36:22-85
+48
+49    <!-- Overlay / Display Over Other Apps Permission (Floating Video & PiP fallback) -->
+50    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+50-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:39:5-78
+50-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:39:22-75
+51
+52    <!-- Foreground Service permissions for persistent background audio/video playback and internal multi-threaded downloader -->
+53    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+53-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:42:5-77
+53-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:42:22-74
+54    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+54-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:43:5-92
+54-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:43:22-89
+55    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+55-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:44:5-87
+55-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:44:22-84
+56    <uses-permission android:name="android.permission.WAKE_LOCK" />
+56-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:45:5-68
+56-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:45:22-65
+57
+58    <!-- Optional Hardware Features -->
+59    <uses-feature
+59-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:48:5-85
+60        android:name="android.hardware.camera"
+60-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:48:19-57
+61        android:required="false" />
+61-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:48:58-82
+62    <uses-feature
+62-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:49:5-95
+63        android:name="android.hardware.camera.autofocus"
+63-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:49:19-67
+64        android:required="false" />
+64-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:49:68-92
+65    <uses-feature
+65-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:50:5-91
+66        android:name="android.hardware.camera.front"
+66-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:50:19-63
+67        android:required="false" />
+67-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:50:64-88
+68    <uses-feature
+68-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:51:5-89
+69        android:name="android.hardware.microphone"
+69-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:51:19-61
+70        android:required="false" />
+70-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:51:62-86
+71    <uses-feature
+71-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:52:5-91
+72        android:name="android.hardware.location.gps"
+72-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:52:19-63
+73        android:required="false" />
+73-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:52:64-88
+74
+75    <!-- Visibility for External Downloaders (Android 11+ / API 30+) -->
+76    <queries>
+76-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:55:5-228:15
+77        <package android:name="idm.internet.download.manager" />
+77-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:56:9-65
+77-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:56:18-62
+78        <package android:name="idm.internet.download.manager.plus" />
+78-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:57:9-70
+78-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:57:18-67
+79        <package android:name="idm.internet.download.manager.lite" />
+79-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:58:9-70
+79-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:58:18-67
+80        <package android:name="com.dv.adm" />
+80-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:59:9-46
+80-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:59:18-43
+81        <package android:name="com.dv.adm.pay" />
+81-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:60:9-50
+81-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:60:18-47
+82        <package android:name="org.freedownloadmanager.fdm" />
+82-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:61:9-63
+82-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:61:18-60
+83        <package android:name="org.nfield.downloadnavi" />
+83-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:62:9-59
+83-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:62:18-56
+84        <package android:name="com.gianlu.aria2app" />
+84-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:63:9-55
+84-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:63:18-52
+85
+86        <intent>
+86-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:64:9-67:18
+87            <action android:name="android.intent.action.VIEW" />
+87-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+87-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+88
+89            <data android:scheme="http" />
+89-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+89-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+90        </intent>
+91        <intent>
+91-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:68:9-71:18
+92            <action android:name="android.intent.action.VIEW" />
+92-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+92-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+93
+94            <data android:scheme="https" />
+94-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+94-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+95        </intent>
+96        <intent>
+96-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:72:9-74:18
+97            <action android:name="android.service.autofill.AutofillService" />
+97-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:73:13-79
+97-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:73:21-76
+98        </intent>
+99        <intent>
+99-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:75:9-77:18
+100            <action android:name="android.service.credentials.CredentialProviderService" />
+100-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:76:13-92
+100-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:76:21-89
+101        </intent>
+102        <intent>
+102-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:78:9-80:18
+103            <action android:name="android.service.credentials.system.CredentialProviderService" />
+103-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:79:13-99
+103-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:79:21-96
+104        </intent>
+105
+106        <package android:name="com.google.android.gms" />
+106-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:81:9-58
+106-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:81:18-55
+107        <package android:name="com.x8bit.bitwarden" />
+107-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:82:9-55
+107-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:82:18-52
+108        <package android:name="com.x8bit.bitwarden.beta" />
+108-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:83:9-60
+108-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:83:18-57
+109        <package android:name="com.onepassword.android" />
+109-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:84:9-59
+109-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:84:18-56
+110        <package android:name="com.agilebits.onepassword" />
+110-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:85:9-61
+110-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:85:18-58
+111        <package android:name="com.dashlane" />
+111-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:86:9-48
+111-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:86:18-45
+112        <package android:name="com.kunzisoft.keepass.free" />
+112-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:87:9-62
+112-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:87:18-59
+113        <package android:name="com.kunzisoft.keepass.libre" />
+113-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:88:9-63
+113-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:88:18-60
+114        <package android:name="keepass2android.keepass2android" />
+114-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:89:9-67
+114-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:89:18-64
+115        <package android:name="keepass2android.keepass2android_nonet" />
+115-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:90:9-73
+115-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:90:18-70
+116        <package android:name="com.samsung.android.samsungpass" />
+116-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:91:9-67
+116-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:91:18-64
+117        <package android:name="com.samsung.android.samsungpassautofill" />
+117-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:92:9-75
+117-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:92:18-72
+118        <package android:name="org.nordpass.android" />
+118-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:93:9-56
+118-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:93:18-53
+119        <package android:name="com.lastpass.lpandroid" />
+119-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:94:9-58
+119-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:94:18-55
+120        <package android:name="me.proton.android.pass" />
+120-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:95:9-58
+120-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:95:18-55
+121        <package android:name="io.enpass.app" />
+121-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:96:9-49
+121-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:96:18-46
+122        <package android:name="com.enpass.app" />
+122-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:97:9-50
+122-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:97:18-47
+123        <package android:name="com.azure.authenticator" />
+123-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:98:9-59
+123-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:98:18-56
+124
+125        <!-- Camera & Video Capture Intent Queries (Android 11+ / API 30+) -->
+126        <intent>
+126-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:101:9-103:18
+127            <action android:name="android.media.action.IMAGE_CAPTURE" />
+127-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:102:13-73
+127-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:102:21-70
+128        </intent>
+129        <intent>
+129-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:104:9-106:18
+130            <action android:name="android.media.action.VIDEO_CAPTURE" />
+130-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:105:13-73
+130-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:105:21-70
+131        </intent>
+132
+133        <!-- File Manager & Downloads Intent Queries (Android 11+ / API 30+) -->
+134        <intent>
+134-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:109:9-111:18
+135            <action android:name="android.intent.action.VIEW_DOWNLOADS" />
+135-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:110:13-75
+135-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:110:21-72
+136        </intent>
+137        <intent>
+137-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:112:9-115:18
+138            <action android:name="android.intent.action.VIEW" />
+138-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+138-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+139
+140            <data android:mimeType="vnd.android.document/directory" />
+140-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+140-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+141        </intent>
+142        <intent>
+142-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:116:9-119:18
+143            <action android:name="android.intent.action.VIEW" />
+143-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+143-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+144
+145            <data android:mimeType="resource/folder" />
+145-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+145-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+146        </intent>
+147
+148        <!-- Known File Manager Packages for direct launching -->
+149        <package android:name="com.google.android.apps.nbu.files" />
+149-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:122:9-69
+149-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:122:18-66
+150        <package android:name="com.sec.android.app.myfiles" />
+150-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:123:9-63
+150-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:123:18-60
+151        <package android:name="com.mi.android.globalFileexplorer" />
+151-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:124:9-69
+151-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:124:18-66
+152        <package android:name="com.coloros.filemanager" />
+152-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:125:9-59
+152-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:125:18-56
+153        <package android:name="com.oneplus.filemanager" />
+153-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:126:9-59
+153-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:126:18-56
+154        <package android:name="com.huawei.hidisk" />
+154-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:127:9-53
+154-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:127:18-50
+155        <package android:name="com.lenovo.filebrowser" />
+155-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:128:9-58
+155-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:128:18-55
+156        <package android:name="pl.solidexplorer2" />
+156-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:129:9-53
+156-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:129:18-50
+157        <package android:name="com.mixplorer" />
+157-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:130:9-49
+157-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:130:18-46
+158        <package android:name="nextapp.fx" />
+158-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:131:9-46
+158-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:131:18-43
+159        <package android:name="ru.zdevs.zarchiver" />
+159-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:132:9-54
+159-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:132:18-51
+160        <package android:name="com.ghisler.android.TotalCommander" />
+160-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:133:9-70
+160-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:133:18-67
+161        <package android:name="com.google.android.documentsui" />
+161-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:134:9-66
+161-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:134:18-63
+162        <package android:name="com.android.documentsui" />
+162-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:135:9-59
+162-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:135:18-56
+163
+164        <!-- External App Schemes & Messaging Intent Queries (Android 11+ / API 30+) -->
+165        <intent>
+165-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:138:9-141:18
+166            <action android:name="android.intent.action.VIEW" />
+166-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+166-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+167
+168            <data android:scheme="tg" />
+168-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+168-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+169        </intent>
+170        <intent>
+170-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:142:9-145:18
+171            <action android:name="android.intent.action.VIEW" />
+171-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+171-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+172
+173            <data android:scheme="telegram" />
+173-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+173-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+174        </intent>
+175        <intent>
+175-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:146:9-149:18
+176            <action android:name="android.intent.action.VIEW" />
+176-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+176-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+177
+178            <data android:scheme="whatsapp" />
+178-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+178-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+179        </intent>
+180        <intent>
+180-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:150:9-153:18
+181            <action android:name="android.intent.action.VIEW" />
+181-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+181-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+182
+183            <data android:scheme="twitter" />
+183-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+183-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+184        </intent>
+185        <intent>
+185-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:154:9-157:18
+186            <action android:name="android.intent.action.VIEW" />
+186-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+186-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+187
+188            <data android:scheme="x" />
+188-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+188-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+189        </intent>
+190        <intent>
+190-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:158:9-161:18
+191            <action android:name="android.intent.action.VIEW" />
+191-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+191-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+192
+193            <data android:scheme="instagram" />
+193-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+193-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+194        </intent>
+195        <intent>
+195-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:162:9-165:18
+196            <action android:name="android.intent.action.VIEW" />
+196-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+196-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+197
+198            <data android:scheme="fb" />
+198-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+198-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+199        </intent>
+200        <intent>
+200-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:166:9-169:18
+201            <action android:name="android.intent.action.VIEW" />
+201-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+201-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+202
+203            <data android:scheme="fb-messenger" />
+203-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+203-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+204        </intent>
+205        <intent>
+205-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:170:9-173:18
+206            <action android:name="android.intent.action.VIEW" />
+206-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+206-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+207
+208            <data android:scheme="discord" />
+208-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+208-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+209        </intent>
+210        <intent>
+210-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:174:9-177:18
+211            <action android:name="android.intent.action.VIEW" />
+211-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+211-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+212
+213            <data android:scheme="sgnl" />
+213-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+213-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+214        </intent>
+215        <intent>
+215-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:178:9-181:18
+216            <action android:name="android.intent.action.VIEW" />
+216-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+216-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+217
+218            <data android:scheme="viber" />
+218-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+218-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+219        </intent>
+220        <intent>
+220-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:182:9-185:18
+221            <action android:name="android.intent.action.VIEW" />
+221-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+221-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+222
+223            <data android:scheme="skype" />
+223-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+223-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+224        </intent>
+225        <intent>
+225-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:186:9-189:18
+226            <action android:name="android.intent.action.VIEW" />
+226-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+226-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+227
+228            <data android:scheme="tel" />
+228-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+228-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+229        </intent>
+230        <intent>
+230-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:190:9-193:18
+231            <action android:name="android.intent.action.VIEW" />
+231-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+231-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+232
+233            <data android:scheme="mailto" />
+233-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+233-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+234        </intent>
+235        <intent>
+235-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:194:9-197:18
+236            <action android:name="android.intent.action.VIEW" />
+236-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+236-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+237
+238            <data android:scheme="sms" />
+238-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+238-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+239        </intent>
+240        <intent>
+240-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:198:9-201:18
+241            <action android:name="android.intent.action.VIEW" />
+241-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+241-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+242
+243            <data android:scheme="smsto" />
+243-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+243-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+244        </intent>
+245        <intent>
+245-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:202:9-205:18
+246            <action android:name="android.intent.action.VIEW" />
+246-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+246-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+247
+248            <data android:scheme="geo" />
+248-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+248-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+249        </intent>
+250        <intent>
+250-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:206:9-209:18
+251            <action android:name="android.intent.action.VIEW" />
+251-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+251-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+252
+253            <data android:scheme="market" />
+253-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+253-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+254        </intent>
+255        <intent>
+255-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:210:9-213:18
+256            <action android:name="android.intent.action.VIEW" />
+256-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+256-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+257
+258            <data android:scheme="spotify" />
+258-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+258-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+259        </intent>
+260
+261        <package android:name="org.telegram.messenger" />
+261-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:214:9-58
+261-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:214:18-55
+262        <package android:name="org.telegram.messenger.web" />
+262-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:215:9-62
+262-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:215:18-59
+263        <package android:name="org.thunderdog.challegram" />
+263-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:216:9-61
+263-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:216:18-58
+264        <package android:name="com.whatsapp" />
+264-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:217:9-48
+264-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:217:18-45
+265        <package android:name="com.whatsapp.w4b" />
+265-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:218:9-52
+265-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:218:18-49
+266        <package android:name="com.twitter.android" />
+266-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:219:9-55
+266-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:219:18-52
+267        <package android:name="com.instagram.android" />
+267-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:220:9-57
+267-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:220:18-54
+268        <package android:name="com.facebook.katana" />
+268-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:221:9-55
+268-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:221:18-52
+269        <package android:name="com.facebook.orca" />
+269-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:222:9-53
+269-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:222:18-50
+270        <package android:name="com.discord" />
+270-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:223:9-47
+270-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:223:18-44
+271        <package android:name="org.thoughtcrime.securesms" />
+271-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:224:9-62
+271-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:224:18-59
+272        <package android:name="com.google.android.youtube" />
+272-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:225:9-62
+272-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:225:18-59
+273        <package android:name="com.spotify.music" />
+273-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:226:9-53
+273-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:226:18-50
+274        <package android:name="com.reddit.frontpage" />
+274-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:227:9-56
+274-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:227:18-53
+275    </queries>
+276
+277    <uses-permission android:name="android.permission.USE_BIOMETRIC" /> <!-- suppress DeprecatedClassUsageInspection -->
+277-->[androidx.biometric:biometric:1.1.0] /home/ahmed/.gradle/caches/8.10.2/transforms/b06d5b6618e8b7d5646d5580735f8c59/transformed/biometric-1.1.0/AndroidManifest.xml:24:5-72
+277-->[androidx.biometric:biometric:1.1.0] /home/ahmed/.gradle/caches/8.10.2/transforms/b06d5b6618e8b7d5646d5580735f8c59/transformed/biometric-1.1.0/AndroidManifest.xml:24:22-69
+278    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+278-->[androidx.biometric:biometric:1.1.0] /home/ahmed/.gradle/caches/8.10.2/transforms/b06d5b6618e8b7d5646d5580735f8c59/transformed/biometric-1.1.0/AndroidManifest.xml:27:5-74
+278-->[androidx.biometric:biometric:1.1.0] /home/ahmed/.gradle/caches/8.10.2/transforms/b06d5b6618e8b7d5646d5580735f8c59/transformed/biometric-1.1.0/AndroidManifest.xml:27:22-71
+279    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+279-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:25:5-81
+279-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:25:22-78
+280
+281    <permission
+281-->[androidx.core:core:1.15.0] /home/ahmed/.gradle/caches/8.10.2/transforms/cf787b27529594040761f99b3a071078/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
+282        android:name="com.onyx.browser.wyclch.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+282-->[androidx.core:core:1.15.0] /home/ahmed/.gradle/caches/8.10.2/transforms/cf787b27529594040761f99b3a071078/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
+283        android:protectionLevel="signature" />
+283-->[androidx.core:core:1.15.0] /home/ahmed/.gradle/caches/8.10.2/transforms/cf787b27529594040761f99b3a071078/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
+284
+285    <uses-permission android:name="com.onyx.browser.wyclch.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+285-->[androidx.core:core:1.15.0] /home/ahmed/.gradle/caches/8.10.2/transforms/cf787b27529594040761f99b3a071078/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
+285-->[androidx.core:core:1.15.0] /home/ahmed/.gradle/caches/8.10.2/transforms/cf787b27529594040761f99b3a071078/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
+286
+287    <application
+287-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:230:5-530:19
+288        android:name="com.onyx.browser.BrowserApplication"
+288-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:231:9-43
+289        android:allowBackup="false"
+289-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:232:9-36
+290        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+290-->[androidx.core:core:1.15.0] /home/ahmed/.gradle/caches/8.10.2/transforms/cf787b27529594040761f99b3a071078/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
+291        android:debuggable="true"
+292        android:extractNativeLibs="false"
+293        android:hardwareAccelerated="true"
+293-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:233:9-43
+294        android:icon="@mipmap/ic_launcher"
+294-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:237:9-43
+295        android:label="@string/app_name"
+295-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:238:9-41
+296        android:largeHeap="true"
+296-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:234:9-33
+297        android:networkSecurityConfig="@xml/network_security_config"
+297-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:236:9-69
+298        android:roundIcon="@mipmap/ic_launcher_round"
+298-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:239:9-54
+299        android:supportsRtl="true"
+299-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:240:9-35
+300        android:theme="@style/Theme.OnyxBrowser"
+300-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:241:9-49
+301        android:usesCleartextTraffic="true" >
+301-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:235:9-44
+302        <activity
+302-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:243:9-358:20
+303            android:name="com.onyx.browser.MainActivity"
+303-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:244:13-41
+304            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode"
+304-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:247:13-122
+305            android:exported="true"
+305-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:248:13-36
+306            android:hardwareAccelerated="true"
+306-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:245:13-47
+307            android:launchMode="singleTask"
+307-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:249:13-44
+308            android:supportsPictureInPicture="true"
+308-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:246:13-52
+309            android:windowSoftInputMode="adjustResize" >
+309-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:250:13-55
+310            <intent-filter>
+310-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:251:13-256:29
+311                <action android:name="android.intent.action.MAIN" />
+311-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:252:17-69
+311-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:252:25-66
+312
+313                <category android:name="android.intent.category.LAUNCHER" />
+313-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:253:17-77
+313-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:253:27-74
+314                <category android:name="android.intent.category.DEFAULT" />
+314-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:17-76
+314-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:27-73
+315                <category android:name="android.intent.category.APP_BROWSER" />
+315-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:255:17-80
+315-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:255:27-77
+316            </intent-filter>
+317
+318            <!-- Register as Web Browser Handler -->
+319            <intent-filter>
+319-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:259:13-265:29
+320                <action android:name="android.intent.action.VIEW" />
+320-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+320-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+321
+322                <category android:name="android.intent.category.DEFAULT" />
+322-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:17-76
+322-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:27-73
+323                <category android:name="android.intent.category.BROWSABLE" />
+323-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:262:17-78
+323-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:262:27-75
+324
+325                <data android:scheme="http" />
+325-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+325-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+326                <data android:scheme="https" />
+326-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+326-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+327            </intent-filter>
+328
+329            <!-- Local HTML/Markdown Document Viewer Handler (by MIME type) -->
+330            <intent-filter>
+330-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:268:13-279:29
+331                <action android:name="android.intent.action.VIEW" />
+331-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+331-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+332
+333                <category android:name="android.intent.category.DEFAULT" />
+333-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:17-76
+333-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:27-73
+334                <category android:name="android.intent.category.BROWSABLE" />
+334-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:262:17-78
+334-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:262:27-75
+335
+336                <data android:scheme="file" />
+336-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+336-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+337                <data android:scheme="content" />
+337-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+337-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+338                <data android:mimeType="text/html" />
+338-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+338-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+339                <data android:mimeType="application/xhtml+xml" />
+339-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+339-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+340                <data android:mimeType="text/markdown" />
+340-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+340-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+341                <data android:mimeType="text/x-markdown" />
+341-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+341-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+342                <data android:mimeType="text/plain" />
+342-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+342-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+343            </intent-filter>
+344
+345            <!-- Local MHTML/MHT Web Archive Handler (by MIME type) -->
+346            <intent-filter>
+346-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:282:13-292:29
+347                <action android:name="android.intent.action.VIEW" />
+347-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+347-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+348
+349                <category android:name="android.intent.category.DEFAULT" />
+349-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:17-76
+349-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:27-73
+350                <category android:name="android.intent.category.BROWSABLE" />
+350-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:262:17-78
+350-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:262:27-75
+351
+352                <data android:scheme="file" />
+352-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+352-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+353                <data android:scheme="content" />
+353-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+353-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+354                <data android:mimeType="multipart/related" />
+354-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+354-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+355                <data android:mimeType="message/rfc822" />
+355-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+355-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+356                <data android:mimeType="application/x-mimearchive" />
+356-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+356-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+357                <data android:mimeType="application/mhtml" />
+357-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+357-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+358            </intent-filter>
+359
+360            <!-- Local HTML/Markdown Document Viewer Handler (by file extension) -->
+361            <intent-filter>
+361-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:295:13-322:29
+362                <action android:name="android.intent.action.VIEW" />
+362-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+362-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+363
+364                <category android:name="android.intent.category.DEFAULT" />
+364-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:17-76
+364-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:27-73
+365                <category android:name="android.intent.category.BROWSABLE" />
+365-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:262:17-78
+365-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:262:27-75
+366
+367                <data android:scheme="file" />
+367-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+367-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+368                <data android:scheme="content" />
+368-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+368-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+369                <data android:host="*" />
+369-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+369-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:301:23-39
+370                <data android:pathPattern=".*\\.html" />
+370-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+370-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+371                <data android:pathPattern=".*\\.htm" />
+371-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+371-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+372                <data android:pathPattern=".*\\.md" />
+372-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+372-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+373                <data android:pathPattern=".*\\.markdown" />
+373-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+373-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+374                <data android:pathPattern=".*\\.mdown" />
+374-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+374-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+375                <data android:pathPattern=".*\\.mkd" />
+375-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+375-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+376                <data android:pathPattern=".*\\.txt" />
+376-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+376-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+377                <data android:pathPattern=".*\\..*\\.html" />
+377-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+377-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+378                <data android:pathPattern=".*\\..*\\.htm" />
+378-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+378-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+379                <data android:pathPattern=".*\\..*\\.md" />
+379-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+379-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+380                <data android:pathPattern=".*\\..*\\.markdown" />
+380-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+380-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+381                <data android:pathPattern=".*\\..*\\.mdown" />
+381-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+381-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+382                <data android:pathPattern=".*\\..*\\.mkd" />
+382-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+382-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+383                <data android:pathPattern=".*\\..*\\.txt" />
+383-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+383-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+384                <data android:pathPattern=".*README" />
+384-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+384-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+385                <data android:pathPattern=".*readme" />
+385-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+385-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+386                <data android:pathPattern=".*Readme" />
+386-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+386-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+387                <data android:pathPattern=".*README\\..*" />
+387-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+387-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+388                <data android:pathPattern=".*readme\\..*" />
+388-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+388-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+389                <data android:pathPattern=".*Readme\\..*" />
+389-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+389-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+390            </intent-filter>
+391
+392            <!-- Local MHTML/MHT Web Archive Handler (by file extension) -->
+393            <intent-filter>
+393-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:325:13-336:29
+394                <action android:name="android.intent.action.VIEW" />
+394-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:13-65
+394-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:65:21-62
+395
+396                <category android:name="android.intent.category.DEFAULT" />
+396-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:17-76
+396-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:27-73
+397                <category android:name="android.intent.category.BROWSABLE" />
+397-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:262:17-78
+397-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:262:27-75
+398
+399                <data android:scheme="file" />
+399-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+399-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+400                <data android:scheme="content" />
+400-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+400-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:19-40
+401                <data android:host="*" />
+401-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+401-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:301:23-39
+402                <data android:pathPattern=".*\\.mht" />
+402-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+402-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+403                <data android:pathPattern=".*\\.mhtml" />
+403-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+403-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+404                <data android:pathPattern=".*\\..*\\.mht" />
+404-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+404-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+405                <data android:pathPattern=".*\\..*\\.mhtml" />
+405-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+405-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:302:23-54
+406            </intent-filter>
+407
+408            <!-- Web Search Filters -->
+409            <intent-filter>
+409-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:339:13-342:29
+410                <action android:name="android.intent.action.WEB_SEARCH" />
+410-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:340:17-75
+410-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:340:25-72
+411
+412                <category android:name="android.intent.category.DEFAULT" />
+412-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:17-76
+412-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:27-73
+413            </intent-filter>
+414            <intent-filter>
+414-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:343:13-346:29
+415                <action android:name="android.intent.action.SEARCH" />
+415-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:344:17-71
+415-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:344:25-68
+416
+417                <category android:name="android.intent.category.DEFAULT" />
+417-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:17-76
+417-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:27-73
+418            </intent-filter>
+419
+420            <!-- Share Text/Link to Browser -->
+421            <intent-filter>
+421-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:349:13-353:29
+422                <action android:name="android.intent.action.SEND" />
+422-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:350:17-69
+422-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:350:25-66
+423
+424                <category android:name="android.intent.category.DEFAULT" />
+424-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:17-76
+424-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:254:27-73
+425
+426                <data android:mimeType="text/plain" />
+426-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:66:13-43
+426-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:114:19-68
+427            </intent-filter>
+428
+429            <meta-data
+429-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:355:13-357:53
+430                android:name="android.app.shortcuts"
+430-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:356:17-53
+431                android:resource="@xml/shortcuts" />
+431-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:357:17-50
+432        </activity>
+433        <activity
+433-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:360:9-365:58
+434            android:name="com.onyx.browser.automation.AutomationActivity"
+434-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:361:13-58
+435            android:exported="false"
+435-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:362:13-37
+436            android:label="@string/automation_title"
+436-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:363:13-53
+437            android:theme="@style/Theme.OnyxBrowser"
+437-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:364:13-53
+438            android:windowSoftInputMode="adjustResize" />
+438-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:365:13-55
+439        <activity
+439-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:367:9-370:56
+440            android:name="com.onyx.browser.ui.settings.SettingsActivity"
+440-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:368:13-57
+441            android:exported="false"
+441-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:369:13-37
+442            android:theme="@style/Theme.OnyxBrowser" />
+442-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:370:13-53
+443        <activity
+443-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:372:9-375:56
+444            android:name="com.onyx.browser.ui.settings.appearance.AppearanceActivity"
+444-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:373:13-70
+445            android:exported="false"
+445-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:374:13-37
+446            android:theme="@style/Theme.OnyxBrowser" />
+446-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:375:13-53
+447        <activity
+447-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:377:9-380:56
+448            android:name="com.onyx.browser.ui.settings.appearance.AddressBarSettingsActivity"
+448-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:378:13-78
+449            android:exported="false"
+449-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:379:13-37
+450            android:theme="@style/Theme.OnyxBrowser" />
+450-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:380:13-53
+451        <activity
+451-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:382:9-385:56
+452            android:name="com.onyx.browser.ui.settings.shields.ShieldsActivity"
+452-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:383:13-64
+453            android:exported="false"
+453-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:384:13-37
+454            android:theme="@style/Theme.OnyxBrowser" />
+454-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:385:13-53
+455        <activity
+455-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:387:9-390:56
+456            android:name="com.onyx.browser.ui.settings.site.SiteSettingsActivity"
+456-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:388:13-66
+457            android:exported="false"
+457-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:389:13-37
+458            android:theme="@style/Theme.OnyxBrowser" />
+458-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:390:13-53
+459        <activity
+459-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:392:9-395:56
+460            android:name="com.onyx.browser.ui.settings.shields.ContentFiltersActivity"
+460-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:393:13-71
+461            android:exported="false"
+461-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:394:13-37
+462            android:theme="@style/Theme.OnyxBrowser" />
+462-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:395:13-53
+463        <activity
+463-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:397:9-400:56
+464            android:name="com.onyx.browser.ui.settings.SearchEngineSettingsActivity"
+464-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:398:13-69
+465            android:exported="false"
+465-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:399:13-37
+466            android:theme="@style/Theme.OnyxBrowser" />
+466-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:400:13-53
+467        <activity
+467-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:402:9-405:56
+468            android:name="com.onyx.browser.ui.settings.AutofillSettingsActivity"
+468-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:403:13-65
+469            android:exported="false"
+469-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:404:13-37
+470            android:theme="@style/Theme.OnyxBrowser" />
+470-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:405:13-53
+471        <activity
+471-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:407:9-410:56
+472            android:name="com.onyx.browser.ui.settings.VideoSettingsActivity"
+472-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:408:13-62
+473            android:exported="false"
+473-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:409:13-37
+474            android:theme="@style/Theme.OnyxBrowser" />
+474-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:410:13-53
+475        <activity
+475-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:412:9-415:56
+476            android:name="com.onyx.browser.ui.settings.DownloadSettingsActivity"
+476-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:413:13-65
+477            android:exported="false"
+477-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:414:13-37
+478            android:theme="@style/Theme.OnyxBrowser" />
+478-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:415:13-53
+479        <activity
+479-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:417:9-420:56
+480            android:name="com.onyx.browser.ui.settings.AccessibilitySettingsActivity"
+480-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:418:13-70
+481            android:exported="false"
+481-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:419:13-37
+482            android:theme="@style/Theme.OnyxBrowser" />
+482-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:420:13-53
+483        <activity
+483-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:422:9-425:56
+484            android:name="com.onyx.browser.ui.settings.AboutActivity"
+484-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:423:13-54
+485            android:exported="false"
+485-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:424:13-37
+486            android:theme="@style/Theme.OnyxBrowser" />
+486-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:425:13-53
+487        <activity
+487-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:427:9-430:56
+488            android:name="com.onyx.browser.ui.settings.userscript.UserScriptsActivity"
+488-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:428:13-71
+489            android:exported="false"
+489-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:429:13-37
+490            android:theme="@style/Theme.OnyxBrowser" />
+490-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:430:13-53
+491        <activity
+491-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:432:9-436:58
+492            android:name="com.onyx.browser.ui.settings.userscript.UserScriptEditorActivity"
+492-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:433:13-76
+493            android:exported="false"
+493-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:434:13-37
+494            android:theme="@style/Theme.OnyxBrowser"
+494-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:435:13-53
+495            android:windowSoftInputMode="adjustResize" />
+495-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:436:13-55
+496        <activity
+496-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:438:9-441:56
+497            android:name="com.onyx.browser.ui.downloads.DownloadsActivity"
+497-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:439:13-59
+498            android:exported="false"
+498-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:440:13-37
+499            android:theme="@style/Theme.OnyxBrowser" />
+499-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:441:13-53
+500        <activity
+500-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:443:9-446:56
+501            android:name="com.onyx.browser.ui.history.HistoryActivity"
+501-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:444:13-55
+502            android:exported="false"
+502-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:445:13-37
+503            android:theme="@style/Theme.OnyxBrowser" />
+503-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:446:13-53
+504        <activity
+504-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:448:9-451:56
+505            android:name="com.onyx.browser.ui.bookmarks.BookmarksActivity"
+505-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:449:13-59
+506            android:exported="false"
+506-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:450:13-37
+507            android:theme="@style/Theme.OnyxBrowser" />
+507-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:451:13-53
+508        <activity
+508-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:453:9-457:58
+509            android:name="com.onyx.browser.ui.downloads.DownloadPromptActivity"
+509-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:454:13-64
+510            android:exported="false"
+510-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:455:13-37
+511            android:theme="@style/Theme.OnyxBrowser"
+511-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:456:13-53
+512            android:windowSoftInputMode="adjustResize" />
+512-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:457:13-55
+513
+514        <provider
+515            android:name="androidx.core.content.FileProvider"
+515-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:460:13-62
+516            android:authorities="com.onyx.browser.wyclch.fileprovider"
+516-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:461:13-64
+517            android:exported="false"
+517-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:462:13-37
+518            android:grantUriPermissions="true" >
+518-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:463:13-47
+519            <meta-data
+519-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:464:13-466:54
+520                android:name="android.support.FILE_PROVIDER_PATHS"
+520-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:465:17-67
+521                android:resource="@xml/file_paths" />
+521-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:466:17-51
+522        </provider>
+523
+524        <activity
+524-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:469:9-473:56
+525            android:name="com.onyx.browser.ui.qr.QrScannerActivity"
+525-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:470:13-52
+526            android:exported="false"
+526-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:471:13-37
+527            android:screenOrientation="portrait"
+527-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:472:13-49
+528            android:theme="@style/Theme.OnyxBrowser" />
+528-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:473:13-53
+529
+530        <!-- Media Playback Foreground Service for Background Audio & Lockscreen Mini Player -->
+531        <service
+531-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:477:9-480:61
+532            android:name="com.onyx.browser.media.MediaPlaybackService"
+532-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:478:13-55
+533            android:exported="false"
+533-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:479:13-37
+534            android:foregroundServiceType="mediaPlayback" />
+534-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:480:13-58
+535
+536        <!-- Multi-Threaded Internal Download Foreground Service -->
+537        <service
+537-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:483:9-486:56
+538            android:name="com.onyx.browser.download.DownloadForegroundService"
+538-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:484:13-63
+539            android:exported="false"
+539-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:485:13-37
+540            android:foregroundServiceType="dataSync" />
+540-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:486:13-53
+541
+542        <!-- Clear Data On Exit Lifecycle Service (Listens for onTaskRemoved) -->
+543        <service
+543-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:489:9-492:44
+544            android:name="com.onyx.browser.privacy.ClearOnExitService"
+544-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:490:13-55
+545            android:exported="false"
+545-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:491:13-37
+546            android:stopWithTask="false" />
+546-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:492:13-41
+547
+548        <!-- Download Complete Broadcast Receiver -->
+549        <receiver
+549-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:495:9-501:20
+550            android:name="com.onyx.browser.download.DownloadCompleteReceiver"
+550-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:496:13-62
+551            android:exported="true" >
+551-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:497:13-36
+552            <intent-filter>
+552-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:498:13-500:29
+553                <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+553-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:499:17-82
+553-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:499:25-79
+554            </intent-filter>
+555        </receiver>
+556
+557        <!-- Chrome-Style Search AppWidget Provider -->
+558        <receiver
+558-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:504:9-514:20
+559            android:name="com.onyx.browser.ui.widget.SearchWidgetProvider"
+559-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:505:13-59
+560            android:exported="true" >
+560-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:506:13-36
+561            <intent-filter>
+561-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:507:13-510:29
+562                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+562-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:508:17-84
+562-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:508:25-81
+563                <action android:name="com.onyx.browser.action.UPDATE_SEARCH_WIDGET" />
+563-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:509:17-87
+563-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:509:25-84
+564            </intent-filter>
+565
+566            <meta-data
+566-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:511:13-513:62
+567                android:name="android.appwidget.provider"
+567-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:512:17-58
+568                android:resource="@xml/search_widget_info" />
+568-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:513:17-59
+569        </receiver>
+570
+571        <!-- Pinned Widget Confirmation Broadcast Receiver -->
+572        <receiver
+572-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:517:9-519:40
+573            android:name="com.onyx.browser.ui.widget.SearchWidgetPinnedReceiver"
+573-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:518:13-65
+574            android:exported="false" />
+574-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:519:13-37
+575
+576        <!-- Close All Incognito Tabs Broadcast Receiver -->
+577        <receiver
+577-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:522:9-528:20
+578            android:name="com.onyx.browser.incognito.IncognitoNotificationReceiver"
+578-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:523:13-68
+579            android:exported="false" >
+579-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:524:13-37
+580            <intent-filter>
+580-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:525:13-527:29
+581                <action android:name="com.onyx.browser.action.CLOSE_ALL_INCOGNITO" />
+581-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:526:17-86
+581-->/home/ahmed/Desktop/onyixo/app/src/main/AndroidManifest.xml:526:25-83
+582            </intent-filter>
+583        </receiver>
+584
+585        <service
+585-->[androidx.camera:camera-camera2:1.3.4] /home/ahmed/.gradle/caches/8.10.2/transforms/a23466d91b96d7c1187878f7a5c150b9/transformed/camera-camera2-1.3.4/AndroidManifest.xml:24:9-33:19
+586            android:name="androidx.camera.core.impl.MetadataHolderService"
+586-->[androidx.camera:camera-camera2:1.3.4] /home/ahmed/.gradle/caches/8.10.2/transforms/a23466d91b96d7c1187878f7a5c150b9/transformed/camera-camera2-1.3.4/AndroidManifest.xml:25:13-75
+587            android:enabled="false"
+587-->[androidx.camera:camera-camera2:1.3.4] /home/ahmed/.gradle/caches/8.10.2/transforms/a23466d91b96d7c1187878f7a5c150b9/transformed/camera-camera2-1.3.4/AndroidManifest.xml:26:13-36
+588            android:exported="false" >
+588-->[androidx.camera:camera-camera2:1.3.4] /home/ahmed/.gradle/caches/8.10.2/transforms/a23466d91b96d7c1187878f7a5c150b9/transformed/camera-camera2-1.3.4/AndroidManifest.xml:27:13-37
+589            <meta-data
+589-->[androidx.camera:camera-camera2:1.3.4] /home/ahmed/.gradle/caches/8.10.2/transforms/a23466d91b96d7c1187878f7a5c150b9/transformed/camera-camera2-1.3.4/AndroidManifest.xml:30:13-32:89
+590                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+590-->[androidx.camera:camera-camera2:1.3.4] /home/ahmed/.gradle/caches/8.10.2/transforms/a23466d91b96d7c1187878f7a5c150b9/transformed/camera-camera2-1.3.4/AndroidManifest.xml:31:17-103
+591                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+591-->[androidx.camera:camera-camera2:1.3.4] /home/ahmed/.gradle/caches/8.10.2/transforms/a23466d91b96d7c1187878f7a5c150b9/transformed/camera-camera2-1.3.4/AndroidManifest.xml:32:17-86
+592        </service>
+593        <service
+593-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ahmed/.gradle/caches/8.10.2/transforms/e481691ed9e1293798f66d1c956e485e/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:9:9-15:19
+594            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+594-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ahmed/.gradle/caches/8.10.2/transforms/e481691ed9e1293798f66d1c956e485e/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:10:13-91
+595            android:directBootAware="true"
+595-->[com.google.mlkit:common:18.11.0] /home/ahmed/.gradle/caches/8.10.2/transforms/8345ce67362d0b97ed97dbc1775869f8/transformed/common-18.11.0/AndroidManifest.xml:17:13-43
+596            android:exported="false" >
+596-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ahmed/.gradle/caches/8.10.2/transforms/e481691ed9e1293798f66d1c956e485e/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:11:13-37
+597            <meta-data
+597-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ahmed/.gradle/caches/8.10.2/transforms/e481691ed9e1293798f66d1c956e485e/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:12:13-14:85
+598                android:name="com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar"
+598-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ahmed/.gradle/caches/8.10.2/transforms/e481691ed9e1293798f66d1c956e485e/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:13:17-120
+599                android:value="com.google.firebase.components.ComponentRegistrar" />
+599-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /home/ahmed/.gradle/caches/8.10.2/transforms/e481691ed9e1293798f66d1c956e485e/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:14:17-82
+600            <meta-data
+600-->[com.google.mlkit:vision-common:17.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/1f591221ce4052156242ebae7bf7b74d/transformed/vision-common-17.3.0/AndroidManifest.xml:12:13-14:85
+601                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+601-->[com.google.mlkit:vision-common:17.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/1f591221ce4052156242ebae7bf7b74d/transformed/vision-common-17.3.0/AndroidManifest.xml:13:17-124
+602                android:value="com.google.firebase.components.ComponentRegistrar" />
+602-->[com.google.mlkit:vision-common:17.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/1f591221ce4052156242ebae7bf7b74d/transformed/vision-common-17.3.0/AndroidManifest.xml:14:17-82
+603            <meta-data
+603-->[com.google.mlkit:common:18.11.0] /home/ahmed/.gradle/caches/8.10.2/transforms/8345ce67362d0b97ed97dbc1775869f8/transformed/common-18.11.0/AndroidManifest.xml:20:13-22:85
+604                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+604-->[com.google.mlkit:common:18.11.0] /home/ahmed/.gradle/caches/8.10.2/transforms/8345ce67362d0b97ed97dbc1775869f8/transformed/common-18.11.0/AndroidManifest.xml:21:17-120
+605                android:value="com.google.firebase.components.ComponentRegistrar" />
+605-->[com.google.mlkit:common:18.11.0] /home/ahmed/.gradle/caches/8.10.2/transforms/8345ce67362d0b97ed97dbc1775869f8/transformed/common-18.11.0/AndroidManifest.xml:22:17-82
+606        </service>
+607
+608        <provider
+608-->[com.google.mlkit:common:18.11.0] /home/ahmed/.gradle/caches/8.10.2/transforms/8345ce67362d0b97ed97dbc1775869f8/transformed/common-18.11.0/AndroidManifest.xml:9:9-13:38
+609            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+609-->[com.google.mlkit:common:18.11.0] /home/ahmed/.gradle/caches/8.10.2/transforms/8345ce67362d0b97ed97dbc1775869f8/transformed/common-18.11.0/AndroidManifest.xml:10:13-78
+610            android:authorities="com.onyx.browser.wyclch.mlkitinitprovider"
+610-->[com.google.mlkit:common:18.11.0] /home/ahmed/.gradle/caches/8.10.2/transforms/8345ce67362d0b97ed97dbc1775869f8/transformed/common-18.11.0/AndroidManifest.xml:11:13-69
+611            android:exported="false"
+611-->[com.google.mlkit:common:18.11.0] /home/ahmed/.gradle/caches/8.10.2/transforms/8345ce67362d0b97ed97dbc1775869f8/transformed/common-18.11.0/AndroidManifest.xml:12:13-37
+612            android:initOrder="99" />
+612-->[com.google.mlkit:common:18.11.0] /home/ahmed/.gradle/caches/8.10.2/transforms/8345ce67362d0b97ed97dbc1775869f8/transformed/common-18.11.0/AndroidManifest.xml:13:13-35
+613
+614        <service
+614-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:24:9-32:19
+615            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
+615-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:25:13-94
+616            android:enabled="true"
+616-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:26:13-35
+617            android:exported="false" >
+617-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:27:13-37
+618            <meta-data
+618-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:29:13-31:104
+619                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
+619-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:30:17-76
+620                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
+620-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:31:17-101
+621        </service>
+622
+623        <activity
+623-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:34:9-41:20
+624            android:name="androidx.credentials.playservices.HiddenActivity"
+624-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:35:13-76
+625            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+625-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:36:13-87
+626            android:enabled="true"
+626-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:37:13-35
+627            android:exported="false"
+627-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:38:13-37
+628            android:fitsSystemWindows="true"
+628-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:39:13-45
+629            android:theme="@style/Theme.Hidden" >
+629-->[androidx.credentials:credentials-play-services-auth:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/edac4baf6cbadfa5dbcbe00994368f6e/transformed/credentials-play-services-auth-1.3.0/AndroidManifest.xml:40:13-48
+630        </activity>
+631        <activity
+631-->[com.google.android.gms:play-services-auth:21.1.1] /home/ahmed/.gradle/caches/8.10.2/transforms/79dd429936d34376916d008064b917ff/transformed/play-services-auth-21.1.1/AndroidManifest.xml:23:9-27:75
+632            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+632-->[com.google.android.gms:play-services-auth:21.1.1] /home/ahmed/.gradle/caches/8.10.2/transforms/79dd429936d34376916d008064b917ff/transformed/play-services-auth-21.1.1/AndroidManifest.xml:24:13-93
+633            android:excludeFromRecents="true"
+633-->[com.google.android.gms:play-services-auth:21.1.1] /home/ahmed/.gradle/caches/8.10.2/transforms/79dd429936d34376916d008064b917ff/transformed/play-services-auth-21.1.1/AndroidManifest.xml:25:13-46
+634            android:exported="false"
+634-->[com.google.android.gms:play-services-auth:21.1.1] /home/ahmed/.gradle/caches/8.10.2/transforms/79dd429936d34376916d008064b917ff/transformed/play-services-auth-21.1.1/AndroidManifest.xml:26:13-37
+635            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+635-->[com.google.android.gms:play-services-auth:21.1.1] /home/ahmed/.gradle/caches/8.10.2/transforms/79dd429936d34376916d008064b917ff/transformed/play-services-auth-21.1.1/AndroidManifest.xml:27:13-72
+636        <!--
+637            Service handling Google Sign-In user revocation. For apps that do not integrate with
+638            Google Sign-In, this service will never be started.
+639        -->
+640        <service
+640-->[com.google.android.gms:play-services-auth:21.1.1] /home/ahmed/.gradle/caches/8.10.2/transforms/79dd429936d34376916d008064b917ff/transformed/play-services-auth-21.1.1/AndroidManifest.xml:33:9-37:51
+641            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+641-->[com.google.android.gms:play-services-auth:21.1.1] /home/ahmed/.gradle/caches/8.10.2/transforms/79dd429936d34376916d008064b917ff/transformed/play-services-auth-21.1.1/AndroidManifest.xml:34:13-89
+642            android:exported="true"
+642-->[com.google.android.gms:play-services-auth:21.1.1] /home/ahmed/.gradle/caches/8.10.2/transforms/79dd429936d34376916d008064b917ff/transformed/play-services-auth-21.1.1/AndroidManifest.xml:35:13-36
+643            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+643-->[com.google.android.gms:play-services-auth:21.1.1] /home/ahmed/.gradle/caches/8.10.2/transforms/79dd429936d34376916d008064b917ff/transformed/play-services-auth-21.1.1/AndroidManifest.xml:36:13-107
+644            android:visibleToInstantApps="true" />
+644-->[com.google.android.gms:play-services-auth:21.1.1] /home/ahmed/.gradle/caches/8.10.2/transforms/79dd429936d34376916d008064b917ff/transformed/play-services-auth-21.1.1/AndroidManifest.xml:37:13-48
+645
+646        <activity
+646-->[com.google.android.gms:play-services-base:18.5.0] /home/ahmed/.gradle/caches/8.10.2/transforms/dbacc83337f71275087189fa64d32af2/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+647            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+647-->[com.google.android.gms:play-services-base:18.5.0] /home/ahmed/.gradle/caches/8.10.2/transforms/dbacc83337f71275087189fa64d32af2/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+648            android:exported="false"
+648-->[com.google.android.gms:play-services-base:18.5.0] /home/ahmed/.gradle/caches/8.10.2/transforms/dbacc83337f71275087189fa64d32af2/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+649            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+649-->[com.google.android.gms:play-services-base:18.5.0] /home/ahmed/.gradle/caches/8.10.2/transforms/dbacc83337f71275087189fa64d32af2/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+650
+651        <meta-data
+651-->[com.google.android.gms:play-services-basement:18.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/7c0fef3f35c9bf4880c31a8231a8723f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+652            android:name="com.google.android.gms.version"
+652-->[com.google.android.gms:play-services-basement:18.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/7c0fef3f35c9bf4880c31a8231a8723f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+653            android:value="@integer/google_play_services_version" />
+653-->[com.google.android.gms:play-services-basement:18.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/7c0fef3f35c9bf4880c31a8231a8723f/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+654
+655        <provider
+655-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:29:9-37:20
+656            android:name="androidx.startup.InitializationProvider"
+656-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:30:13-67
+657            android:authorities="com.onyx.browser.wyclch.androidx-startup"
+657-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:31:13-68
+658            android:exported="false" >
+658-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:32:13-37
+659            <meta-data
+659-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:34:13-36:52
+660                android:name="androidx.work.WorkManagerInitializer"
+660-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:35:17-68
+661                android:value="androidx.startup" />
+661-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:36:17-49
+662            <meta-data
+662-->[androidx.emoji2:emoji2:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/727027bba0e9dca4ab90f56699d6499b/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+663                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+663-->[androidx.emoji2:emoji2:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/727027bba0e9dca4ab90f56699d6499b/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+664                android:value="androidx.startup" />
+664-->[androidx.emoji2:emoji2:1.3.0] /home/ahmed/.gradle/caches/8.10.2/transforms/727027bba0e9dca4ab90f56699d6499b/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+665            <meta-data
+665-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/ahmed/.gradle/caches/8.10.2/transforms/786b6373775c08d37e9b174efd2abd42/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
+666                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+666-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/ahmed/.gradle/caches/8.10.2/transforms/786b6373775c08d37e9b174efd2abd42/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
+667                android:value="androidx.startup" />
+667-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/ahmed/.gradle/caches/8.10.2/transforms/786b6373775c08d37e9b174efd2abd42/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
+668            <meta-data
+668-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+669                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+669-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+670                android:value="androidx.startup" />
+670-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+671        </provider>
+672
+673        <service
+673-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:39:9-45:35
+674            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+674-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:40:13-88
+675            android:directBootAware="false"
+675-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:41:13-44
+676            android:enabled="@bool/enable_system_alarm_service_default"
+676-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:42:13-72
+677            android:exported="false" />
+677-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:43:13-37
+678        <service
+678-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:46:9-52:35
+679            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+679-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:47:13-84
+680            android:directBootAware="false"
+680-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:48:13-44
+681            android:enabled="@bool/enable_system_job_service_default"
+681-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:49:13-70
+682            android:exported="true"
+682-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:50:13-36
+683            android:permission="android.permission.BIND_JOB_SERVICE" />
+683-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:51:13-69
+684        <service
+684-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:53:9-59:35
+685            android:name="androidx.work.impl.foreground.SystemForegroundService"
+685-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:54:13-81
+686            android:directBootAware="false"
+686-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:55:13-44
+687            android:enabled="@bool/enable_system_foreground_service_default"
+687-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:56:13-77
+688            android:exported="false" />
+688-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:57:13-37
+689
+690        <receiver
+690-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:61:9-66:35
+691            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+691-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:62:13-88
+692            android:directBootAware="false"
+692-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:63:13-44
+693            android:enabled="true"
+693-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:64:13-35
+694            android:exported="false" />
+694-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:65:13-37
+695        <receiver
+695-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:67:9-77:20
+696            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+696-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:68:13-106
+697            android:directBootAware="false"
+697-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:69:13-44
+698            android:enabled="false"
+698-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:70:13-36
+699            android:exported="false" >
+699-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:71:13-37
+700            <intent-filter>
+700-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:73:13-76:29
+701                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+701-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:74:17-87
+701-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:74:25-84
+702                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+702-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:75:17-90
+702-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:75:25-87
+703            </intent-filter>
+704        </receiver>
+705        <receiver
+705-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:78:9-88:20
+706            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+706-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:79:13-104
+707            android:directBootAware="false"
+707-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:80:13-44
+708            android:enabled="false"
+708-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:81:13-36
+709            android:exported="false" >
+709-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:82:13-37
+710            <intent-filter>
+710-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:84:13-87:29
+711                <action android:name="android.intent.action.BATTERY_OKAY" />
+711-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:85:17-77
+711-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:85:25-74
+712                <action android:name="android.intent.action.BATTERY_LOW" />
+712-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:86:17-76
+712-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:86:25-73
+713            </intent-filter>
+714        </receiver>
+715        <receiver
+715-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:89:9-99:20
+716            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+716-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:90:13-104
+717            android:directBootAware="false"
+717-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:91:13-44
+718            android:enabled="false"
+718-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:92:13-36
+719            android:exported="false" >
+719-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:93:13-37
+720            <intent-filter>
+720-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:95:13-98:29
+721                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+721-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:96:17-83
+721-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:96:25-80
+722                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+722-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:97:17-82
+722-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:97:25-79
+723            </intent-filter>
+724        </receiver>
+725        <receiver
+725-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:100:9-109:20
+726            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+726-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:101:13-103
+727            android:directBootAware="false"
+727-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:102:13-44
+728            android:enabled="false"
+728-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:103:13-36
+729            android:exported="false" >
+729-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:104:13-37
+730            <intent-filter>
+730-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:106:13-108:29
+731                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+731-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:107:17-79
+731-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:107:25-76
+732            </intent-filter>
+733        </receiver>
+734        <receiver
+734-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:110:9-121:20
+735            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+735-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:111:13-88
+736            android:directBootAware="false"
+736-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:112:13-44
+737            android:enabled="false"
+737-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:113:13-36
+738            android:exported="false" >
+738-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:114:13-37
+739            <intent-filter>
+739-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:116:13-120:29
+740                <action android:name="android.intent.action.BOOT_COMPLETED" />
+740-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:117:17-79
+740-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:117:25-76
+741                <action android:name="android.intent.action.TIME_SET" />
+741-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:118:17-73
+741-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:118:25-70
+742                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+742-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:119:17-81
+742-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:119:25-78
+743            </intent-filter>
+744        </receiver>
+745        <receiver
+745-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:122:9-131:20
+746            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+746-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:123:13-99
+747            android:directBootAware="false"
+747-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:124:13-44
+748            android:enabled="@bool/enable_system_alarm_service_default"
+748-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:125:13-72
+749            android:exported="false" >
+749-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:126:13-37
+750            <intent-filter>
+750-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:128:13-130:29
+751                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+751-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:129:17-98
+751-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:129:25-95
+752            </intent-filter>
+753        </receiver>
+754        <receiver
+754-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:132:9-142:20
+755            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+755-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:133:13-78
+756            android:directBootAware="false"
+756-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:134:13-44
+757            android:enabled="true"
+757-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:135:13-35
+758            android:exported="true"
+758-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:136:13-36
+759            android:permission="android.permission.DUMP" >
+759-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:137:13-57
+760            <intent-filter>
+760-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:139:13-141:29
+761                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+761-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:140:17-88
+761-->[androidx.work:work-runtime:2.10.0] /home/ahmed/.gradle/caches/8.10.2/transforms/c8dbbbb8c687f6c32fe56c5967cd933f/transformed/work-runtime-2.10.0/AndroidManifest.xml:140:25-85
+762            </intent-filter>
+763        </receiver>
+764
+765        <uses-library
+765-->[androidx.window:window:1.0.0] /home/ahmed/.gradle/caches/8.10.2/transforms/637f0381ba0f0a25d9e57b17be2ed507/transformed/window-1.0.0/AndroidManifest.xml:25:9-27:40
+766            android:name="androidx.window.extensions"
+766-->[androidx.window:window:1.0.0] /home/ahmed/.gradle/caches/8.10.2/transforms/637f0381ba0f0a25d9e57b17be2ed507/transformed/window-1.0.0/AndroidManifest.xml:26:13-54
+767            android:required="false" />
+767-->[androidx.window:window:1.0.0] /home/ahmed/.gradle/caches/8.10.2/transforms/637f0381ba0f0a25d9e57b17be2ed507/transformed/window-1.0.0/AndroidManifest.xml:27:13-37
+768        <uses-library
+768-->[androidx.window:window:1.0.0] /home/ahmed/.gradle/caches/8.10.2/transforms/637f0381ba0f0a25d9e57b17be2ed507/transformed/window-1.0.0/AndroidManifest.xml:28:9-30:40
+769            android:name="androidx.window.sidecar"
+769-->[androidx.window:window:1.0.0] /home/ahmed/.gradle/caches/8.10.2/transforms/637f0381ba0f0a25d9e57b17be2ed507/transformed/window-1.0.0/AndroidManifest.xml:29:13-51
+770            android:required="false" />
+770-->[androidx.window:window:1.0.0] /home/ahmed/.gradle/caches/8.10.2/transforms/637f0381ba0f0a25d9e57b17be2ed507/transformed/window-1.0.0/AndroidManifest.xml:30:13-37
+771
+772        <activity
+772-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/ahmed/.gradle/caches/8.10.2/transforms/e4090b24b113b3f371d0b3896f795bdc/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
+773            android:name="androidx.compose.ui.tooling.PreviewActivity"
+773-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/ahmed/.gradle/caches/8.10.2/transforms/e4090b24b113b3f371d0b3896f795bdc/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
+774            android:exported="true" />
+774-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/ahmed/.gradle/caches/8.10.2/transforms/e4090b24b113b3f371d0b3896f795bdc/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
+775
+776        <service
+776-->[androidx.room:room-runtime:2.6.1] /home/ahmed/.gradle/caches/8.10.2/transforms/0367ae9498ca85befbbefde661fc7f42/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
+777            android:name="androidx.room.MultiInstanceInvalidationService"
+777-->[androidx.room:room-runtime:2.6.1] /home/ahmed/.gradle/caches/8.10.2/transforms/0367ae9498ca85befbbefde661fc7f42/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
+778            android:directBootAware="true"
+778-->[androidx.room:room-runtime:2.6.1] /home/ahmed/.gradle/caches/8.10.2/transforms/0367ae9498ca85befbbefde661fc7f42/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
+779            android:exported="false" />
+779-->[androidx.room:room-runtime:2.6.1] /home/ahmed/.gradle/caches/8.10.2/transforms/0367ae9498ca85befbbefde661fc7f42/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+780
+781        <receiver
+781-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+782            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+782-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+783            android:directBootAware="false"
+783-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+784            android:enabled="true"
+784-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+785            android:exported="true"
+785-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+786            android:permission="android.permission.DUMP" >
+786-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+787            <intent-filter>
+787-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+788                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+788-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+788-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+789            </intent-filter>
+790            <intent-filter>
+790-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+791                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+791-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+791-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+792            </intent-filter>
+793            <intent-filter>
+793-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+794                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+794-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+794-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+795            </intent-filter>
+796            <intent-filter>
+796-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+797                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+797-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+797-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/ahmed/.gradle/caches/8.10.2/transforms/f87477f5b530f2a38e6bafb85be373c5/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+798            </intent-filter>
+799        </receiver>
+800
+801        <service
+801-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ahmed/.gradle/caches/8.10.2/transforms/e4368781918cf03fda876057323ab9f3/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
+802            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+802-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ahmed/.gradle/caches/8.10.2/transforms/e4368781918cf03fda876057323ab9f3/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
+803            android:exported="false" >
+803-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ahmed/.gradle/caches/8.10.2/transforms/e4368781918cf03fda876057323ab9f3/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+804            <meta-data
+804-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ahmed/.gradle/caches/8.10.2/transforms/e4368781918cf03fda876057323ab9f3/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
+805                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+805-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ahmed/.gradle/caches/8.10.2/transforms/e4368781918cf03fda876057323ab9f3/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
+806                android:value="cct" />
+806-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /home/ahmed/.gradle/caches/8.10.2/transforms/e4368781918cf03fda876057323ab9f3/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
+807        </service>
+808        <service
+808-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/ahmed/.gradle/caches/8.10.2/transforms/18212abd8b90ba648435fd481f52fafe/transformed/transport-runtime-2.2.6/AndroidManifest.xml:26:9-30:19
+809            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+809-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/ahmed/.gradle/caches/8.10.2/transforms/18212abd8b90ba648435fd481f52fafe/transformed/transport-runtime-2.2.6/AndroidManifest.xml:27:13-117
+810            android:exported="false"
+810-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/ahmed/.gradle/caches/8.10.2/transforms/18212abd8b90ba648435fd481f52fafe/transformed/transport-runtime-2.2.6/AndroidManifest.xml:28:13-37
+811            android:permission="android.permission.BIND_JOB_SERVICE" >
+811-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/ahmed/.gradle/caches/8.10.2/transforms/18212abd8b90ba648435fd481f52fafe/transformed/transport-runtime-2.2.6/AndroidManifest.xml:29:13-69
+812        </service>
+813
+814        <receiver
+814-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/ahmed/.gradle/caches/8.10.2/transforms/18212abd8b90ba648435fd481f52fafe/transformed/transport-runtime-2.2.6/AndroidManifest.xml:32:9-34:40
+815            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+815-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/ahmed/.gradle/caches/8.10.2/transforms/18212abd8b90ba648435fd481f52fafe/transformed/transport-runtime-2.2.6/AndroidManifest.xml:33:13-132
+816            android:exported="false" />
+816-->[com.google.android.datatransport:transport-runtime:2.2.6] /home/ahmed/.gradle/caches/8.10.2/transforms/18212abd8b90ba648435fd481f52fafe/transformed/transport-runtime-2.2.6/AndroidManifest.xml:34:13-37
+817    </application>
+818
+819</manifest>
