@@ -73,12 +73,15 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Unarchive
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.DashboardCustomize
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.LibraryAdd
+import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.*
@@ -161,6 +164,9 @@ private val BraveTabSecondary = Color(0xFF47454F)
 private val BraveTabAccent = Color(0xFF434FCF)
 private val BraveTabMenuTint = Color(0xFF47454F)
 
+private fun TabItem.isHomeTab(): Boolean =
+    url.isBlank() || url.startsWith("about:blank", ignoreCase = true)
+
 private data class TabSwitcherMenuItem(
     val label: String,
     val iconRes: Int,
@@ -175,7 +181,8 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
     private val onNewTabRequested: (Boolean) -> Unit = {},
     private val onSearchRequested: (() -> Unit)? = null,
     private val initialOpenedGroupId: String? = null,
-    private val isDirectGroupPreviewOnly: Boolean = false
+    private val isDirectGroupPreviewOnly: Boolean = false,
+    private val homeThumbnailProvider: ((Boolean) -> Bitmap?)? = null
 ) : DialogFragment() {
 
     private val tabManager: TabCoordinator by lazy {
@@ -366,6 +373,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
 
         // Group options bottom sheet state
         var selectedGroupForOptions by remember { mutableStateOf<TabGroupItem?>(null) }
+        var directPreviewOnly by remember { mutableStateOf(isDirectGroupPreviewOnly) }
 
         BackHandler(enabled = isSelectionMode) {
             isSelectionMode = false
@@ -376,7 +384,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         LaunchedEffect(currentGroups, isViewingIncognito) {
             if (openedGroupId != null && currentGroups.none { it.id == openedGroupId }) {
                 openedGroupId = null
-                if (isDirectGroupPreviewOnly && !isDismissing) {
+                if (directPreviewOnly && !isDismissing) {
                     isDismissing = true
                     dismissAllowingStateLoss()
                 }
@@ -385,11 +393,15 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
 
         val groupMap = remember(currentGroups) { currentGroups.associateBy { it.id } }
         val openedGroup = openedGroupId?.let { groupMap[it] }
+        val hasEmptyTabs = remember(currentTabs) { currentTabs.any { it.isHomeTab() } }
+        val homeThumbnail = remember(rev, isViewingIncognito, hasEmptyTabs, currentTabs) {
+            if (hasEmptyTabs) homeThumbnailProvider?.invoke(isViewingIncognito) else null
+        }
         val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
         val screenBackground = if (isDarkTheme) Color(0xFF161616) else BraveTabBackground
 
         Box(modifier = Modifier.fillMaxSize().background(screenBackground)) {
-            if (!isDirectGroupPreviewOnly) {
+            if (!directPreviewOnly) {
             Scaffold(
                 topBar = {
                     TabSwitcherTopBar(
@@ -761,6 +773,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                             groupTabs = groupTabs,
                                             isGroupActive = isGroupActive,
                                             snapshotRevision = rev,
+                                            homeThumbnail = homeThumbnail,
                                             onGroupClick = {
                                                 if (!isSelectionMode) {
                                                     openedGroupId = group.id
@@ -775,6 +788,17 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                                 if (!isSelectionMode) {
                                                     selectedGroupForOptions = group
                                                 }
+                                            },
+                                            onAddTabInGroup = {
+                                                if (isDismissing || isSelectionMode) return@TabGroupCard
+                                                isDismissing = true
+                                                val newTab = tabManager.createNewTab(
+                                                    isIncognito = isViewingIncognito,
+                                                    groupId = group.id
+                                                )
+                                                tabManager.selectTab(newTab)
+                                                onTabSelected(newTab)
+                                                dismissAllowingStateLoss()
                                             },
                                             onCloseGroup = {
                                                 if (isDismissing || isSelectionMode) return@TabGroupCard
@@ -795,8 +819,12 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                         val isLocked = tab.isIncognito && prefs.isBiometricIncognitoEnabled && !tabManager.isIncognitoUnlocked
                                         val isActive = tab.id == activeTab?.id
                                         val isSelectedInBatch = isSelectionMode && tab.id in selectedTabIds
-                                        val snapshot = remember(tab.id, isLocked, rev) {
-                                            if (isLocked) null else tabManager.getSnapshot(tab.id)
+                                        val snapshot = remember(tab.id, isLocked, rev, homeThumbnail) {
+                                            when {
+                                                isLocked -> null
+                                                tab.isHomeTab() -> homeThumbnail
+                                                else -> tabManager.getSnapshot(tab.id)
+                                            }
                                         }
 
                                         TabCard(
@@ -855,7 +883,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             }
             }
 
-            // Full-screen Tab Group Preview Overlay (2nd image: header with back + color dot + title + 3-dot, grid of group tabs, bottom-center + FAB)
+            // Full-screen Tab Group Preview Overlay (header with back + color dot + title + add/3-dot, grid of group tabs)
             if (openedGroup != null) {
                 val groupTabs = remember(currentTabs, openedGroup.id) {
                     currentTabs.filter { it.groupId == openedGroup.id }
@@ -866,8 +894,9 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                     activeTabId = activeTab?.id,
                     spanCount = spanCount,
                     snapshotRevision = rev,
+                    homeThumbnail = homeThumbnail,
                     onBack = {
-                        if (isDirectGroupPreviewOnly) {
+                        if (directPreviewOnly) {
                             if (!isDismissing) {
                                 isDismissing = true
                                 dismissAllowingStateLoss()
@@ -906,7 +935,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             tabManager.closeTab(tab)
                             showUndoToastForTab(tab)
                             if (wasLastInGroup) {
-                                if (isDirectGroupPreviewOnly) {
+                                if (directPreviewOnly) {
                                     isDismissing = true
                                     dismissAllowingStateLoss()
                                 } else {
@@ -1156,17 +1185,21 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                     )
                 }
 
-                // Group Options Bottom Sheet (Edit Group Name, Add Existing Tabs, Ungroup, Close Group)
+                // Group Options Menu (Select Tabs, Edit Name, Edit Color, Close Group, Delete Group)
                 selectedGroupForOptions?.let { group ->
-                    val availableToAddCount = currentTabs.count { it.groupId != group.id }
-                    TabGroupOptionsBottomSheet(
-                        group = group,
-                        tabCount = currentTabs.count { it.groupId == group.id },
-                        hasAvailableTabsToAdd = availableToAddCount > 0,
-                        onAddExistingTabsToGroup = {
-                            val g = group
+                    TabGroupFloatingContextMenu(
+                        isDarkTheme = isDarkTheme,
+                        onSelectTabs = {
+                            val tabIds = currentTabs.filter { it.groupId == group.id }.map { it.id }
                             selectedGroupForOptions = null
-                            groupForAddingTabs = g
+                            if (openedGroupId == group.id) {
+                                openedGroupId = null
+                            }
+                            directPreviewOnly = false
+                            isViewingGroupsOnly = false
+                            isSelectionMode = true
+                            selectedTabIds.clear()
+                            selectedTabIds.addAll(tabIds)
                         },
                         onEditGroupName = {
                             val g = group
@@ -1175,19 +1208,10 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             initialTabForNewGroup = null
                             showGroupEditDialog = true
                         },
-                        onChangeColor = {
+                        onEditGroupColor = {
                             val g = group
                             selectedGroupForOptions = null
                             groupForColorPicker = g
-                        },
-                        onUngroup = {
-                            val g = group
-                            selectedGroupForOptions = null
-                            if (openedGroupId == g.id) {
-                                openedGroupId = null
-                            }
-                            tabManager.ungroupAllInGroup(g.id)
-                            refreshTabsList()
                         },
                         onCloseGroup = {
                             val g = group
@@ -1202,6 +1226,15 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                     showUndoToastForBatch(batch)
                                 }
                             }
+                            refreshTabsList()
+                        },
+                        onDeleteGroup = {
+                            val g = group
+                            selectedGroupForOptions = null
+                            if (openedGroupId == g.id) {
+                                openedGroupId = null
+                            }
+                            tabManager.ungroupAllInGroup(g.id)
                             refreshTabsList()
                         },
                         onDismiss = { selectedGroupForOptions = null }
@@ -1367,9 +1400,11 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         groupTabs: List<TabItem>,
         isGroupActive: Boolean,
         snapshotRevision: Int,
+        homeThumbnail: Bitmap? = null,
         onGroupClick: () -> Unit,
         onGroupColorClick: () -> Unit = {},
         onGroupOptionsClick: () -> Unit,
+        onAddTabInGroup: () -> Unit = {},
         onCloseGroup: () -> Unit,
         modifier: Modifier = Modifier,
         longClickEnabled: Boolean = true
@@ -1493,7 +1528,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                     )
             ) {
                 Column(modifier = Modifier.fillMaxSize()) {
-                    // Group Header Row (Color Dot + Title with smooth edge fade + 3-dot Menu)
+                    // Group Header Row (Color Dot + Title with smooth edge fade + Add + 3-dot Menu)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1537,6 +1572,20 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                             colors = listOf(Color.Transparent, containerBgColor)
                                         )
                                     )
+                            )
+                        }
+
+                        IconButton(
+                            onClick = {
+                                if (!isDismissingGroup) onAddTabInGroup()
+                            },
+                            modifier = Modifier.size(34.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = "New tab in group",
+                                tint = titleColor,
+                                modifier = Modifier.size(19.dp)
                             )
                         }
 
@@ -1591,8 +1640,8 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         if (slotTab != null) {
-                                            val miniSnapshot = remember(slotTab.id, snapshotRevision) {
-                                                tabManager.getSnapshot(slotTab.id)
+                                            val miniSnapshot = remember(slotTab.id, snapshotRevision, homeThumbnail) {
+                                                if (slotTab.isHomeTab()) homeThumbnail else tabManager.getSnapshot(slotTab.id)
                                             }
                                             if (miniSnapshot != null) {
                                                 Image(
@@ -1649,8 +1698,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
     }
 
     /**
-     * Full-screen overlay showing all tabs inside a selected Tab Group with a bottom-center '+' FAB
-     * to create a new tab directly in that group (matching the 2nd reference image).
+     * Full-screen overlay showing all tabs inside a selected Tab Group.
      */
     @Composable
     private fun TabGroupPreviewOverlay(
@@ -1659,6 +1707,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         activeTabId: String?,
         spanCount: Int,
         snapshotRevision: Int,
+        homeThumbnail: Bitmap? = null,
         onBack: () -> Unit,
         onEditGroupClick: () -> Unit,
         onChangeColorClick: () -> Unit = {},
@@ -1706,7 +1755,6 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         val groupColor = parseHexColor(group.colorHex, Color(0xFF8AB4F8))
         val isDark = isSystemInDarkTheme()
         val containerColor = if (isDark) Color(0xFF212124) else MaterialTheme.colorScheme.surface
-        val fabBgColor = if (isDark) Color(0xFF171717) else MaterialTheme.colorScheme.surfaceVariant
 
         Box(
             modifier = Modifier
@@ -1738,7 +1786,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             ) {
                 Box(modifier = Modifier.fillMaxSize()) {
                     Column(modifier = Modifier.fillMaxSize()) {
-                        // Top Header Bar: Back Arrow | Centered Color Circle + Group Title | 3-dot Menu
+                        // Top Header Bar: Back Arrow | Centered Color Circle + Group Title | Add + 3-dot Menu
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -1791,6 +1839,18 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             }
 
                             IconButton(
+                                onClick = onAddTabInGroup,
+                                modifier = Modifier.size(44.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Add,
+                                    contentDescription = "New tab in group",
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
+
+                            IconButton(
                                 onClick = onGroupOptionsClick,
                                 modifier = Modifier.size(44.dp)
                             ) {
@@ -1811,7 +1871,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
-                                    text = "No tabs in this group. Tap + below to add one.",
+                                    text = "No tabs in this group. Tap + above to add one.",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -1832,7 +1892,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                         start = 14.dp,
                                         end = 14.dp,
                                         top = 14.dp,
-                                        bottom = 92.dp
+                                        bottom = 14.dp
                                     ),
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -1847,8 +1907,8 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                                 .then(if (dragState.draggingKey == key) Modifier else Modifier.animateItem())
                                                 .tabDragVisual(key, dragState, groupColor, previewCornerPx)
                                             val isActive = tab.id == activeTabId
-                                            val snapshot = remember(tab.id, snapshotRevision) {
-                                                tabManager.getSnapshot(tab.id)
+                                            val snapshot = remember(tab.id, snapshotRevision, homeThumbnail) {
+                                                if (tab.isHomeTab()) homeThumbnail else tabManager.getSnapshot(tab.id)
                                             }
                                             TabCard(
                                                 modifier = itemModifier,
@@ -1885,32 +1945,6 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                         }
                     }
 
-                    // Bottom-Center Circular '+' Button to create a new tab inside this group
-                    Surface(
-                        shape = CircleShape,
-                        color = fabBgColor,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)),
-                        shadowElevation = 8.dp,
-                        tonalElevation = 0.dp,
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(bottom = 18.dp)
-                            .size(56.dp)
-                            .clip(CircleShape)
-                            .clickable(onClick = onAddTabInGroup)
-                    ) {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_add),
-                                contentDescription = "New tab in group",
-                                tint = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                    }
                 }
             }
         }
@@ -2310,6 +2344,107 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             tint = contentColor,
                             tag = "tab_menu_close_tab",
                             onClick = onCloseTab
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun TabGroupFloatingContextMenu(
+        isDarkTheme: Boolean,
+        onSelectTabs: () -> Unit,
+        onEditGroupName: () -> Unit,
+        onEditGroupColor: () -> Unit,
+        onCloseGroup: () -> Unit,
+        onDeleteGroup: () -> Unit,
+        onDismiss: () -> Unit
+    ) {
+        val menuBg = if (isDarkTheme) Color(0xFF2C2C30) else MaterialTheme.colorScheme.surface
+        val contentColor = MaterialTheme.colorScheme.onSurface
+
+        Dialog(
+            onDismissRequest = onDismiss,
+            properties = DialogProperties(
+                dismissOnBackPress = true,
+                dismissOnClickOutside = true,
+                usePlatformDefaultWidth = false
+            )
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.25f))
+                    .clickable(
+                        interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                        indication = null,
+                        onClick = onDismiss
+                    )
+                    .padding(horizontal = 24.dp, vertical = 48.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(22.dp),
+                    color = menuBg,
+                    tonalElevation = 0.dp,
+                    shadowElevation = 16.dp,
+                    border = BorderStroke(
+                        1.dp,
+                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (isDarkTheme) 0.18f else 0.35f)
+                    ),
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .width(256.dp)
+                        .clickable(
+                            interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                            indication = null,
+                            onClick = {}
+                        )
+                        .testTag("tab_group_context_menu")
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp)
+                    ) {
+                        FloatingMenuRow(
+                            icon = Icons.Outlined.CheckCircle,
+                            label = "Select tabs",
+                            tint = contentColor,
+                            tag = "group_menu_select_tabs",
+                            onClick = onSelectTabs
+                        )
+
+                        FloatingMenuRow(
+                            icon = Icons.Outlined.Edit,
+                            label = "Edit group name",
+                            tint = contentColor,
+                            tag = "group_menu_edit_name",
+                            onClick = onEditGroupName
+                        )
+
+                        FloatingMenuRow(
+                            icon = Icons.Outlined.Palette,
+                            label = "Edit group color",
+                            tint = contentColor,
+                            tag = "group_menu_edit_color",
+                            onClick = onEditGroupColor
+                        )
+
+                        FloatingMenuRow(
+                            icon = Icons.Default.Close,
+                            label = stringResource(R.string.close_group),
+                            tint = contentColor,
+                            tag = "group_menu_close_group",
+                            onClick = onCloseGroup
+                        )
+
+                        FloatingMenuRow(
+                            icon = Icons.Outlined.Delete,
+                            label = "Delete group",
+                            tint = contentColor,
+                            tag = "group_menu_delete_group",
+                            onClick = onDeleteGroup
                         )
                     }
                 }

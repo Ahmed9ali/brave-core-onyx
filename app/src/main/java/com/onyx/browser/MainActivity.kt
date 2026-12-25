@@ -16,6 +16,7 @@ import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Rect
 import android.net.ConnectivityManager
 import android.net.Network
@@ -1205,7 +1206,8 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
                 },
                 onSearchRequested = {
                     searchController.enterSearchMode()
-                }
+                },
+                homeThumbnailProvider = { isIncognito -> captureHomeThumbnail(isIncognito) }
             )
 
             if (activeTabId != null && activeWebView != null) {
@@ -1258,7 +1260,8 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
                                     searchController.enterSearchMode()
                                 },
                                 initialOpenedGroupId = group.id,
-                                isDirectGroupPreviewOnly = true
+                                isDirectGroupPreviewOnly = true,
+                                homeThumbnailProvider = { isIncognito -> captureHomeThumbnail(isIncognito) }
                             )
 
                             if (activeTabId != null && activeWebView != null) {
@@ -1527,6 +1530,49 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
                 isInPipMode = isInPipMode(),
                 hasCustomVideoView = customVideoView != null
             )
+        }
+    }
+
+    fun captureHomeThumbnail(isIncognito: Boolean): Bitmap? {
+        if (!::binding.isInitialized || isFinishing || isDestroyed) return null
+        val activeIsIncognito = tabManager.activeTab.value?.isIncognito == true
+        val switchedAppearance = ::homeScreenController.isInitialized && activeIsIncognito != isIncognito
+        if (switchedAppearance) {
+            homeScreenController.updateIncognitoUI(isIncognito)
+        }
+        try {
+            val root = binding.homeLayout.root
+            val parent = root.parent as? View
+            val width = root.width.takeIf { it > 0 }
+                ?: parent?.width?.takeIf { it > 0 }
+                ?: binding.contentContainer.width
+            val height = root.height.takeIf { it > 0 }
+                ?: parent?.height?.takeIf { it > 0 }
+                ?: binding.contentContainer.height
+            if (width <= 0 || height <= 0) return null
+            if (switchedAppearance || root.width != width || root.height != height) {
+                root.measure(
+                    View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY)
+                )
+                root.layout(0, 0, width, height)
+            }
+            val scale = (360f / width).coerceAtMost(1f)
+            val bitmap = Bitmap.createBitmap(
+                (width * scale).toInt().coerceAtLeast(1),
+                (height * scale).toInt().coerceAtLeast(1),
+                Bitmap.Config.RGB_565
+            )
+            val canvas = Canvas(bitmap)
+            canvas.scale(scale, scale)
+            root.draw(canvas)
+            return bitmap
+        } catch (_: Throwable) {
+            return null
+        } finally {
+            if (switchedAppearance) {
+                homeScreenController.updateIncognitoUI(activeIsIncognito)
+            }
         }
     }
 
