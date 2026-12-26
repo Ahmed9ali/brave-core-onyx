@@ -1,6 +1,38 @@
 package com.onyx.browser.ui.settings.shields
 
 import android.content.Intent
+import android.app.Activity
+import android.os.Build
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -22,7 +54,6 @@ import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -45,10 +76,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.onyx.browser.ui.components.CardContainer
-import com.onyx.browser.ui.components.PreferenceItem
 import com.onyx.browser.ui.components.RadioPreference
-import com.onyx.browser.ui.components.SwitchPreference
-import com.onyx.browser.ui.components.AppTopBar
 import com.onyx.browser.ui.settings.userscript.UserScriptsActivity
 import com.onyx.browser.ui.theme.OnyxTheme
 
@@ -122,6 +150,7 @@ class ShieldsActivity : ComponentActivity() {
 
             OnyxTheme(darkTheme = isDark, isAmoled = false) {
                 ShieldsScreen(
+                    darkTheme = isDark,
                     onBackClick = { finish() },
 
                     // Trackers & Ads
@@ -342,8 +371,42 @@ class ShieldsActivity : ComponentActivity() {
     }
 }
 
+private data class ShieldsPalette(
+    val background: Color,
+    val card: Color,
+    val text: Color,
+    val icon: Color,
+    val section: Color
+)
+
+private val ShieldsLightPalette = ShieldsPalette(
+    background = Color(0xFFFEE2D8),
+    card = Color(0xFFFFF8F6),
+    text = Color(0xFF271812),
+    icon = Color(0xFFA33E00),
+    section = Color(0xFF584239)
+)
+
+private val ShieldsDarkPalette = ShieldsPalette(
+    background = Color(0xFF362620),
+    card = Color(0xFF47352E),
+    text = Color(0xFFF9DDD2),
+    icon = Color(0xFFFFB596),
+    section = Color(0xFFDFC0B4)
+)
+
+private data class ShieldsItem(
+    val title: String,
+    val icon: ImageVector,
+    val subtitle: String? = null,
+    val onClick: (() -> Unit)? = null,
+    val switchState: Boolean? = null,
+    val onSwitchChange: ((Boolean) -> Unit)? = null
+)
+
 @Composable
 fun ShieldsScreen(
+    darkTheme: Boolean,
     onBackClick: () -> Unit,
     isAdBlock: Boolean,
     onAdBlockChange: (Boolean) -> Unit,
@@ -392,239 +455,412 @@ fun ShieldsScreen(
     isDoNotTrack: Boolean,
     onDoNotTrackChange: (Boolean) -> Unit
 ) {
-    val scrollState = rememberScrollState()
-
-    Scaffold(
-        topBar = {
-            AppTopBar(
-                title = "Shields & Privacy",
-                onBackClick = onBackClick
+    val context = LocalContext.current
+    val view = LocalView.current
+    val palette = remember(darkTheme, context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val scheme = if (darkTheme) {
+                dynamicDarkColorScheme(context)
+            } else {
+                dynamicLightColorScheme(context)
+            }
+            ShieldsPalette(
+                background = scheme.surfaceContainerHigh,
+                card = scheme.surfaceBright,
+                text = scheme.onSurface,
+                icon = scheme.primary,
+                section = scheme.onSurfaceVariant
             )
-        },
-        containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(scrollState)
-                .padding(bottom = 32.dp)
-        ) {
-            CategoryHeader("Trackers & Ads")
-            CardContainer {
-                SwitchPreference(
-                    title = "Manta Shields (AdBlock)",
-                    subtitle = "Block ads, malicious trackers, and popups natively via Brave adblock-rust",
-                    icon = Icons.Default.Shield,
-                    checked = isAdBlock,
-                    onCheckedChange = onAdBlockChange
-                )
+        } else if (darkTheme) {
+            ShieldsDarkPalette
+        } else {
+            ShieldsLightPalette
+        }
+    }
 
-                PreferenceItem(
-                    title = "Content Filter Lists & Rules",
-                    subtitle = "Manage EasyList, EasyPrivacy, uBlock filters, and custom rules",
-                    icon = Icons.Default.FilterList,
-                    onClick = onFilterListsClick
-                )
-            }
+    SideEffect {
+        val window = (view.context as? Activity)?.window ?: return@SideEffect
+        window.statusBarColor = palette.background.toArgb()
+        window.navigationBarColor = palette.background.toArgb()
+        val controller = WindowCompat.getInsetsController(window, view)
+        controller.isAppearanceLightStatusBars = !darkTheme
+        controller.isAppearanceLightNavigationBars = !darkTheme
+    }
 
-            CategoryHeader("Connections & HTTPS")
-            CardContainer {
-                SwitchPreference(
-                    title = "Auto-Redirect AMP Pages",
-                    subtitle = "Bypass Google AMP cache to load canonical websites directly",
-                    icon = Icons.Default.Https,
-                    checked = isAmpRedirect,
-                    onCheckedChange = onAmpRedirectChange
-                )
-
-                SwitchPreference(
-                    title = "De-AMP Tracking Links",
-                    subtitle = "Strip click-tracking query parameters from outgoing URLs",
-                    icon = Icons.Default.Security,
-                    checked = isTrackingRedirect,
-                    onCheckedChange = onTrackingRedirectChange
-                )
-
-                PreferenceItem(
-                    title = "HTTPS Upgrade Mode",
-                    subtitle = httpsModeText,
-                    icon = Icons.Default.Https,
-                    onClick = onHttpsModeClick
-                )
-            }
-
-            CategoryHeader("Scripts & Extensions")
-            CardContainer {
-                SwitchPreference(
-                    title = "Block All JavaScript",
-                    subtitle = "Disable JavaScript execution globally (can break interactive web pages)",
-                    icon = Icons.Default.Code,
-                    checked = isGlobalScriptBlocked,
-                    onCheckedChange = onGlobalScriptBlockedChange
-                )
-
-                PreferenceItem(
-                    title = "User Scripts Manager",
-                    subtitle = "Inject custom Tampermonkey & Violentmonkey scripts into web pages",
-                    icon = Icons.Default.Code,
-                    onClick = onManageUserScriptsClick
-                )
-            }
-
-            CategoryHeader("Cookies & Data Retention")
-            CardContainer {
-                PreferenceItem(
-                    title = "Cookie Blocking Policy",
-                    subtitle = cookieModeText,
-                    icon = Icons.Default.Security,
-                    onClick = onCookieModeClick
-                )
-
-                PreferenceItem(
-                    title = "Clear Data on Exit",
-                    subtitle = clearOnExitSummary,
-                    icon = Icons.Default.Shield,
-                    onClick = onClearOnExitClick
-                )
-            }
-
-            CategoryHeader("Fingerprinting & Device Protection")
-            CardContainer {
-                SwitchPreference(
-                    title = "Fingerprinting Protection",
-                    subtitle = "Randomize canvas, audio context, and hardware sensor signatures",
-                    icon = Icons.Default.Security,
-                    checked = isFingerprint,
-                    onCheckedChange = onFingerprintChange
-                )
-
-                SwitchPreference(
-                    title = "Language Fingerprint Protection",
-                    subtitle = "Standardize navigator.languages to mask regional device identity",
-                    icon = Icons.Default.Security,
-                    checked = isFingerprintLang,
-                    onCheckedChange = onFingerprintLangChange
-                )
-
-                SwitchPreference(
-                    title = "WebRTC IP Leak Protection",
-                    subtitle = "Prevent local and public IP discovery during WebRTC calls",
-                    icon = Icons.Default.Shield,
-                    checked = isWebRtc,
-                    onCheckedChange = onWebRtcChange
-                )
-            }
-
-            CategoryHeader("Element Blocking")
-            CardContainer {
-                SwitchPreference(
-                    title = "Cosmetic Element Blocking",
-                    subtitle = "Collapse ad placeholders and empty banners cleanly",
-                    icon = Icons.Default.FilterList,
-                    checked = isBlockElement,
-                    onCheckedChange = onBlockElementChange
-                )
-
-                SwitchPreference(
-                    title = "Element Blocking in Private Tabs",
-                    subtitle = "Apply cosmetic hides in incognito browsing sessions",
-                    icon = Icons.Default.FilterList,
-                    checked = isElementInPrivate,
-                    onCheckedChange = onElementInPrivateChange
-                )
-
-                PreferenceItem(
-                    title = "Manage Blocked Elements",
-                    subtitle = blockedElementsSummary,
-                    icon = Icons.Default.FilterList,
-                    onClick = onManageBlockedElementsClick
-                )
-            }
-
-            CategoryHeader("Social Media Trackers & Logins")
-            CardContainer {
-                SwitchPreference(
+    val sections = listOf(
+        "Trackers & Ads" to listOf(
+            ShieldsItem(
+                title = "Manta Shields (AdBlock)",
+                subtitle = "Block ads, malicious trackers, and popups natively via Brave adblock-rust",
+                icon = Icons.Default.Shield,
+                switchState = isAdBlock,
+                onSwitchChange = onAdBlockChange
+            ),
+            ShieldsItem(
+                title = "Content Filter Lists & Rules",
+                subtitle = "Manage EasyList, EasyPrivacy, uBlock filters, and custom rules",
+                icon = Icons.Default.FilterList,
+                onClick = onFilterListsClick
+            )
+        ),
+        "Connections & HTTPS" to listOf(
+            ShieldsItem(
+                title = "Auto-Redirect AMP Pages",
+                subtitle = "Bypass Google AMP cache to load canonical websites directly",
+                icon = Icons.Default.Https,
+                switchState = isAmpRedirect,
+                onSwitchChange = onAmpRedirectChange
+            ),
+            ShieldsItem(
+                title = "De-AMP Tracking Links",
+                subtitle = "Strip click-tracking query parameters from outgoing URLs",
+                icon = Icons.Default.Security,
+                switchState = isTrackingRedirect,
+                onSwitchChange = onTrackingRedirectChange
+            ),
+            ShieldsItem(
+                title = "HTTPS Upgrade Mode",
+                subtitle = httpsModeText,
+                icon = Icons.Default.Https,
+                onClick = onHttpsModeClick
+            )
+        ),
+        "Scripts & Extensions" to listOf(
+            ShieldsItem(
+                title = "Block All JavaScript",
+                subtitle = "Disable JavaScript execution globally (can break interactive web pages)",
+                icon = Icons.Default.Code,
+                switchState = isGlobalScriptBlocked,
+                onSwitchChange = onGlobalScriptBlockedChange
+            ),
+            ShieldsItem(
+                title = "User Scripts Manager",
+                subtitle = "Inject custom Tampermonkey & Violentmonkey scripts into web pages",
+                icon = Icons.Default.Code,
+                onClick = onManageUserScriptsClick
+            )
+        ),
+        "Cookies & Data Retention" to listOf(
+            ShieldsItem(
+                title = "Cookie Blocking Policy",
+                subtitle = cookieModeText,
+                icon = Icons.Default.Security,
+                onClick = onCookieModeClick
+            ),
+            ShieldsItem(
+                title = "Clear Data on Exit",
+                subtitle = clearOnExitSummary,
+                icon = Icons.Default.Shield,
+                onClick = onClearOnExitClick
+            )
+        ),
+        "Fingerprinting & Device Protection" to listOf(
+            ShieldsItem(
+                title = "Fingerprinting Protection",
+                subtitle = "Randomize canvas, audio context, and hardware sensor signatures",
+                icon = Icons.Default.Security,
+                switchState = isFingerprint,
+                onSwitchChange = onFingerprintChange
+            ),
+            ShieldsItem(
+                title = "Language Fingerprint Protection",
+                subtitle = "Standardize navigator.languages to mask regional device identity",
+                icon = Icons.Default.Security,
+                switchState = isFingerprintLang,
+                onSwitchChange = onFingerprintLangChange
+            ),
+            ShieldsItem(
+                title = "WebRTC IP Leak Protection",
+                subtitle = "Prevent local and public IP discovery during WebRTC calls",
+                icon = Icons.Default.Shield,
+                switchState = isWebRtc,
+                onSwitchChange = onWebRtcChange
+            )
+        ),
+        "Element Blocking" to listOf(
+            ShieldsItem(
+                title = "Cosmetic Element Blocking",
+                subtitle = "Collapse ad placeholders and empty banners cleanly",
+                icon = Icons.Default.FilterList,
+                switchState = isBlockElement,
+                onSwitchChange = onBlockElementChange
+            ),
+            ShieldsItem(
+                title = "Element Blocking in Private Tabs",
+                subtitle = "Apply cosmetic hides in incognito browsing sessions",
+                icon = Icons.Default.FilterList,
+                switchState = isElementInPrivate,
+                onSwitchChange = onElementInPrivateChange
+            ),
+            ShieldsItem(
+                title = "Manage Blocked Elements",
+                subtitle = blockedElementsSummary,
+                icon = Icons.Default.FilterList,
+                onClick = onManageBlockedElementsClick
+            )
+        ),
+        "Social Media Trackers & Logins" to buildList {
+            add(
+                ShieldsItem(
                     title = "Block Social Trackers",
                     subtitle = "Block third-party social buttons and cross-site telemetry",
                     icon = Icons.Default.Shield,
-                    checked = isSocialMedia,
-                    onCheckedChange = onSocialMediaChange
+                    switchState = isSocialMedia,
+                    onSwitchChange = onSocialMediaChange
                 )
-
-                if (isSocialMedia) {
-                    SwitchPreference(
+            )
+            if (isSocialMedia) {
+                add(
+                    ShieldsItem(
                         title = "Allow Google Sign-In",
                         subtitle = "Permit Google authentication dialogs on external sites",
                         icon = Icons.Default.Security,
-                        checked = isGoogleSignIn,
-                        onCheckedChange = onGoogleSignInChange
+                        switchState = isGoogleSignIn,
+                        onSwitchChange = onGoogleSignInChange
                     )
-
-                    SwitchPreference(
+                )
+                add(
+                    ShieldsItem(
                         title = "Allow Facebook Logins",
                         subtitle = "Permit Facebook login SDK dialogs",
                         icon = Icons.Default.Security,
-                        checked = isFacebook,
-                        onCheckedChange = onFacebookChange
+                        switchState = isFacebook,
+                        onSwitchChange = onFacebookChange
                     )
-
-                    SwitchPreference(
+                )
+                add(
+                    ShieldsItem(
                         title = "Allow Twitter / X Embeds",
                         subtitle = "Display embedded tweets in articles",
                         icon = Icons.Default.Security,
-                        checked = isTwitter,
-                        onCheckedChange = onTwitterChange
+                        switchState = isTwitter,
+                        onSwitchChange = onTwitterChange
                     )
-
-                    SwitchPreference(
+                )
+                add(
+                    ShieldsItem(
                         title = "Allow LinkedIn Embeds",
                         subtitle = "Display embedded LinkedIn posts",
                         icon = Icons.Default.Security,
-                        checked = isLinkedIn,
-                        onCheckedChange = onLinkedInChange
+                        switchState = isLinkedIn,
+                        onSwitchChange = onLinkedInChange
                     )
-                }
+                )
             }
-
-            CategoryHeader("Secure DNS (DNS over HTTPS)")
-            CardContainer {
-                SwitchPreference(
+        },
+        "Secure DNS (DNS over HTTPS)" to buildList {
+            add(
+                ShieldsItem(
                     title = "Enable Secure DNS",
                     subtitle = "Encrypt domain queries with DNS over HTTPS (DoH)",
                     icon = Icons.Default.Dns,
-                    checked = isSecureDns,
-                    onCheckedChange = onSecureDnsChange
+                    switchState = isSecureDns,
+                    onSwitchChange = onSecureDnsChange
                 )
-
-                if (isSecureDns) {
-                    PreferenceItem(
+            )
+            if (isSecureDns) {
+                add(
+                    ShieldsItem(
                         title = "DNS Provider",
                         subtitle = dnsProviderText,
                         icon = Icons.Default.Dns,
                         onClick = onDnsProviderClick
                     )
+                )
+            }
+        },
+        "Privacy Flags" to listOf(
+            ShieldsItem(
+                title = "Block 'Open in App' Banners",
+                subtitle = "Defuse annoying prompts asking to open native apps like Reddit or Quora",
+                icon = Icons.Default.Shield,
+                switchState = isBlockAppBanner,
+                onSwitchChange = onBlockAppBannerChange
+            ),
+            ShieldsItem(
+                title = "Send 'Do Not Track' Request",
+                subtitle = "Include DNT: 1 header with outgoing HTTP requests",
+                icon = Icons.Default.Security,
+                switchState = isDoNotTrack,
+                onSwitchChange = onDoNotTrackChange
+            )
+        )
+    )
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(palette.background)
+            .statusBarsPadding()
+    ) {
+        ShieldsTopBar(
+            palette = palette,
+            title = "Shields & Privacy",
+            onBack = onBackClick,
+            onClose = onBackClick
+        )
+
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+        ) {
+            sections.forEach { (title, items) ->
+                ShieldsSectionHeader(title, palette)
+                ShieldsGroup(items, palette)
+            }
+
+            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.navigationBarsPadding())
+        }
+    }
+}
+
+@Composable
+private fun ShieldsTopBar(
+    palette: ShieldsPalette,
+    title: String,
+    onBack: () -> Unit,
+    onClose: () -> Unit
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(56.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        ShieldsBarButton(R.drawable.brave_settings_arrow_left, "Navigate up", palette.text, onBack, 56)
+        Text(
+            title,
+            color = palette.text,
+            fontSize = 22.sp,
+            maxLines = 1,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 4.dp)
+        )
+        ShieldsBarButton(R.drawable.brave_settings_close, "Close settings", palette.text, onClose, 48)
+    }
+}
+
+@Composable
+private fun ShieldsBarButton(icon: Int, label: String, tint: Color, onClick: () -> Unit, size: Int) {
+    IconButton(onClick = onClick, modifier = Modifier.size(size.dp)) {
+        Icon(painterResource(icon), label, Modifier.size(24.dp), tint = tint)
+    }
+}
+
+@Composable
+private fun ShieldsSectionHeader(title: String, palette: ShieldsPalette) {
+    Spacer(Modifier.height(18.dp))
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(35.dp)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Text(title, color = palette.section, fontSize = 14.sp, lineHeight = 19.sp)
+    }
+    Spacer(Modifier.height(8.dp))
+}
+
+@Composable
+private fun ShieldsGroup(items: List<ShieldsItem>, palette: ShieldsPalette) {
+    Column(
+        Modifier.padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        items.forEachIndexed { index, item ->
+            ShieldsRow(
+                item = item,
+                palette = palette,
+                topRadius = if (index == 0) 16.dp else 4.dp,
+                bottomRadius = if (index == items.lastIndex) 16.dp else 4.dp
+            )
+        }
+    }
+}
+
+@Composable
+private fun ShieldsRow(
+    item: ShieldsItem,
+    palette: ShieldsPalette,
+    topRadius: Dp,
+    bottomRadius: Dp
+) {
+    val switchState = item.switchState
+    val rowClick: (() -> Unit)? = when {
+        item.onClick != null -> item.onClick
+        switchState != null && item.onSwitchChange != null -> {
+            { item.onSwitchChange.invoke(!switchState) }
+        }
+        else -> null
+    }
+
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
+    )
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(shape)
+            .background(palette.card)
+            .then(
+                if (rowClick != null) {
+                    Modifier.clickable(onClick = rowClick)
+                } else {
+                    Modifier
                 }
-            }
-
-            CategoryHeader("Privacy Flags")
-            CardContainer {
-                SwitchPreference(
-                    title = "Block 'Open in App' Banners",
-                    subtitle = "Defuse annoying prompts asking to open native apps like Reddit or Quora",
-                    icon = Icons.Default.Shield,
-                    checked = isBlockAppBanner,
-                    onCheckedChange = onBlockAppBannerChange
+            )
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(item.icon, null, Modifier.size(24.dp), tint = palette.icon)
+        Spacer(Modifier.width(32.dp))
+        Column(
+            Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                item.title,
+                color = palette.text,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.Normal,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            item.subtitle?.let {
+                Text(
+                    it,
+                    color = palette.section,
+                    fontSize = 14.sp,
+                    lineHeight = 19.sp,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis
                 )
-
-                SwitchPreference(
-                    title = "Send 'Do Not Track' Request",
-                    subtitle = "Include DNT: 1 header with outgoing HTTP requests",
-                    icon = Icons.Default.Security,
-                    checked = isDoNotTrack,
-                    onCheckedChange = onDoNotTrackChange
-                )
             }
+        }
+        if (switchState != null && item.onSwitchChange != null) {
+            Spacer(Modifier.width(12.dp))
+            Switch(
+                checked = switchState,
+                onCheckedChange = item.onSwitchChange,
+                colors = SwitchDefaults.colors(
+                    checkedThumbColor = Color.White,
+                    checkedTrackColor = palette.icon,
+                    checkedBorderColor = Color.Transparent,
+                    uncheckedThumbColor = palette.section,
+                    uncheckedTrackColor = palette.card,
+                    uncheckedBorderColor = palette.section.copy(alpha = 0.7f)
+                )
+            )
         }
     }
 }
@@ -671,9 +907,4 @@ private fun SingleChoiceBottomSheet(
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
-}
-
-@Composable
-private fun CategoryHeader(title: String) {
-    com.onyx.browser.ui.components.ExpressiveSectionHeader(title = title)
 }

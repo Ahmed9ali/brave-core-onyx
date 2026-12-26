@@ -2,6 +2,7 @@ package com.onyx.browser.ui.settings
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -36,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.onyx.browser.R
+import com.onyx.browser.automation.AutomationActivity
 
 private data class Palette(
     val background: Color,
@@ -127,11 +129,11 @@ fun BraveSettingsScreen(
 
     val sections = listOf(
         "Features" to listOf(
-            SettingsItem("Brave Shields & privacy", R.drawable.brave_settings_shield_done, onShieldsClick),
+            SettingsItem("Account", R.drawable.brave_settings_wallet, soon("account", "Account")),
+            SettingsItem("Shields & privacy", R.drawable.brave_settings_shield_done, onShieldsClick),
             SettingsItem("Brave News", R.drawable.brave_settings_news, soon("brave_news_v2", "Brave News")),
-            SettingsItem("Brave Wallet", R.drawable.brave_settings_wallet, soon("brave_wallet", "Brave Wallet")),
-            SettingsItem("Brave Firewall + VPN", R.drawable.brave_settings_vpn, soon("brave_vpn", "Brave Firewall + VPN")),
-            SettingsItem("Leo AI", R.drawable.brave_settings_leo, soon("brave_leo", "Leo AI"))
+            SettingsItem("Proxy", R.drawable.brave_settings_vpn, soon("proxy", "Proxy")),
+            SettingsItem("Automation", R.drawable.brave_settings_leo, { context.startActivity(Intent(context, AutomationActivity::class.java)) })
         ),
         "General" to listOf(
             SettingsItem("Search engines", R.drawable.brave_settings_search, onSearchEngineClick),

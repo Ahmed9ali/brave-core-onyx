@@ -263,13 +263,13 @@ fun AppearanceScreen(
         listOf(
             AppearanceItem(
                 title = "Theme",
-                iconRes = R.drawable.ic_theme_system,
+                iconRes = R.drawable.brave_settings_theme_system,
                 summary = themeModeLabel(selectedTheme),
                 onClick = { showThemeScreen = true }
             ),
             AppearanceItem(
                 title = "Dynamic colors",
-                iconRes = R.drawable.brave_settings_appearance,
+                iconRes = R.drawable.brave_settings_themes,
                 summary = "App theme matches wallpaper colors",
                 switchState = isDynamicColorsEnabled,
                 onSwitchChange = onDynamicColorsChange
@@ -286,7 +286,7 @@ fun AppearanceScreen(
             ),
             AppearanceItem(
                 title = "Address bar",
-                iconRes = R.drawable.ic_bottom_tabs,
+                iconRes = R.drawable.brave_settings_address_bar,
                 summary = addressBarSummary,
                 onClick = onAddressBarClick
             ),
@@ -314,14 +314,14 @@ fun AppearanceScreen(
         listOf(
             AppearanceItem(
                 title = "Night Mode",
-                iconRes = R.drawable.ic_theme_dark,
+                iconRes = R.drawable.brave_settings_theme_dark,
                 summary = "Force dark mode for web content",
                 switchState = isForceDarkMode,
                 onSwitchChange = onForceDarkModeChange
             ),
             AppearanceItem(
-                title = "Brave Rewards icon",
-                iconRes = R.drawable.ic_bat,
+                title = "Automation",
+                iconRes = R.drawable.brave_settings_leo,
                 summary = "Show Brave Rewards icon in address bar",
                 switchState = isShowRewardsIconEnabled,
                 onSwitchChange = onShowRewardsIconChange

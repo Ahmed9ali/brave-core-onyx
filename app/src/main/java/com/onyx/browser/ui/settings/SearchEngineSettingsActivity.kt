@@ -1,10 +1,23 @@
 package com.onyx.browser.ui.settings
 
 import android.os.Bundle
+import android.app.Activity
+import android.os.Build
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.Dp
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -28,8 +41,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -40,7 +51,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -65,10 +75,6 @@ import com.onyx.browser.data.model.SearchEngine
 import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.ui.common.SearchEngineIcon
 import com.onyx.browser.ui.components.AppAlertDialog
-import com.onyx.browser.ui.components.AppTopBar
-import com.onyx.browser.ui.components.CardContainer
-import com.onyx.browser.ui.components.ExpressiveGroupSurface
-import com.onyx.browser.ui.components.ExpressiveSectionHeader
 import com.onyx.browser.ui.theme.OnyxTheme
 import com.onyx.browser.ui.widget.SearchWidgetProvider
 import java.util.UUID
@@ -99,6 +105,7 @@ class SearchEngineSettingsActivity : ComponentActivity() {
 
             OnyxTheme(darkTheme = isDark, isAmoled = false) {
                 SearchEngineSettingsScreen(
+                    darkTheme = isDark,
                     onBackClick = { finish() },
                     activeEngineId = activeEngineId,
                     onEngineSelected = { engine ->
@@ -168,6 +175,33 @@ class SearchEngineSettingsActivity : ComponentActivity() {
     }
 }
 
+private data class SearchPalette(
+    val background: Color,
+    val card: Color,
+    val text: Color,
+    val icon: Color,
+    val section: Color,
+    val error: Color
+)
+
+private val SearchLightPalette = SearchPalette(
+    background = Color(0xFFFEE2D8),
+    card = Color(0xFFFFF8F6),
+    text = Color(0xFF271812),
+    icon = Color(0xFFA33E00),
+    section = Color(0xFF584239),
+    error = Color(0xFFBA1A1A)
+)
+
+private val SearchDarkPalette = SearchPalette(
+    background = Color(0xFF362620),
+    card = Color(0xFF47352E),
+    text = Color(0xFFF9DDD2),
+    icon = Color(0xFFFFB596),
+    section = Color(0xFFDFC0B4),
+    error = Color(0xFFFFB4AB)
+)
+
 @Composable
 fun SearchEngineSettingsScreen(
     onBackClick: () -> Unit,
@@ -176,69 +210,102 @@ fun SearchEngineSettingsScreen(
     customEngines: List<SearchEngine>,
     onAddEngineClick: () -> Unit,
     onEditEngineClick: (SearchEngine) -> Unit,
-    onDeleteEngineClick: (SearchEngine) -> Unit
+    onDeleteEngineClick: (SearchEngine) -> Unit,
+    darkTheme: Boolean = isSystemInDarkTheme()
 ) {
-    val scrollState = rememberScrollState()
-
-    Scaffold(
-        topBar = {
-            AppTopBar(
-                title = "Search Engine",
-                subtitle = "Default provider & shortcut bangs",
-                onBackClick = onBackClick
+    val context = LocalContext.current
+    val view = LocalView.current
+    val palette = remember(darkTheme, context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val scheme = if (darkTheme) {
+                dynamicDarkColorScheme(context)
+            } else {
+                dynamicLightColorScheme(context)
+            }
+            SearchPalette(
+                background = scheme.surfaceContainerHigh,
+                card = scheme.surfaceBright,
+                text = scheme.onSurface,
+                icon = scheme.primary,
+                section = scheme.onSurfaceVariant,
+                error = scheme.error
             )
-        },
-        containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
+        } else if (darkTheme) {
+            SearchDarkPalette
+        } else {
+            SearchLightPalette
+        }
+    }
+
+    SideEffect {
+        val window = (view.context as? Activity)?.window ?: return@SideEffect
+        window.statusBarColor = palette.background.toArgb()
+        window.navigationBarColor = palette.background.toArgb()
+        val controller = WindowCompat.getInsetsController(window, view)
+        controller.isAppearanceLightStatusBars = !darkTheme
+        controller.isAppearanceLightNavigationBars = !darkTheme
+    }
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(palette.background)
+            .statusBarsPadding()
+    ) {
+        SearchTopBar(
+            palette = palette,
+            title = "Search engines",
+            onBack = onBackClick,
+            onClose = onBackClick
+        )
+
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(scrollState)
-                .padding(bottom = 32.dp)
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
         ) {
-            ExpressiveSectionHeader(
-                title = "Standard Search Engines",
-                icon = Icons.Default.Search
-            )
-
-            CardContainer {
-                SearchEngine.BUILT_IN.forEach { engine ->
+            SearchSectionHeader("Standard Search Engines", palette)
+            SearchEngineGroup(palette) {
+                SearchEngine.BUILT_IN.forEachIndexed { index, engine ->
                     SearchEngineRow(
                         engine = engine,
                         isSelected = engine.id == activeEngineId,
+                        palette = palette,
+                        topRadius = if (index == 0) 16.dp else 4.dp,
+                        bottomRadius = if (index == SearchEngine.BUILT_IN.lastIndex) 16.dp else 4.dp,
                         onClick = { onEngineSelected(engine) }
                     )
                 }
             }
 
-            ExpressiveSectionHeader(
+            SearchSectionHeader(
                 title = "Custom Search Engines",
-                icon = Icons.Default.Language,
+                palette = palette,
                 trailingContent = {
                     Surface(
                         shape = CircleShape,
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                        color = palette.icon.copy(alpha = 0.14f),
                         modifier = Modifier
                             .clip(CircleShape)
                             .clickable(onClick = onAddEngineClick)
                     ) {
                         Row(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Add,
                                 contentDescription = "Add",
-                                tint = MaterialTheme.colorScheme.primary,
+                                tint = palette.icon,
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
                                 text = "Add",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.primary
+                                color = palette.icon,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }
@@ -247,58 +314,62 @@ fun SearchEngineSettingsScreen(
 
             Text(
                 text = "Add any search provider with a %s query placeholder. Type the shortcut keyword followed by space in the address bar to quickly search with it.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = palette.section,
+                fontSize = 12.sp,
                 lineHeight = 18.sp,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
             )
 
             if (customEngines.isEmpty()) {
-                CardContainer {
-                    ExpressiveGroupSurface {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 24.dp, vertical = 32.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Surface(
-                                modifier = Modifier.size(56.dp),
-                                shape = RoundedCornerShape(18.dp),
-                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
-                            ) {
-                                Box(contentAlignment = Alignment.Center) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_web),
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(28.dp)
-                                    )
-                                }
-                            }
-                            Spacer(modifier = Modifier.height(14.dp))
-                            Text(
-                                text = "No custom search engines",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = "Tap '+ Add' above to add Ecosia, Kagi, Perplexity, etc.",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(palette.card)
+                        .padding(horizontal = 24.dp, vertical = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(palette.background),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_web),
+                            contentDescription = null,
+                            tint = palette.icon,
+                            modifier = Modifier.size(28.dp)
+                        )
                     }
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Text(
+                        text = "No custom search engines",
+                        color = palette.text,
+                        fontSize = 16.sp,
+                        lineHeight = 22.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Tap '+ Add' above to add Ecosia, Kagi, Perplexity, etc.",
+                        color = palette.section,
+                        fontSize = 14.sp,
+                        lineHeight = 19.sp
+                    )
                 }
             } else {
-                CardContainer {
-                    customEngines.forEach { engine ->
+                SearchEngineGroup(palette) {
+                    customEngines.forEachIndexed { index, engine ->
                         SearchEngineRow(
                             engine = engine,
                             isSelected = engine.id == activeEngineId,
+                            palette = palette,
+                            topRadius = if (index == 0) 16.dp else 4.dp,
+                            bottomRadius = if (index == customEngines.lastIndex) 16.dp else 4.dp,
                             onClick = { onEngineSelected(engine) },
                             onEdit = { onEditEngineClick(engine) },
                             onDelete = { onDeleteEngineClick(engine) }
@@ -306,7 +377,85 @@ fun SearchEngineSettingsScreen(
                     }
                 }
             }
+
+            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.navigationBarsPadding())
         }
+    }
+}
+
+@Composable
+private fun SearchTopBar(
+    palette: SearchPalette,
+    title: String,
+    onBack: () -> Unit,
+    onClose: () -> Unit
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(56.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        SearchBarButton(R.drawable.brave_settings_arrow_left, "Navigate up", palette.text, onBack, 56)
+        Text(
+            title,
+            color = palette.text,
+            fontSize = 22.sp,
+            maxLines = 1,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 4.dp)
+        )
+        SearchBarButton(R.drawable.brave_settings_close, "Close settings", palette.text, onClose, 48)
+    }
+}
+
+@Composable
+private fun SearchBarButton(icon: Int, label: String, tint: Color, onClick: () -> Unit, size: Int) {
+    IconButton(onClick = onClick, modifier = Modifier.size(size.dp)) {
+        Icon(painterResource(icon), label, Modifier.size(24.dp), tint = tint)
+    }
+}
+
+@Composable
+private fun SearchSectionHeader(
+    title: String,
+    palette: SearchPalette,
+    trailingContent: (@Composable () -> Unit)? = null
+) {
+    Spacer(Modifier.height(18.dp))
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(35.dp)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            title,
+            color = palette.section,
+            fontSize = 14.sp,
+            lineHeight = 19.sp,
+            modifier = Modifier.weight(1f)
+        )
+        if (trailingContent != null) {
+            trailingContent()
+        }
+    }
+    Spacer(Modifier.height(8.dp))
+}
+
+@Composable
+private fun SearchEngineGroup(
+    palette: SearchPalette,
+    content: @Composable () -> Unit
+) {
+    Column(
+        Modifier.padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        content()
     }
 }
 
@@ -314,126 +463,118 @@ fun SearchEngineSettingsScreen(
 private fun SearchEngineRow(
     engine: SearchEngine,
     isSelected: Boolean,
+    palette: SearchPalette,
+    topRadius: Dp,
+    bottomRadius: Dp,
     onClick: () -> Unit,
     onEdit: (() -> Unit)? = null,
     onDelete: (() -> Unit)? = null
 ) {
-    val containerColor by animateColorAsState(
-        targetValue = if (isSelected) {
-            MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
-        } else {
-            MaterialTheme.colorScheme.surface
-        },
-        label = "search_engine_row_bg"
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
     )
-
-    ExpressiveGroupSurface(color = containerColor) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable(onClick = onClick)
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            RadioButton(
-                selected = isSelected,
-                onClick = onClick,
-                colors = RadioButtonDefaults.colors(
-                    selectedColor = MaterialTheme.colorScheme.primary,
-                    unselectedColor = MaterialTheme.colorScheme.outline
-                )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(shape)
+            .background(palette.card)
+            .clickable(onClick = onClick)
+            .padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(
+            selected = isSelected,
+            onClick = null,
+            modifier = Modifier.size(24.dp),
+            colors = RadioButtonDefaults.colors(
+                selectedColor = palette.icon,
+                unselectedColor = palette.section
             )
+        )
 
-            Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
-            Surface(
-                modifier = Modifier.size(40.dp),
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    SearchEngineIcon(
-                        engine = engine,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-            }
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(palette.background),
+            contentAlignment = Alignment.Center
+        ) {
+            SearchEngineIcon(
+                engine = engine,
+                modifier = Modifier.size(24.dp)
+            )
+        }
 
-            Spacer(modifier = Modifier.width(14.dp))
+        Spacer(modifier = Modifier.width(12.dp))
 
-            Column(
-                modifier = Modifier.weight(1f)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = engine.displayName,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-                        color = if (isSelected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        }
-                    )
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = engine.displayName,
+                    color = palette.text,
+                    fontSize = 16.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.Normal,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
 
-                    if (engine.keyword.isNotBlank()) {
-                        Spacer(modifier = Modifier.width(8.dp))
-                        val formattedKeyword = if (engine.keyword.startsWith(":")) engine.keyword else ":${engine.keyword}"
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = if (isSelected) {
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
-                            } else {
-                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f)
-                            }
-                        ) {
-                            Text(
-                                text = formattedKeyword,
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = if (isSelected) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                            )
-                        }
+                if (engine.keyword.isNotBlank()) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    val formattedKeyword = if (engine.keyword.startsWith(":")) engine.keyword else ":${engine.keyword}"
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = if (isSelected) palette.icon.copy(alpha = 0.16f) else palette.background
+                    ) {
+                        Text(
+                            text = formattedKeyword,
+                            color = if (isSelected) palette.icon else palette.section,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
                     }
                 }
+            }
 
-                Text(
-                    text = engine.homeUrl.ifBlank { engine.queryUrl },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = 2.dp)
+            Text(
+                text = engine.homeUrl.ifBlank { engine.queryUrl },
+                color = palette.section,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        if (onEdit != null) {
+            IconButton(onClick = onEdit, modifier = Modifier.size(40.dp)) {
+                Icon(
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = "Edit",
+                    tint = palette.section,
+                    modifier = Modifier.size(20.dp)
                 )
             }
+        }
 
-            if (onEdit != null) {
-                IconButton(onClick = onEdit) {
-                    Icon(
-                        imageVector = Icons.Default.Edit,
-                        contentDescription = "Edit",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
-
-            if (onDelete != null) {
-                IconButton(onClick = onDelete) {
-                    Icon(
-                        imageVector = Icons.Default.Delete,
-                        contentDescription = "Delete",
-                        tint = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
+        if (onDelete != null) {
+            IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = "Delete",
+                    tint = palette.error,
+                    modifier = Modifier.size(20.dp)
+                )
             }
         }
     }
