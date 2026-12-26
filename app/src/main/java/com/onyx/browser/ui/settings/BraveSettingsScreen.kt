@@ -1,23 +1,12 @@
 package com.onyx.browser.ui.settings
 
 import android.app.Activity
+import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -25,12 +14,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,12 +28,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.onyx.browser.R
 
-private data class BraveSettingsPalette(
+private data class Palette(
     val background: Color,
     val card: Color,
     val text: Color,
@@ -56,33 +42,28 @@ private data class BraveSettingsPalette(
     val section: Color
 )
 
-private val LightBraveSettingsPalette = BraveSettingsPalette(
-    background = Color(0xFFEBE7E9),
-    card = Color(0xFFFDF8FA),
-    text = Color(0xFF1C1B1D),
-    icon = Color(0xFF605C6C),
-    section = Color(0xFF5E5C5D)
+private val LightPalette = Palette(
+    background = Color(0xFFFEE2D8),
+    card = Color(0xFFFFF8F6),
+    text = Color(0xFF271812),
+    icon = Color(0xFFA33E00),
+    section = Color(0xFF584239)
 )
 
-private val DarkBraveSettingsPalette = BraveSettingsPalette(
-    background = Color(0xFF1C1B1D),
-    card = Color(0xFF2C2C30),
-    text = Color(0xFFF2EFF1),
-    icon = Color(0xFFC8C4CE),
-    section = Color(0xFFB8B4BC)
+private val DarkPalette = Palette(
+    background = Color(0xFF362620),
+    card = Color(0xFF47352E),
+    text = Color(0xFFF9DDD2),
+    icon = Color(0xFFFFB596),
+    section = Color(0xFFDFC0B4)
 )
 
-private data class BraveSettingsItem(
+private data class SettingsItem(
     val title: String,
     val iconRes: Int,
     val onClick: () -> Unit,
-    val subtitle: String? = null,
+    val summary: String? = null,
     val badge: Boolean = false
-)
-
-private data class BraveSettingsSection(
-    val title: String,
-    val items: List<BraveSettingsItem>
 )
 
 @Composable
@@ -95,19 +76,23 @@ fun BraveSettingsScreen(
     onDownloadSettingsClick: () -> Unit,
     onAccessibilityClick: () -> Unit,
     onShieldsClick: () -> Unit,
-    onUserAgentClick: () -> Unit,
-    onSitePermissionsClick: () -> Unit,
-    onUserScriptsClick: () -> Unit,
-    onAboutClick: () -> Unit,
+    onUserAgentClick: () -> Unit = {},
+    onSitePermissionsClick: () -> Unit = {},
+    onUserScriptsClick: () -> Unit = {},
+    onAboutClick: () -> Unit = {},
     onBraveItemClick: (String) -> Unit = {},
-    hasUpdateBadge: Boolean,
+    hasUpdateBadge: Boolean = false,
     darkTheme: Boolean = isSystemInDarkTheme()
 ) {
-    val palette = if (darkTheme) DarkBraveSettingsPalette else LightBraveSettingsPalette
+    val palette = if (darkTheme) DarkPalette else LightPalette
     val context = LocalContext.current
     val view = LocalView.current
-    val scrollState = rememberScrollState()
-    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
+
+    fun soon(key: String, title: String): () -> Unit = {
+        onBraveItemClick(key)
+        Toast.makeText(context, "$title is coming soon", Toast.LENGTH_SHORT).show()
+    }
 
     SideEffect {
         val window = (view.context as? Activity)?.window ?: return@SideEffect
@@ -118,461 +103,233 @@ fun BraveSettingsScreen(
         controller.isAppearanceLightNavigationBars = !darkTheme
     }
 
-    // Order per BraveMainPreferencesBase.rearrangePreferenceOrders().
-    // Keys in comments are the exact Brave preference keys.
     val sections = listOf(
-        BraveSettingsSection(
-            title = "Features",
-            items = listOf(
-                BraveSettingsItem(
-                    title = "Brave Shields & privacy",   // brave_shields_and_privacy
-                    iconRes = R.drawable.brave_settings_shield_done,
-                    onClick = onShieldsClick
-                ),
-                BraveSettingsItem(
-                    title = "Brave News",                // brave_news_v2
-                    iconRes = R.drawable.brave_settings_media,
-                    onClick = { onBraveItemClick("brave_news_v2") }
-                ),
-                BraveSettingsItem(
-                    title = "Brave Wallet",              // brave_wallet
-                    iconRes = R.drawable.brave_settings_autofill,
-                    onClick = { onBraveItemClick("brave_wallet") }
-                ),
-                BraveSettingsItem(
-                    title = "Brave Firewall + VPN",      // brave_vpn
-                    iconRes = R.drawable.brave_settings_shield,
-                    onClick = { onBraveItemClick("brave_vpn") }
-                ),
-                BraveSettingsItem(
-                    title = "Leo AI",                    // brave_leo
-                    iconRes = R.drawable.brave_settings_code,
-                    onClick = { onBraveItemClick("brave_leo") }
-                )
-            )
+        "Features" to listOf(
+            SettingsItem("Brave Shields & privacy", R.drawable.brave_settings_shield_done, onShieldsClick),
+            SettingsItem("Brave News", R.drawable.brave_settings_news, soon("brave_news_v2", "Brave News")),
+            SettingsItem("Brave Wallet", R.drawable.brave_settings_wallet, soon("brave_wallet", "Brave Wallet")),
+            SettingsItem("Brave Firewall + VPN", R.drawable.brave_settings_vpn, soon("brave_vpn", "Brave Firewall + VPN")),
+            SettingsItem("Leo AI", R.drawable.brave_settings_leo, soon("brave_leo", "Leo AI"))
         ),
-        BraveSettingsSection(
-            title = "General",
-            items = listOf(
-                BraveSettingsItem(
-                    title = "Search engines",            // brave_search_engines
-                    iconRes = R.drawable.brave_settings_search,
-                    onClick = onSearchEngineClick
-                ),
-                BraveSettingsItem(
-                    title = "Homepage",                  // PREF_HOMEPAGE
-                    subtitle = "On",
-                    iconRes = R.drawable.brave_settings_site_settings,
-                    onClick = { onBraveItemClick("homepage") }
-                ),
-                BraveSettingsItem(
-                    title = "Home screen widget",        // home_screen_widget
-                    iconRes = R.drawable.brave_settings_appearance,
-                    onClick = { onBraveItemClick("home_screen_widget") }
-                ),
-                BraveSettingsItem(
-                    title = "Sync",                      // brave_sync_layout
-                    iconRes = R.drawable.brave_settings_site_settings,
-                    onClick = { onBraveItemClick("brave_sync_layout") }
-                ),
-                BraveSettingsItem(
-                    title = "Brave Stats",               // brave_stats
-                    iconRes = R.drawable.brave_settings_info,
-                    onClick = { onBraveItemClick("brave_stats") }
-                ),
-                BraveSettingsItem(
-                    title = "Notifications",             // notifications
-                    iconRes = R.drawable.brave_settings_info,
-                    onClick = { onBraveItemClick("notifications") }
-                ),
-                BraveSettingsItem(
-                    title = "Site settings",             // content_settings
-                    iconRes = R.drawable.brave_settings_site_settings,
-                    onClick = onSitePermissionsClick
-                ),
-                BraveSettingsItem(
-                    title = "Extensions",                // brave_extensions
-                    iconRes = R.drawable.brave_settings_code,
-                    onClick = { onBraveItemClick("brave_extensions") }
-                ),
-                BraveSettingsItem(
-                    title = "Downloads",                 // brave_downloads
-                    iconRes = R.drawable.brave_settings_download,
-                    onClick = onDownloadSettingsClick
-                ),
-                BraveSettingsItem(
-                    title = "Browser lock",              // brave_browser_lock
-                    iconRes = R.drawable.brave_settings_shield_done,
-                    onClick = { onBraveItemClick("brave_browser_lock") }
-                ),
-                BraveSettingsItem(
-                    title = "Closing all tabs closes Brave", // closing_all_tabs_closes_brave
-                    iconRes = R.drawable.brave_settings_close,
-                    onClick = { onBraveItemClick("closing_all_tabs_closes_brave") }
-                ),
-                BraveSettingsItem(
-                    title = "Brave Origin",              // brave_origin
-                    iconRes = R.drawable.brave_settings_info,
-                    onClick = { onBraveItemClick("brave_origin") }
-                ),
-                BraveSettingsItem(
-                    title = "Set as default browser",    // PREF_DEFAULT_BROWSER
-                    iconRes = R.drawable.brave_settings_site_settings,
-                    onClick = { onBraveItemClick("default_browser") }
-                )
-            )
+        "General" to listOf(
+            SettingsItem("Search engines", R.drawable.brave_settings_search, onSearchEngineClick),
+            SettingsItem("Homepage", R.drawable.brave_settings_home, soon("homepage", "Homepage"), summary = "On"),
+            SettingsItem("Home screen widget", R.drawable.brave_settings_widget, soon("home_screen_widget", "Home screen widget")),
+            SettingsItem("Sync", R.drawable.brave_settings_sync, soon("brave_sync_layout", "Sync")),
+            SettingsItem("Privacy Report", R.drawable.brave_settings_privacy_report, soon("privacy_report", "Privacy Report"), summary = "Off"),
+            SettingsItem("Notifications", R.drawable.brave_settings_notifications, soon("notifications", "Notifications")),
+            SettingsItem("Site settings", R.drawable.brave_settings_tune, onSitePermissionsClick),
+            SettingsItem("Downloads", R.drawable.brave_settings_download, onDownloadSettingsClick),
+            SettingsItem("Brave Origin", R.drawable.brave_settings_origin, soon("brave_origin", "Brave Origin")),
+            SettingsItem("Default browser", R.drawable.brave_settings_default_browser, soon("default_browser", "Default browser"))
         ),
-        BraveSettingsSection(
-            title = "Display",
-            items = listOf(
-                BraveSettingsItem(
-                    title = "Tabs",                      // tabs
-                    iconRes = R.drawable.brave_settings_appearance,
-                    onClick = { onBraveItemClick("tabs") }
-                ),
-                BraveSettingsItem(
-                    title = "Media",                     // media
-                    iconRes = R.drawable.brave_settings_media,
-                    onClick = onVideoOptionsClick
-                ),
-                BraveSettingsItem(
-                    title = "Appearance",                // brave_appearance
-                    iconRes = R.drawable.brave_settings_appearance,
-                    onClick = onAppearanceClick
-                ),
-                BraveSettingsItem(
-                    title = "Change app icon",           // app_icon
-                    iconRes = R.drawable.brave_settings_appearance,
-                    onClick = { onBraveItemClick("app_icon") }
-                ),
-                BraveSettingsItem(
-                    title = "New Tab Page",              // background_images
-                    iconRes = R.drawable.brave_settings_appearance,
-                    onClick = { onBraveItemClick("background_images") }
-                ),
-                BraveSettingsItem(
-                    title = "Accessibility",             // accessibility
-                    iconRes = R.drawable.brave_settings_accessibility,
-                    onClick = onAccessibilityClick
-                ),
-                BraveSettingsItem(
-                    title = "Languages",                 // brave_languages
-                    iconRes = R.drawable.brave_settings_search,
-                    onClick = { onBraveItemClick("brave_languages") }
-                )
-            )
+        "Display" to listOf(
+            SettingsItem("Tabs and tab groups", R.drawable.brave_settings_tabs, soon("tabs", "Tabs and tab groups")),
+            SettingsItem("Media", R.drawable.brave_settings_media_player, onVideoOptionsClick),
+            SettingsItem("Appearance", R.drawable.brave_settings_appearance, onAppearanceClick),
+            SettingsItem("New Tab Page", R.drawable.brave_settings_new_tab, soon("background_images", "New Tab Page")),
+            SettingsItem("Accessibility", R.drawable.brave_settings_accessibility, onAccessibilityClick),
+            SettingsItem("Languages", R.drawable.brave_settings_languages, soon("brave_languages", "Languages")),
+            SettingsItem("Autofill and passwords", R.drawable.brave_settings_autofill, onAutofillClick)
         ),
-        BraveSettingsSection(
-            title = "Passwords and autofill",
-            items = listOf(
-                BraveSettingsItem(
-                    title = "Autofill and passwords",    // autofill_and_passwords
-                    iconRes = R.drawable.brave_settings_autofill,
-                    onClick = onAutofillClick
-                ),
-                BraveSettingsItem(
-                    title = "Email aliases",             // email_aliases
-                    iconRes = R.drawable.brave_settings_code,
-                    onClick = { onBraveItemClick("email_aliases") }
-                )
-            )
+        "Support" to listOf(
+            SettingsItem("Rate Brave", R.drawable.brave_settings_rate, soon("rate_brave", "Rate Brave"))
         ),
-        BraveSettingsSection(
-            title = "Support",
-            items = listOf(
-                BraveSettingsItem(
-                    title = "Rate Brave",                // rate_brave
-                    iconRes = R.drawable.brave_settings_info,
-                    onClick = { onBraveItemClick("rate_brave") }
-                )
-            )
-        ),
-        BraveSettingsSection(
-            title = "About",
-            items = listOf(
-                BraveSettingsItem(
-                    title = "About Brave",               // about_chrome
-                    iconRes = R.drawable.brave_settings_info,
-                    onClick = onAboutClick,
-                    badge = hasUpdateBadge
-                )
-            )
+        "About" to listOf(
+            SettingsItem("About Brave", R.drawable.brave_settings_info_outline, onAboutClick, badge = hasUpdateBadge)
         )
     )
 
-    val normalizedQuery = searchQuery.trim()
-    val visibleSections = if (normalizedQuery.isEmpty()) {
-        sections
-    } else {
-        sections.mapNotNull { section ->
-            val matches = section.items.filter { item ->
-                item.title.contains(normalizedQuery, ignoreCase = true)
-            }
-            if (matches.isEmpty()) null else section.copy(items = matches)
+    val visible = sections
+        .map { (title, items) ->
+            title to items.filter { it.title.contains(query.trim(), ignoreCase = true) }
         }
-    }
+        .filter { it.second.isNotEmpty() }
 
-    Box(
-        modifier = Modifier
+    Column(
+        Modifier
             .fillMaxSize()
             .background(palette.background)
+            .statusBarsPadding()
     ) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
-            ) {
-                BraveSettingsTopBar(
-                    palette = palette,
-                    onBackClick = onBackClick,
-                    onCloseClick = onBackClick,
-                    onHelpClick = {
-                        Toast.makeText(context, "Help & feedback is coming soon", Toast.LENGTH_SHORT).show()
-                    }
-                )
-                BraveSettingsSearchField(
-                    query = searchQuery,
-                    onQueryChange = { searchQuery = it },
-                    palette = palette,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp)
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-            }
+        TopBar(palette, onBackClick, soon("help_feedback", "Help & feedback"))
+        SearchField(query, { query = it }, palette)
+        Spacer(Modifier.height(3.dp))
 
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .verticalScroll(scrollState)
-            ) {
-                if (visibleSections.isEmpty()) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 96.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "No settings found",
-                            color = palette.section,
-                            fontSize = 15.sp
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+        ) {
+            if (visible.isEmpty()) {
+                Text(
+                    "No settings found",
+                    color = palette.section,
+                    fontSize = 15.sp,
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(top = 96.dp)
+                )
+            }
+            visible.forEach { (title, items) ->
+                SectionHeader(title, palette)
+                Column(
+                    Modifier.padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    items.forEachIndexed { index, item ->
+                        SettingsRow(
+                            item = item,
+                            palette = palette,
+                            topRadius = if (index == 0) 16.dp else 4.dp,
+                            bottomRadius = if (index == items.lastIndex) 16.dp else 4.dp
                         )
                     }
-                } else {
-                    visibleSections.forEach { section ->
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(35.dp)
-                                .padding(horizontal = 16.dp),
-                            contentAlignment = Alignment.CenterStart
-                        ) {
-                            Text(
-                                text = section.title,
-                                color = palette.section,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Normal
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            section.items.forEach { item ->
-                                BraveSettingsRow(
-                                    item = item,
-                                    palette = palette
-                                )
-                            }
-                        }
-                        Spacer(modifier = Modifier.height(12.dp))
-                    }
                 }
-
-                Spacer(modifier = Modifier.navigationBarsPadding())
-                Spacer(modifier = Modifier.height(24.dp))
             }
+            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.navigationBarsPadding())
         }
     }
 }
 
 @Composable
-private fun BraveSettingsRow(
-    item: BraveSettingsItem,
-    palette: BraveSettingsPalette
-) {
+private fun TopBar(palette: Palette, onBack: () -> Unit, onHelp: () -> Unit) {
     Row(
-        modifier = Modifier
+        Modifier
             .fillMaxWidth()
-            .height(if (item.subtitle != null) 72.dp else 64.dp)
-            .clip(RoundedCornerShape(4.dp))
-            .background(palette.card)
-            .clickable(onClick = item.onClick)
-            .padding(start = 16.dp, end = 16.dp),
+            .height(56.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            painter = painterResource(id = item.iconRes),
-            contentDescription = null,
-            tint = palette.icon,
-            modifier = Modifier.size(24.dp)
-        )
-        Spacer(modifier = Modifier.width(32.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = item.title,
-                color = palette.text,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Normal,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            if (item.subtitle != null) {
-                Text(
-                    text = item.subtitle,
-                    color = palette.section,
-                    fontSize = 14.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-        if (item.badge) {
-            Spacer(modifier = Modifier.width(8.dp))
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFFB542B))
-                    .padding(horizontal = 10.dp, vertical = 4.dp)
-            ) {
-                Text(
-                    text = "Update",
-                    color = Color.White,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun BraveSettingsTopBar(
-    palette: BraveSettingsPalette,
-    onBackClick: () -> Unit,
-    onCloseClick: () -> Unit,
-    onHelpClick: () -> Unit
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(56.dp)
-    ) {
-        IconButton(
-            onClick = onBackClick,
-            modifier = Modifier
-                .align(Alignment.CenterStart)
-                .size(56.dp)
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.brave_settings_arrow_left),
-                contentDescription = "Navigate up",
-                tint = palette.text,
-                modifier = Modifier.size(24.dp)
-            )
-        }
-
+        BarButton(R.drawable.brave_settings_arrow_left, "Navigate up", palette.text, onBack, 56)
         Text(
-            text = "Settings",
+            "Settings",
             color = palette.text,
             fontSize = 22.sp,
-            fontWeight = FontWeight.Normal,
+            maxLines = 1,
             modifier = Modifier
-                .align(Alignment.CenterStart)
-                .padding(start = 60.dp)
+                .weight(1f)
+                .padding(start = 4.dp)
         )
-
-        Row(
-            modifier = Modifier.align(Alignment.CenterEnd),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(
-                onClick = onCloseClick,
-                modifier = Modifier.size(48.dp)
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.brave_settings_close),
-                    contentDescription = "Settings exit",
-                    tint = palette.text,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-            IconButton(
-                onClick = onHelpClick,
-                modifier = Modifier.size(48.dp)
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.brave_settings_help),
-                    contentDescription = "Help & feedback",
-                    tint = palette.text,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-        }
+        BarButton(R.drawable.brave_settings_close, "Close settings", palette.text, onBack, 48)
+        BarButton(R.drawable.brave_settings_help, "Help & feedback", palette.section, onHelp, 48)
     }
 }
 
 @Composable
-private fun BraveSettingsSearchField(
-    query: String,
-    onQueryChange: (String) -> Unit,
-    palette: BraveSettingsPalette,
-    modifier: Modifier = Modifier
-) {
+private fun BarButton(icon: Int, label: String, tint: Color, onClick: () -> Unit, size: Int) {
+    IconButton(onClick = onClick, modifier = Modifier.size(size.dp)) {
+        Icon(painterResource(icon), label, Modifier.size(24.dp), tint = tint)
+    }
+}
+
+@Composable
+private fun SearchField(query: String, onChange: (String) -> Unit, palette: Palette) {
     Row(
-        modifier = modifier
+        Modifier
+            .padding(start = 16.dp, end = 16.dp, top = 4.dp)
             .fillMaxWidth()
             .height(48.dp)
             .clip(RoundedCornerShape(24.dp))
             .background(palette.card)
-            .padding(start = 16.dp, end = 16.dp),
+            .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            painter = painterResource(id = R.drawable.brave_settings_search),
-            contentDescription = "Search settings",
-            tint = palette.icon,
-            modifier = Modifier.size(24.dp)
+            painterResource(R.drawable.brave_settings_search),
+            null,
+            Modifier.size(24.dp),
+            tint = palette.icon
         )
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(Modifier.width(16.dp))
         BasicTextField(
             value = query,
-            onValueChange = onQueryChange,
+            onValueChange = onChange,
             modifier = Modifier.weight(1f),
             singleLine = true,
-            textStyle = TextStyle(
-                color = palette.text,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Normal
-            ),
+            textStyle = TextStyle(color = palette.text, fontSize = 16.sp, lineHeight = 22.sp),
             cursorBrush = SolidColor(palette.icon),
-            decorationBox = { innerTextField ->
+            decorationBox = { field ->
                 Box(contentAlignment = Alignment.CenterStart) {
                     if (query.isEmpty()) {
-                        Text(
-                            text = "Search settings",
-                            color = palette.section,
-                            fontSize = 16.sp
-                        )
+                        Text("Search settings", color = palette.text, fontSize = 16.sp, lineHeight = 22.sp)
                     }
-                    innerTextField()
+                    field()
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun SectionHeader(title: String, palette: Palette) {
+    Spacer(Modifier.height(18.dp))
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(35.dp)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Text(title, color = palette.section, fontSize = 14.sp, lineHeight = 19.sp)
+    }
+    Spacer(Modifier.height(8.dp))
+}
+
+@Composable
+private fun SettingsRow(
+    item: SettingsItem,
+    palette: Palette,
+    topRadius: Dp,
+    bottomRadius: Dp
+) {
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
+    )
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .height(64.dp)
+            .clip(shape)
+            .background(palette.card)
+            .clickable(onClick = item.onClick)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(painterResource(item.iconRes), null, Modifier.size(24.dp), tint = palette.icon)
+        Spacer(Modifier.width(32.dp))
+        Column(
+            Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(
+                item.title,
+                color = palette.text,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.Normal,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            item.summary?.let {
+                Text(it, color = palette.section, fontSize = 14.sp, lineHeight = 19.sp)
+            }
+        }
+        if (item.badge) {
+            Text(
+                "Update",
+                color = Color.White,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0xFFFB542B))
+                    .padding(horizontal = 10.dp, vertical = 4.dp)
+            )
+        }
     }
 }
