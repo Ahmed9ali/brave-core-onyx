@@ -638,6 +638,39 @@ class BrowserPreferences private constructor(private val context: Context) {
         get() = prefs.getBoolean(KEY_ADDRESS_BAR_AT_BOTTOM, false)
         set(value) = prefs.edit().putBoolean(KEY_ADDRESS_BAR_AT_BOTTOM, value).apply()
 
+    // ── Appearance Options ────────────────────────────────────────────────────
+    var isBottomToolbarEnabled: Boolean
+        get() = isAddressBarAtBottom
+        set(value) { isAddressBarAtBottom = value }
+
+    var isDynamicColorsEnabled: Boolean
+        get() = prefs.getBoolean(KEY_DYNAMIC_COLORS_ENABLED, false)
+        set(value) = prefs.edit().putBoolean(KEY_DYNAMIC_COLORS_ENABLED, value).apply()
+
+    var isMultipleWindowsEnabled: Boolean
+        get() = prefs.getBoolean(KEY_MULTIPLE_WINDOWS_ENABLED, true)
+        set(value) = prefs.edit().putBoolean(KEY_MULTIPLE_WINDOWS_ENABLED, value).apply()
+
+    var isSharingHubEnabled: Boolean
+        get() = prefs.getBoolean(KEY_SHARING_HUB_ENABLED, true)
+        set(value) = prefs.edit().putBoolean(KEY_SHARING_HUB_ENABLED, value).apply()
+
+    var isShowRewardsIconEnabled: Boolean
+        get() = prefs.getBoolean(KEY_SHOW_REWARDS_ICON, true)
+        set(value) = prefs.edit().putBoolean(KEY_SHOW_REWARDS_ICON, value).apply()
+
+    var isShowBookmarksBarEnabled: Boolean
+        get() = prefs.getBoolean(KEY_SHOW_BOOKMARKS_BAR, false)
+        set(value) = prefs.edit().putBoolean(KEY_SHOW_BOOKMARKS_BAR, value).apply()
+
+    var isTabGroupsEnabled: Boolean
+        get() = prefs.getBoolean(KEY_TAB_GROUPS_ENABLED, true)
+        set(value) = prefs.edit().putBoolean(KEY_TAB_GROUPS_ENABLED, value).apply()
+
+    var isShowUndoWhenTabsClosed: Boolean
+        get() = prefs.getBoolean(KEY_SHOW_UNDO_WHEN_TABS_CLOSED, true)
+        set(value) = prefs.edit().putBoolean(KEY_SHOW_UNDO_WHEN_TABS_CLOSED, value).apply()
+
     // ── Per-domain Script Blocking ───────────────────────────────────────────
 
     @Volatile
@@ -2885,6 +2918,13 @@ class BrowserPreferences private constructor(private val context: Context) {
         const val KEY_FORCE_DARK_MODE = "pref_force_dark_mode"
         const val KEY_REPLACE_HOME_WITH_REFRESH = "pref_replace_home_with_refresh"
         const val KEY_ADDRESS_BAR_AT_BOTTOM = "pref_address_bar_at_bottom"
+        const val KEY_DYNAMIC_COLORS_ENABLED = "pref_dynamic_colors_enabled"
+        const val KEY_MULTIPLE_WINDOWS_ENABLED = "pref_multiple_windows_enabled"
+        const val KEY_SHARING_HUB_ENABLED = "pref_sharing_hub_enabled"
+        const val KEY_SHOW_REWARDS_ICON = "pref_show_rewards_icon"
+        const val KEY_SHOW_BOOKMARKS_BAR = "pref_show_bookmarks_bar"
+        const val KEY_TAB_GROUPS_ENABLED = "pref_tab_groups_enabled"
+        const val KEY_SHOW_UNDO_WHEN_TABS_CLOSED = "pref_show_undo_when_tabs_closed"
 
         // ── Extended Permission Keys ──────────────────────────────────────────
         const val KEY_ALLOWED_NOTIF_DOMAINS = "pref_allowed_notif_domains"
