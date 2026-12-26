@@ -2,6 +2,7 @@ package com.onyx.browser.ui.settings
 
 import android.app.Activity
 import android.content.Context
+import android.os.Build
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -14,6 +15,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -84,9 +87,28 @@ fun BraveSettingsScreen(
     hasUpdateBadge: Boolean = false,
     darkTheme: Boolean = isSystemInDarkTheme()
 ) {
-    val palette = if (darkTheme) DarkPalette else LightPalette
     val context = LocalContext.current
     val view = LocalView.current
+    val palette = remember(darkTheme, context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val scheme = if (darkTheme) {
+                dynamicDarkColorScheme(context)
+            } else {
+                dynamicLightColorScheme(context)
+            }
+            Palette(
+                background = scheme.surfaceContainerHigh,
+                card = scheme.surfaceBright,
+                text = scheme.onSurface,
+                icon = scheme.primary,
+                section = scheme.onSurfaceVariant
+            )
+        } else if (darkTheme) {
+            DarkPalette
+        } else {
+            LightPalette
+        }
+    }
     var query by rememberSaveable { mutableStateOf("") }
 
     fun soon(key: String, title: String): () -> Unit = {
