@@ -1,23 +1,13 @@
 package com.onyx.browser.ui.settings
 
-import android.os.Bundle
 import android.app.Activity
 import android.os.Build
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.unit.Dp
+import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -28,34 +18,35 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -64,9 +55,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
@@ -84,10 +84,12 @@ class SearchEngineSettingsActivity : ComponentActivity() {
     private lateinit var preferences: BrowserPreferences
     private var activeEngineId by mutableStateOf("")
     private val customEngines = mutableStateListOf<SearchEngine>()
-
     private var editingEngine by mutableStateOf<SearchEngine?>(null)
-    private var isBottomSheetOpen by mutableStateOf(false)
+    private var isEditorOpen by mutableStateOf(false)
+    private var showStandardPicker by mutableStateOf(false)
     private var engineToDelete by mutableStateOf<SearchEngine?>(null)
+    private var isShowBrowserSuggestions by mutableStateOf(true)
+    private var isShowSearchSuggestions by mutableStateOf(true)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -104,34 +106,19 @@ class SearchEngineSettingsActivity : ComponentActivity() {
             }
 
             OnyxTheme(darkTheme = isDark, isAmoled = false) {
-                SearchEngineSettingsScreen(
-                    darkTheme = isDark,
-                    onBackClick = { finish() },
-                    activeEngineId = activeEngineId,
-                    onEngineSelected = { engine ->
-                        preferences.searchEngine = engine
-                        activeEngineId = engine.id
-                        SearchWidgetProvider.updateAllWidgets(this)
-                        Toast.makeText(this, "Default search engine set to ${engine.displayName}", Toast.LENGTH_SHORT).show()
-                    },
-                    customEngines = customEngines,
-                    onAddEngineClick = {
-                        editingEngine = null
-                        isBottomSheetOpen = true
-                    },
-                    onEditEngineClick = { engine ->
-                        editingEngine = engine
-                        isBottomSheetOpen = true
-                    },
-                    onDeleteEngineClick = { engine ->
-                        engineToDelete = engine
+                BackHandler(enabled = isEditorOpen || showStandardPicker) {
+                    if (isEditorOpen) {
+                        isEditorOpen = false
+                    } else {
+                        showStandardPicker = false
                     }
-                )
+                }
 
-                if (isBottomSheetOpen) {
-                    AddEditSearchEngineSheet(
+                when {
+                    isEditorOpen -> AddEditSearchEngineScreen(
+                        darkTheme = isDark,
                         existingEngine = editingEngine,
-                        onDismiss = { isBottomSheetOpen = false },
+                        onBack = { isEditorOpen = false },
                         onSave = { newEngine ->
                             if (editingEngine != null) {
                                 preferences.updateCustomSearchEngine(newEngine)
@@ -142,7 +129,51 @@ class SearchEngineSettingsActivity : ComponentActivity() {
                                 preferences.addCustomSearchEngine(newEngine)
                             }
                             loadEngines()
-                            isBottomSheetOpen = false
+                            isEditorOpen = false
+                        }
+                    )
+
+                    showStandardPicker -> SearchEnginePickerScreen(
+                        darkTheme = isDark,
+                        activeEngineId = activeEngineId,
+                        engines = SearchEngine.BUILT_IN,
+                        onBack = { showStandardPicker = false },
+                        onEngineSelected = { engine ->
+                            preferences.searchEngine = engine
+                            activeEngineId = engine.id
+                            SearchWidgetProvider.updateAllWidgets(this)
+                            showStandardPicker = false
+                            Toast.makeText(this, "Default search engine set to ${engine.displayName}", Toast.LENGTH_SHORT).show()
+                        }
+                    )
+
+                    else -> SearchEngineSettingsScreen(
+                        darkTheme = isDark,
+                        onBackClick = { finish() },
+                        activeEngineId = activeEngineId,
+                        onStandardTabClick = { showStandardPicker = true },
+                        onPrivateTabClick = { showStandardPicker = true },
+                        isShowBrowserSuggestions = isShowBrowserSuggestions,
+                        onShowBrowserSuggestionsChange = {
+                            isShowBrowserSuggestions = it
+                            preferences.isShowHistorySuggestions = it
+                        },
+                        isShowSearchSuggestions = isShowSearchSuggestions,
+                        onShowSearchSuggestionsChange = {
+                            isShowSearchSuggestions = it
+                            preferences.isSearchSuggestionsEnabled = it
+                        },
+                        customEngines = customEngines,
+                        onAddEngineClick = {
+                            editingEngine = null
+                            isEditorOpen = true
+                        },
+                        onEditEngineClick = { engine ->
+                            editingEngine = engine
+                            isEditorOpen = true
+                        },
+                        onDeleteEngineClick = { engine ->
+                            engineToDelete = engine
                         }
                     )
                 }
@@ -172,6 +203,8 @@ class SearchEngineSettingsActivity : ComponentActivity() {
         activeEngineId = preferences.searchEngine.id
         customEngines.clear()
         customEngines.addAll(preferences.getCustomSearchEngines())
+        isShowBrowserSuggestions = preferences.isShowHistorySuggestions
+        isShowSearchSuggestions = preferences.isSearchSuggestionsEnabled
     }
 }
 
@@ -203,19 +236,9 @@ private val SearchDarkPalette = SearchPalette(
 )
 
 @Composable
-fun SearchEngineSettingsScreen(
-    onBackClick: () -> Unit,
-    activeEngineId: String,
-    onEngineSelected: (SearchEngine) -> Unit,
-    customEngines: List<SearchEngine>,
-    onAddEngineClick: () -> Unit,
-    onEditEngineClick: (SearchEngine) -> Unit,
-    onDeleteEngineClick: (SearchEngine) -> Unit,
-    darkTheme: Boolean = isSystemInDarkTheme()
-) {
+private fun rememberSearchPalette(darkTheme: Boolean): SearchPalette {
     val context = LocalContext.current
-    val view = LocalView.current
-    val palette = remember(darkTheme, context) {
+    return remember(darkTheme, context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             val scheme = if (darkTheme) {
                 dynamicDarkColorScheme(context)
@@ -236,7 +259,11 @@ fun SearchEngineSettingsScreen(
             SearchLightPalette
         }
     }
+}
 
+@Composable
+private fun ApplySearchSystemBars(palette: SearchPalette, darkTheme: Boolean) {
+    val view = LocalView.current
     SideEffect {
         val window = (view.context as? Activity)?.window ?: return@SideEffect
         window.statusBarColor = palette.background.toArgb()
@@ -245,6 +272,30 @@ fun SearchEngineSettingsScreen(
         controller.isAppearanceLightStatusBars = !darkTheme
         controller.isAppearanceLightNavigationBars = !darkTheme
     }
+}
+
+@Composable
+fun SearchEngineSettingsScreen(
+    onBackClick: () -> Unit,
+    activeEngineId: String,
+    onStandardTabClick: () -> Unit,
+    onPrivateTabClick: () -> Unit,
+    isShowBrowserSuggestions: Boolean,
+    onShowBrowserSuggestionsChange: (Boolean) -> Unit,
+    isShowSearchSuggestions: Boolean,
+    onShowSearchSuggestionsChange: (Boolean) -> Unit,
+    customEngines: List<SearchEngine>,
+    onAddEngineClick: () -> Unit,
+    onEditEngineClick: (SearchEngine) -> Unit,
+    onDeleteEngineClick: (SearchEngine) -> Unit,
+    darkTheme: Boolean = isSystemInDarkTheme()
+) {
+    val palette = rememberSearchPalette(darkTheme)
+    ApplySearchSystemBars(palette, darkTheme)
+    val activeEngineName = (SearchEngine.BUILT_IN + customEngines)
+        .firstOrNull { it.id == activeEngineId }
+        ?.displayName
+        ?: SearchEngine.BRAVE.displayName
 
     Column(
         Modifier
@@ -265,116 +316,111 @@ fun SearchEngineSettingsScreen(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
         ) {
-            SearchSectionHeader("Standard Search Engines", palette)
+            SearchSectionHeader("Currently used search engines", palette)
             SearchEngineGroup(palette) {
-                SearchEngine.BUILT_IN.forEachIndexed { index, engine ->
-                    SearchEngineRow(
+                SearchClickableTextRow(
+                    title = "Standard Tab",
+                    summary = activeEngineName,
+                    palette = palette,
+                    topRadius = 16.dp,
+                    bottomRadius = 4.dp,
+                    onClick = onStandardTabClick
+                )
+                SearchClickableTextRow(
+                    title = "Private Tab",
+                    summary = activeEngineName,
+                    palette = palette,
+                    topRadius = 4.dp,
+                    bottomRadius = 4.dp,
+                    onClick = onPrivateTabClick
+                )
+                SearchToggleRow(
+                    title = "Show browser suggestions",
+                    summary = "Displays website suggestions based on your bookmarks and browsing history.",
+                    palette = palette,
+                    topRadius = 4.dp,
+                    bottomRadius = 4.dp,
+                    switchState = isShowBrowserSuggestions,
+                    onSwitchChange = onShowBrowserSuggestionsChange
+                )
+                SearchToggleRow(
+                    title = "Show search suggestions",
+                    summary = "When you type in the address bar or search box, Brave sends what you type to your default search engine to get better suggestions. This is off in Private.",
+                    palette = palette,
+                    topRadius = 4.dp,
+                    bottomRadius = 16.dp,
+                    switchState = isShowSearchSuggestions,
+                    onSwitchChange = onShowSearchSuggestionsChange
+                )
+            }
+
+            SearchSectionHeader("Custom search engines", palette)
+            SearchEngineGroup(palette) {
+                customEngines.forEachIndexed { index, engine ->
+                    CustomSearchEngineRow(
+                        engine = engine,
+                        palette = palette,
+                        topRadius = if (index == 0) 16.dp else 4.dp,
+                        bottomRadius = 4.dp,
+                        onEdit = { onEditEngineClick(engine) },
+                        onDelete = { onDeleteEngineClick(engine) }
+                    )
+                }
+                AddCustomSearchEngineRow(
+                    palette = palette,
+                    topRadius = if (customEngines.isEmpty()) 16.dp else 4.dp,
+                    bottomRadius = 16.dp,
+                    onClick = onAddEngineClick
+                )
+            }
+
+            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.navigationBarsPadding())
+        }
+    }
+}
+
+@Composable
+private fun SearchEnginePickerScreen(
+    darkTheme: Boolean,
+    activeEngineId: String,
+    engines: List<SearchEngine>,
+    onBack: () -> Unit,
+    onEngineSelected: (SearchEngine) -> Unit
+) {
+    val palette = rememberSearchPalette(darkTheme)
+    ApplySearchSystemBars(palette, darkTheme)
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(palette.background)
+            .statusBarsPadding()
+    ) {
+        SearchTopBar(
+            palette = palette,
+            title = "Search engine",
+            onBack = onBack,
+            onClose = onBack
+        )
+
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+        ) {
+            Spacer(Modifier.height(8.dp))
+            SearchEngineGroup(palette) {
+                engines.forEachIndexed { index, engine ->
+                    SearchEnginePickerRow(
                         engine = engine,
                         isSelected = engine.id == activeEngineId,
                         palette = palette,
                         topRadius = if (index == 0) 16.dp else 4.dp,
-                        bottomRadius = if (index == SearchEngine.BUILT_IN.lastIndex) 16.dp else 4.dp,
+                        bottomRadius = if (index == engines.lastIndex) 16.dp else 4.dp,
                         onClick = { onEngineSelected(engine) }
                     )
-                }
-            }
-
-            SearchSectionHeader(
-                title = "Custom Search Engines",
-                palette = palette,
-                trailingContent = {
-                    Surface(
-                        shape = CircleShape,
-                        color = palette.icon.copy(alpha = 0.14f),
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .clickable(onClick = onAddEngineClick)
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Add,
-                                contentDescription = "Add",
-                                tint = palette.icon,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Text(
-                                text = "Add",
-                                color = palette.icon,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                        }
-                    }
-                }
-            )
-
-            Text(
-                text = "Add any search provider with a %s query placeholder. Type the shortcut keyword followed by space in the address bar to quickly search with it.",
-                color = palette.section,
-                fontSize = 12.sp,
-                lineHeight = 18.sp,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
-            )
-
-            if (customEngines.isEmpty()) {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(palette.card)
-                        .padding(horizontal = 24.dp, vertical = 32.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(56.dp)
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(palette.background),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_web),
-                            contentDescription = null,
-                            tint = palette.icon,
-                            modifier = Modifier.size(28.dp)
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(14.dp))
-                    Text(
-                        text = "No custom search engines",
-                        color = palette.text,
-                        fontSize = 16.sp,
-                        lineHeight = 22.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "Tap '+ Add' above to add Ecosia, Kagi, Perplexity, etc.",
-                        color = palette.section,
-                        fontSize = 14.sp,
-                        lineHeight = 19.sp
-                    )
-                }
-            } else {
-                SearchEngineGroup(palette) {
-                    customEngines.forEachIndexed { index, engine ->
-                        SearchEngineRow(
-                            engine = engine,
-                            isSelected = engine.id == activeEngineId,
-                            palette = palette,
-                            topRadius = if (index == 0) 16.dp else 4.dp,
-                            bottomRadius = if (index == customEngines.lastIndex) 16.dp else 4.dp,
-                            onClick = { onEngineSelected(engine) },
-                            onEdit = { onEditEngineClick(engine) },
-                            onDelete = { onDeleteEngineClick(engine) }
-                        )
-                    }
                 }
             }
 
@@ -383,6 +429,179 @@ fun SearchEngineSettingsScreen(
         }
     }
 }
+
+@Composable
+private fun AddEditSearchEngineScreen(
+    darkTheme: Boolean,
+    existingEngine: SearchEngine?,
+    onBack: () -> Unit,
+    onSave: (SearchEngine) -> Unit
+) {
+    val palette = rememberSearchPalette(darkTheme)
+    ApplySearchSystemBars(palette, darkTheme)
+    val isEdit = existingEngine != null
+    var name by remember { mutableStateOf(existingEngine?.displayName ?: "") }
+    var url by remember { mutableStateOf(existingEngine?.queryUrl ?: "https://") }
+    val isValid = name.trim().isNotBlank() &&
+        url.trim().contains("%s") &&
+        (url.trim().startsWith("https://", ignoreCase = true) ||
+            url.trim().startsWith("http://", ignoreCase = true))
+
+    Column(
+        Modifier
+            .fillMaxSize()
+            .background(palette.background)
+            .statusBarsPadding()
+    ) {
+        SearchTopBar(
+            palette = palette,
+            title = if (isEdit) "Edit custom search engine" else "Add a custom search engine",
+            onBack = onBack,
+            onClose = onBack
+        )
+
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+        ) {
+            Spacer(Modifier.height(16.dp))
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(palette.card)
+                    .padding(horizontal = 20.dp, vertical = 20.dp)
+            ) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Title") },
+                    placeholder = { Text("Enter the name of the search engine") },
+                    textStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp),
+                    minLines = 2,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = searchFieldColors(palette),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(Modifier.height(16.dp))
+
+                OutlinedTextField(
+                    value = url,
+                    onValueChange = { url = it },
+                    label = { Text("URL") },
+                    placeholder = { Text("https://") },
+                    singleLine = true,
+                    textStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = searchFieldColors(palette),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                Text(
+                    text = buildAnnotatedString {
+                        append("Write the search url and replace the query with ")
+                        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                            append("%s")
+                        }
+                        append(".\n\nFor example: ")
+                        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                            append("https://youtube.com/search?q=%s")
+                        }
+                        append(".")
+                    },
+                    color = palette.section,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
+                    modifier = Modifier.padding(horizontal = 8.dp)
+                )
+            }
+
+            Spacer(Modifier.height(24.dp))
+        }
+
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .imePadding()
+                .padding(horizontal = 24.dp)
+        ) {
+            Button(
+                onClick = {
+                    val keyword = name.trim().lowercase().replace(" ", "_")
+                    onSave(
+                        SearchEngine(
+                            id = existingEngine?.id ?: UUID.randomUUID().toString(),
+                            displayName = name.trim(),
+                            queryUrl = url.trim(),
+                            homeUrl = existingEngine?.homeUrl ?: "",
+                            keyword = keyword,
+                            isCustom = true
+                        )
+                    )
+                },
+                enabled = isValid,
+                shape = RoundedCornerShape(50),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = palette.icon,
+                    contentColor = Color.White,
+                    disabledContainerColor = palette.section.copy(alpha = 0.25f),
+                    disabledContentColor = palette.section.copy(alpha = 0.7f)
+                ),
+                elevation = ButtonDefaults.buttonElevation(
+                    defaultElevation = 0.dp,
+                    pressedElevation = 0.dp,
+                    focusedElevation = 0.dp,
+                    hoveredElevation = 0.dp,
+                    disabledElevation = 0.dp
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+            ) {
+                Text(
+                    text = if (isEdit) "Save changes" else "Add search engine",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+
+            TextButton(
+                onClick = onBack,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            ) {
+                Text(
+                    text = "Cancel",
+                    color = palette.section,
+                    fontSize = 16.sp
+                )
+            }
+
+            Spacer(Modifier.height(8.dp))
+        }
+    }
+}
+
+@Composable
+private fun searchFieldColors(palette: SearchPalette) = OutlinedTextFieldDefaults.colors(
+    focusedTextColor = palette.text,
+    unfocusedTextColor = palette.text,
+    focusedContainerColor = palette.card,
+    unfocusedContainerColor = palette.card,
+    focusedBorderColor = palette.icon,
+    unfocusedBorderColor = palette.section.copy(alpha = 0.5f),
+    focusedLabelColor = palette.icon,
+    unfocusedLabelColor = palette.section,
+    cursorColor = palette.icon,
+    focusedPlaceholderColor = palette.section.copy(alpha = 0.7f),
+    unfocusedPlaceholderColor = palette.section.copy(alpha = 0.7f)
+)
 
 @Composable
 private fun SearchTopBar(
@@ -403,6 +622,7 @@ private fun SearchTopBar(
             color = palette.text,
             fontSize = 22.sp,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .weight(1f)
                 .padding(start = 4.dp)
@@ -419,11 +639,7 @@ private fun SearchBarButton(icon: Int, label: String, tint: Color, onClick: () -
 }
 
 @Composable
-private fun SearchSectionHeader(
-    title: String,
-    palette: SearchPalette,
-    trailingContent: (@Composable () -> Unit)? = null
-) {
+private fun SearchSectionHeader(title: String, palette: SearchPalette) {
     Spacer(Modifier.height(18.dp))
     Row(
         Modifier
@@ -439,9 +655,6 @@ private fun SearchSectionHeader(
             lineHeight = 19.sp,
             modifier = Modifier.weight(1f)
         )
-        if (trailingContent != null) {
-            trailingContent()
-        }
     }
     Spacer(Modifier.height(8.dp))
 }
@@ -460,15 +673,115 @@ private fun SearchEngineGroup(
 }
 
 @Composable
-private fun SearchEngineRow(
+private fun SearchClickableTextRow(
+    title: String,
+    summary: String?,
+    palette: SearchPalette,
+    topRadius: Dp,
+    bottomRadius: Dp,
+    onClick: () -> Unit
+) {
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
+    )
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(shape)
+            .background(palette.card)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        SearchRowText(title, summary, palette)
+    }
+}
+
+@Composable
+private fun SearchToggleRow(
+    title: String,
+    summary: String,
+    palette: SearchPalette,
+    topRadius: Dp,
+    bottomRadius: Dp,
+    switchState: Boolean,
+    onSwitchChange: (Boolean) -> Unit
+) {
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(shape)
+            .background(palette.card)
+            .clickable { onSwitchChange(!switchState) }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(
+            Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center
+        ) {
+            SearchRowText(title, summary, palette)
+        }
+        Spacer(Modifier.width(12.dp))
+        Switch(
+            checked = switchState,
+            onCheckedChange = onSwitchChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = Color.White,
+                checkedTrackColor = palette.icon,
+                checkedBorderColor = Color.Transparent,
+                uncheckedThumbColor = palette.section,
+                uncheckedTrackColor = palette.card,
+                uncheckedBorderColor = palette.section.copy(alpha = 0.7f)
+            )
+        )
+    }
+}
+
+@Composable
+private fun SearchRowText(title: String, summary: String?, palette: SearchPalette) {
+    Column {
+        Text(
+            title,
+            color = palette.text,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
+            fontWeight = FontWeight.Normal,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+        summary?.let {
+            Text(
+                it,
+                color = palette.section,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
+                maxLines = 4,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun SearchEnginePickerRow(
     engine: SearchEngine,
     isSelected: Boolean,
     palette: SearchPalette,
     topRadius: Dp,
     bottomRadius: Dp,
-    onClick: () -> Unit,
-    onEdit: (() -> Unit)? = null,
-    onDelete: (() -> Unit)? = null
+    onClick: () -> Unit
 ) {
     val shape = RoundedCornerShape(
         topStart = topRadius,
@@ -483,9 +796,27 @@ private fun SearchEngineRow(
             .clip(shape)
             .background(palette.card)
             .clickable(onClick = onClick)
-            .padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        SearchEngineIcon(
+            engine = engine,
+            modifier = Modifier.size(32.dp)
+        )
+
+        Spacer(Modifier.width(16.dp))
+
+        Text(
+            text = engine.displayName,
+            color = palette.text,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
+            fontWeight = FontWeight.Normal,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+
         RadioButton(
             selected = isSelected,
             onClick = null,
@@ -495,220 +826,110 @@ private fun SearchEngineRow(
                 unselectedColor = palette.section
             )
         )
+    }
+}
 
-        Spacer(modifier = Modifier.width(12.dp))
+@Composable
+private fun CustomSearchEngineRow(
+    engine: SearchEngine,
+    palette: SearchPalette,
+    topRadius: Dp,
+    bottomRadius: Dp,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit
+) {
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(shape)
+            .background(palette.card)
+            .clickable(onClick = onEdit)
+            .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        SearchEngineIcon(
+            engine = engine,
+            modifier = Modifier.size(24.dp)
+        )
 
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(palette.background),
-            contentAlignment = Alignment.Center
-        ) {
-            SearchEngineIcon(
-                engine = engine,
+        Spacer(modifier = Modifier.width(16.dp))
+
+        Text(
+            text = engine.displayName,
+            color = palette.text,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
+            fontWeight = FontWeight.Normal,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+
+        IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
+            Icon(
+                imageVector = Icons.Default.Delete,
+                contentDescription = "Delete",
+                tint = palette.section,
                 modifier = Modifier.size(24.dp)
             )
         }
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(24.dp)
+                .background(palette.section.copy(alpha = 0.3f))
+        )
 
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.Center
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = engine.displayName,
-                    color = palette.text,
-                    fontSize = 16.sp,
-                    lineHeight = 22.sp,
-                    fontWeight = FontWeight.Normal,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-
-                if (engine.keyword.isNotBlank()) {
-                    Spacer(modifier = Modifier.width(8.dp))
-                    val formattedKeyword = if (engine.keyword.startsWith(":")) engine.keyword else ":${engine.keyword}"
-                    Surface(
-                        shape = RoundedCornerShape(8.dp),
-                        color = if (isSelected) palette.icon.copy(alpha = 0.16f) else palette.background
-                    ) {
-                        Text(
-                            text = formattedKeyword,
-                            color = if (isSelected) palette.icon else palette.section,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                        )
-                    }
-                }
-            }
-
-            Text(
-                text = engine.homeUrl.ifBlank { engine.queryUrl },
-                color = palette.section,
-                fontSize = 14.sp,
-                lineHeight = 19.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+        IconButton(onClick = onEdit, modifier = Modifier.size(40.dp)) {
+            Icon(
+                imageVector = Icons.Default.Edit,
+                contentDescription = "Edit",
+                tint = palette.section,
+                modifier = Modifier.size(24.dp)
             )
-        }
-
-        if (onEdit != null) {
-            IconButton(onClick = onEdit, modifier = Modifier.size(40.dp)) {
-                Icon(
-                    imageVector = Icons.Default.Edit,
-                    contentDescription = "Edit",
-                    tint = palette.section,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-        }
-
-        if (onDelete != null) {
-            IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
-                Icon(
-                    imageVector = Icons.Default.Delete,
-                    contentDescription = "Delete",
-                    tint = palette.error,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AddEditSearchEngineSheet(
-    existingEngine: SearchEngine?,
-    onDismiss: () -> Unit,
-    onSave: (SearchEngine) -> Unit
+private fun AddCustomSearchEngineRow(
+    palette: SearchPalette,
+    topRadius: Dp,
+    bottomRadius: Dp,
+    onClick: () -> Unit
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-
-    var name by remember { mutableStateOf(existingEngine?.displayName ?: "") }
-    var keyword by remember { mutableStateOf(existingEngine?.keyword ?: "") }
-    var queryUrl by remember { mutableStateOf(existingEngine?.queryUrl ?: "") }
-
-    val suggestions = listOf(
-        Triple("Ecosia", "eco", "https://www.ecosia.org/search?q=%s"),
-        Triple("Kagi", "k", "https://kagi.com/search?q=%s"),
-        Triple("Perplexity", "px", "https://www.perplexity.ai/search?q=%s"),
-        Triple("Startpage", "sp", "https://www.startpage.com/do/dsearch?query=%s"),
-        Triple("Searx", "sx", "https://searx.be/search?q=%s"),
-        Triple("Qwant", "qw", "https://www.qwant.com/?q=%s")
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
     )
-
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surface
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(shape)
+            .background(palette.card)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(
-            modifier = Modifier
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 32.dp)
-        ) {
-            Text(
-                text = if (existingEngine != null) "Edit Search Engine" else "Add Custom Search Engine",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(bottom = 16.dp)
-            )
-
-            if (existingEngine == null) {
-                Text(
-                    text = "Quick Suggestions",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(bottom = 6.dp)
-                )
-
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(bottom = 16.dp)
-                ) {
-                    items(suggestions) { (sName, sKey, sUrl) ->
-                        AssistChip(
-                            onClick = {
-                                name = sName
-                                keyword = sKey
-                                queryUrl = sUrl
-                            },
-                            label = { Text(sName) }
-                        )
-                    }
-                }
-            }
-
-            OutlinedTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = { Text("Engine Name") },
-                singleLine = true,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            OutlinedTextField(
-                value = keyword,
-                onValueChange = { keyword = it },
-                label = { Text("Shortcut Keyword (e.g. g, d, k)") },
-                singleLine = true,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            OutlinedTextField(
-                value = queryUrl,
-                onValueChange = { queryUrl = it },
-                label = { Text("Search URL with %s (e.g. https://example.com?q=%s)") },
-                singleLine = true,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
-            ) {
-                TextButton(onClick = onDismiss) {
-                    Text("Cancel")
-                }
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                Button(
-                    onClick = {
-                        if (name.isNotBlank() && queryUrl.isNotBlank()) {
-                            val id = existingEngine?.id ?: UUID.randomUUID().toString()
-                            onSave(
-                                SearchEngine(
-                                    id = id,
-                                    displayName = name.trim(),
-                                    queryUrl = queryUrl.trim(),
-                                    homeUrl = "",
-                                    keyword = keyword.trim(),
-                                    isCustom = true
-                                )
-                            )
-                        }
-                    },
-                    enabled = name.isNotBlank() && queryUrl.isNotBlank()
-                ) {
-                    Text(if (existingEngine != null) "Save" else "Add")
-                }
-            }
-        }
+        Text(
+            text = "Add a custom search engine",
+            color = palette.icon,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
+            fontWeight = FontWeight.Normal,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }

@@ -75,14 +75,16 @@ class SearchSuggestionRepository(
     suspend fun getSuggestions(
         query: String,
         engine: SearchEngine,
-        isIncognito: Boolean = false
+        isIncognito: Boolean = false,
+        includeBrowserSuggestions: Boolean = true,
+        includeSearchSuggestions: Boolean = true
     ): List<SearchSuggestion> = withContext(Dispatchers.IO) {
         val trimmed = query.trim()
 
         // Require at least 2 characters before any network traffic
         if (trimmed.length < 2) return@withContext emptyList()
 
-        val key = "${trimmed}|${engine.id}"
+        val key = "$trimmed|${engine.id}|$includeBrowserSuggestions|$includeSearchSuggestions"
         if (!isIncognito) {
             val cached = queryCache.get(key)
             if (cached != null) return@withContext cached
@@ -111,26 +113,29 @@ class SearchSuggestionRepository(
         }
 
         // 1. Local bookmarks first (max 2 items)
-        try {
-            val bookmarkMatches = bookmarkDao.searchBookmarks(trimmed, limit = 2)
-            for (item in bookmarkMatches) {
-                val norm = normalizeUrl(item.url)
-                if (seenKeys.add(norm)) {
-                    val isHttpUrl = item.url.startsWith("http://") || item.url.startsWith("https://")
-                    results.add(
-                        SearchSuggestion(
-                            title = item.title.ifBlank { item.url },
-                            queryOrUrl = item.url,
-                            isBookmark = true,
-                            isUrl = isHttpUrl
+        if (includeBrowserSuggestions) {
+            try {
+                val bookmarkMatches = bookmarkDao.searchBookmarks(trimmed, limit = 2)
+                for (item in bookmarkMatches) {
+                    if (results.size >= 10) break
+                    val norm = normalizeUrl(item.url)
+                    if (seenKeys.add(norm)) {
+                        val isHttpUrl = item.url.startsWith("http://") || item.url.startsWith("https://")
+                        results.add(
+                            SearchSuggestion(
+                                title = item.title.ifBlank { item.url },
+                                queryOrUrl = item.url,
+                                isBookmark = true,
+                                isUrl = isHttpUrl
+                            )
                         )
-                    )
+                    }
                 }
-            }
-        } catch (_: Exception) {}
+            } catch (_: Exception) {}
+        }
 
         // 2. Local history (max 3 items total with bookmarks) - excluded in Incognito mode for privacy
-        if (!isIncognito) {
+        if (includeBrowserSuggestions && !isIncognito) {
             try {
                 val historyMatches = historyDao.searchHistory(trimmed, limit = 5)
                 for (item in historyMatches) {
@@ -153,7 +158,7 @@ class SearchSuggestionRepository(
 
         // 3. Remote suggestions to fill up to 10 total
         val remoteNeeded = 10 - results.size
-        if (remoteNeeded > 0) {
+        if (includeSearchSuggestions && !isIncognito && remoteNeeded > 0) {
             val remote = fetchRemoteSuggestions(trimmed, engine)
             for (item in remote) {
                 val norm = item.lowercase().trim()

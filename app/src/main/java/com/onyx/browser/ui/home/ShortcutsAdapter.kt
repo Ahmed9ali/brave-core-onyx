@@ -102,14 +102,13 @@ class ShortcutsAdapter(
             binding.tvLetterBadge.text = null
 
             val density = binding.root.resources.displayMetrics.density
-            val iconSizeDp = if (isAdd) 26 else 28
-            val iconPx = (iconSizeDp * density).toInt()
+            val iconPx = (24 * density).toInt()
             binding.ivShortcutIcon.layoutParams = binding.ivShortcutIcon.layoutParams.apply {
                 width = iconPx
                 height = iconPx
             }
             (binding.tvShortcutTitle.layoutParams as? ViewGroup.MarginLayoutParams)?.let { params ->
-                params.topMargin = ((if (isAdd) 8.7f else 8f) * density).toInt()
+                params.topMargin = (8 * density).toInt()
                 binding.tvShortcutTitle.layoutParams = params
             }
 

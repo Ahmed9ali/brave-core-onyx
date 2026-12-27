@@ -497,7 +497,13 @@ class SearchController(
             // 180ms debounce: highly responsive keystroke feel while preventing request storms
             delay(180)
             val isIncog = getActiveTabOrNull()?.isIncognito == true
-            val suggestions = suggestionRepository.getSuggestions(trimmed, preferences.searchEngine, isIncognito = isIncog)
+            val suggestions = suggestionRepository.getSuggestions(
+                query = trimmed,
+                engine = preferences.searchEngine,
+                isIncognito = isIncog,
+                includeBrowserSuggestions = preferences.isShowHistorySuggestions,
+                includeSearchSuggestions = preferences.isSearchSuggestionsEnabled
+            )
             if (isSearchMode && binding.etUrl.text?.toString()?.trim() == trimmed) {
                 updateState { it.copy(suggestions = suggestions) }
             }

@@ -65,14 +65,14 @@
     <color name="history_icon_placeholder_bg">#2C2D30</color>
     <color name="history_icon_placeholder_tint">#E8EAED</color>
     <color name="home_card_bg">#66000000</color>
-    <color name="home_shortcut_circle_bg">#FFFFFF</color>
+    <color name="home_shortcut_circle_bg">#EEEDF4</color>
     <color name="home_stat_orange">#FF7654</color>
     <color name="home_stat_blue">#96A5F1</color>
     <color name="home_stat_blue_unit">#BCC6F3</color>
     <color name="home_icon_tint">#C2C4CF</color>
     <color name="home_add_icon_tint">#47454F</color>
     <color name="home_letter_color">#202124</color>
-    <color name="home_attribution_bg">#66000000</color>
+    <color name="home_attribution_bg">#33000000</color>
     <color name="home_top_bar_bg">#1C1C1E</color>
     <color name="home_search_bar_bg">#333439</color>
     <color name="home_search_text">#E8EAED</color>
