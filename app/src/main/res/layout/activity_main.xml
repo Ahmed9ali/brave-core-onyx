@@ -637,7 +637,7 @@
                     android:contentDescription="@string/bookmarks"
                     android:padding="0dp"
                     android:scaleType="center"
-                    app:srcCompat="@drawable/ic_bottom_bookmark"
+                    app:srcCompat="@drawable/ic_bookmark"
                     app:tint="?attr/colorControlNormal" />
 
                 <Space
@@ -688,7 +688,7 @@
                         android:includeFontPadding="false"
                         android:text="1"
                         android:textColor="?android:attr/textColorPrimary"
-                        android:textSize="10sp" />
+                        android:textSize="12sp" />
                 </FrameLayout>
 
                 <Space

@@ -2379,7 +2379,7 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         binding.tvBottomTabCount.text = label
         binding.tvBottomTabCount.setTextSize(
             TypedValue.COMPLEX_UNIT_SP,
-            if (count > 99) 7f else 10f
+            if (count > 99) 8f else 12f
         )
     }
 
