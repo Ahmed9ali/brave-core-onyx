@@ -76,6 +76,7 @@ fun BraveSettingsScreen(
     onBackClick: () -> Unit,
     onSearchEngineClick: () -> Unit,
     onAppearanceClick: () -> Unit,
+    onNewTabPageClick: () -> Unit = {},
     onAutofillClick: () -> Unit,
     onVideoOptionsClick: () -> Unit,
     onDownloadSettingsClick: () -> Unit,
@@ -151,7 +152,7 @@ fun BraveSettingsScreen(
             SettingsItem("Tabs and tab groups", R.drawable.brave_settings_tabs, soon("tabs", "Tabs and tab groups")),
             SettingsItem("Media", R.drawable.brave_settings_media_player, onVideoOptionsClick),
             SettingsItem("Appearance", R.drawable.brave_settings_appearance, onAppearanceClick),
-            SettingsItem("New Tab Page", R.drawable.brave_settings_new_tab, soon("background_images", "New Tab Page")),
+            SettingsItem("New Tab Page", R.drawable.brave_settings_new_tab, onNewTabPageClick),
             SettingsItem("Accessibility", R.drawable.brave_settings_accessibility, onAccessibilityClick),
             SettingsItem("Languages", R.drawable.brave_settings_languages, soon("brave_languages", "Languages")),
             SettingsItem("Autofill and passwords", R.drawable.brave_settings_autofill, onAutofillClick)

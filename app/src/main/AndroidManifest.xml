@@ -380,6 +380,11 @@
             android:theme="@style/Theme.OnyxBrowser" />
 
         <activity
+            android:name=".ui.settings.NewTabPageSettingsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.OnyxBrowser" />
+
+        <activity
             android:name=".ui.settings.shields.ShieldsActivity"
             android:exported="false"
             android:theme="@style/Theme.OnyxBrowser" />

@@ -1013,6 +1013,9 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
                 preferences.hasPendingExitClearance = false
             }
             tabManager.restoreTabs()
+            if (savedInstanceState == null && shouldOpenFreshNewTabOnLaunch()) {
+                tabManager.createNewTab(url = "", isIncognito = false)
+            }
             tabManager.hibernateIdleTabs()
             isTabsRestored = true
             observeTabs()
@@ -3084,8 +3087,23 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         }
     }
 
+    private fun shouldOpenFreshNewTabOnLaunch(): Boolean {
+        return when (preferences.ntpOpeningScreenMode) {
+            BrowserPreferences.NTP_OPENING_NEW_TAB -> true
+            BrowserPreferences.NTP_OPENING_NEW_TAB_AFTER_INACTIVITY -> {
+                val lastUsed = preferences.ntpLastUsedTimeMs
+                lastUsed <= 0L ||
+                    System.currentTimeMillis() - lastUsed >= BrowserPreferences.NTP_OPENING_INACTIVITY_MS
+            }
+            else -> false
+        }
+    }
+
     override fun onStop() {
         super.onStop()
+        if (!isChangingConfigurations) {
+            preferences.ntpLastUsedTimeMs = System.currentTimeMillis()
+        }
         if (preferences.isClearOnExitEnabled && !isChangingConfigurations) {
             preferences.hasPendingExitClearance = true
         }
@@ -3236,6 +3254,7 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         }
         if (::homeScreenController.isInitialized) {
             homeScreenController.syncHomeBars()
+            homeScreenController.updateIncognitoUI(tabManager.activeTab.value?.isIncognito == true)
         }
         if (::browserViewModel.isInitialized) {
             browserViewModel.refreshPreferences()

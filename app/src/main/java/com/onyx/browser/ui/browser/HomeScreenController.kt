@@ -65,6 +65,7 @@ class HomeScreenController(
         setupPrivacyStats()
         setupHomeBottomBar()
         observeBookmarkState()
+        applyNormalHomeChrome()
     }
 
     /**
@@ -536,13 +537,25 @@ class HomeScreenController(
             binding.etUrl.hint = activity.getString(R.string.search_or_type_url)
             binding.etUrl.imeOptions = binding.etUrl.imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
         } else {
-            home.statsCard.visibility = if (statsHidden) View.GONE else View.VISIBLE
             home.incognitoHeader.visibility = View.GONE
-            home.attributionPill.visibility = View.VISIBLE
-            home.root.setBackgroundResource(R.drawable.bg_bridge_warby)
             binding.ivIncognitoIndicator.visibility = View.GONE
             binding.etUrl.hint = activity.getString(R.string.search_or_type_url)
             binding.etUrl.imeOptions = binding.etUrl.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING.inv()
+            applyNormalHomeChrome()
         }
+    }
+
+    private fun applyNormalHomeChrome() {
+        val home = binding.homeLayout
+        home.statsCard.visibility =
+            if (statsHidden || !preferences.isShowBraveStatsOnNtp) View.GONE else View.VISIBLE
+        home.shortcutsCard.visibility =
+            if (preferences.isShowShortcutsOnHome) View.VISIBLE else View.GONE
+        val showBackgroundImages = preferences.isShowNtpBackgroundImages
+        home.attributionPill.visibility =
+            if (showBackgroundImages) View.VISIBLE else View.GONE
+        home.root.setBackgroundResource(
+            if (showBackgroundImages) R.drawable.bg_bridge_warby else R.drawable.bg_home_wallpaper
+        )
     }
 }

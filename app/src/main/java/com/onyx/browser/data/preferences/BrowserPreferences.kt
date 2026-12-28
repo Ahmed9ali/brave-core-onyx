@@ -2681,6 +2681,30 @@ class BrowserPreferences private constructor(private val context: Context) {
         get() = prefs.getBoolean(KEY_SHOW_SHORTCUTS_ON_HOME, true)
         set(value) = prefs.edit().putBoolean(KEY_SHOW_SHORTCUTS_ON_HOME, value).apply()
 
+    var isShowNtpBackgroundImages: Boolean
+        get() = prefs.getBoolean(KEY_SHOW_NTP_BACKGROUND_IMAGES, true)
+        set(value) = prefs.edit().putBoolean(KEY_SHOW_NTP_BACKGROUND_IMAGES, value).apply()
+
+    var isShowNtpAds: Boolean
+        get() = prefs.getBoolean(KEY_SHOW_NTP_ADS, true)
+        set(value) = prefs.edit().putBoolean(KEY_SHOW_NTP_ADS, value).apply()
+
+    var isShowBraveStatsOnNtp: Boolean
+        get() = prefs.getBoolean(KEY_SHOW_BRAVE_STATS_ON_NTP, true)
+        set(value) = prefs.edit().putBoolean(KEY_SHOW_BRAVE_STATS_ON_NTP, value).apply()
+
+    var ntpTopSitesDisplayMode: Int
+        get() = prefs.getInt(KEY_NTP_TOP_SITES_DISPLAY_MODE, NTP_TOP_SITES_FREQUENT)
+        set(value) = prefs.edit().putInt(KEY_NTP_TOP_SITES_DISPLAY_MODE, value).apply()
+
+    var ntpOpeningScreenMode: Int
+        get() = prefs.getInt(KEY_NTP_OPENING_SCREEN_MODE, NTP_OPENING_NEW_TAB_AFTER_INACTIVITY)
+        set(value) = prefs.edit().putInt(KEY_NTP_OPENING_SCREEN_MODE, value).apply()
+
+    var ntpLastUsedTimeMs: Long
+        get() = prefs.getLong(KEY_NTP_LAST_USED_TIME_MS, 0L)
+        set(value) = prefs.edit().putLong(KEY_NTP_LAST_USED_TIME_MS, value).apply()
+
     var isShowQuickActionsOnHome: Boolean
         get() = prefs.getBoolean(KEY_SHOW_QUICK_ACTIONS_ON_HOME, true)
         set(value) = prefs.edit().putBoolean(KEY_SHOW_QUICK_ACTIONS_ON_HOME, value).apply()
@@ -2986,6 +3010,18 @@ class BrowserPreferences private constructor(private val context: Context) {
 
         const val KEY_SHOW_SHORTCUTS_ON_HOME = "pref_show_shortcuts_on_home"
         const val KEY_SHOW_QUICK_ACTIONS_ON_HOME = "pref_show_quick_actions_on_home"
+        const val KEY_SHOW_NTP_BACKGROUND_IMAGES = "pref_show_ntp_background_images"
+        const val KEY_SHOW_NTP_ADS = "pref_show_ntp_ads"
+        const val KEY_SHOW_BRAVE_STATS_ON_NTP = "pref_show_brave_stats_on_ntp"
+        const val KEY_NTP_TOP_SITES_DISPLAY_MODE = "pref_ntp_top_sites_display_mode"
+        const val KEY_NTP_OPENING_SCREEN_MODE = "pref_ntp_opening_screen_mode"
+        const val KEY_NTP_LAST_USED_TIME_MS = "pref_ntp_last_used_time_ms"
+        const val NTP_TOP_SITES_FAVORITES = 0
+        const val NTP_TOP_SITES_FREQUENT = 1
+        const val NTP_OPENING_LAST_OPEN_TAB = 0
+        const val NTP_OPENING_NEW_TAB_AFTER_INACTIVITY = 1
+        const val NTP_OPENING_NEW_TAB = 2
+        const val NTP_OPENING_INACTIVITY_MS = 12L * 60L * 60L * 1000L
         const val KEY_PAGE_ZOOM_PERCENT = "pref_page_zoom_percent"
         const val KEY_CUSTOM_DNS_URL = "pref_custom_dns_url"
         const val KEY_SWIPE_GESTURE_VIDEO = "pref_swipe_gesture_video"

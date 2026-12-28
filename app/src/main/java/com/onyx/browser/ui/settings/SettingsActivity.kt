@@ -39,6 +39,7 @@ class SettingsActivity : AppCompatActivity() {
                     onBackClick = { finish() },
                     onSearchEngineClick = { SettingsNavigator.navigate(this, SettingsDestination.SEARCH_ENGINE) },
                     onAppearanceClick = { SettingsNavigator.navigate(this, SettingsDestination.APPEARANCE) },
+                    onNewTabPageClick = { SettingsNavigator.navigate(this, SettingsDestination.NEW_TAB_PAGE) },
                     onAutofillClick = { SettingsNavigator.navigate(this, SettingsDestination.AUTOFILL) },
                     onVideoOptionsClick = { SettingsNavigator.navigate(this, SettingsDestination.VIDEO_PLAYBACK) },
                     onDownloadSettingsClick = { SettingsNavigator.navigate(this, SettingsDestination.DOWNLOADS) },
