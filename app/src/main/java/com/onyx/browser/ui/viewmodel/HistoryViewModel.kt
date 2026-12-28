@@ -83,6 +83,21 @@ class HistoryViewModel @JvmOverloads constructor(
         }
     }
 
+    fun deleteHistoryItems(items: List<HistoryItem>) {
+        if (items.isEmpty()) return
+        val appContext = getApplication<Application>().applicationContext
+        viewModelScope.launch(Dispatchers.IO + NonCancellable) {
+            items.forEach { item -> repository.deleteHistory(item) }
+            if (items.any {
+                    LocalFileLoader.isPreviewUrl(it.url) ||
+                        LocalFileLoader.isLocalFile(appContext, it.url)
+                }
+            ) {
+                LocalFileLoader.cleanupAllPreviews(appContext)
+            }
+        }
+    }
+
     fun clearAllHistory() {
         val appContext = getApplication<Application>().applicationContext
         viewModelScope.launch(Dispatchers.IO + NonCancellable) {

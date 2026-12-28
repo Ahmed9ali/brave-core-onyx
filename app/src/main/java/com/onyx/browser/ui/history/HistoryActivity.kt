@@ -2,19 +2,16 @@ package com.onyx.browser.ui.history
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,25 +20,24 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -77,7 +73,6 @@ import com.onyx.browser.ui.theme.AccentColorManager
 import com.onyx.browser.ui.theme.OnyxTheme
 import com.onyx.browser.ui.viewmodel.HistoryViewModel
 import com.onyx.browser.web.LocalFileLoader
-import java.util.Calendar
 
 class HistoryActivity : AppCompatActivity() {
 
@@ -108,16 +103,11 @@ class HistoryActivity : AppCompatActivity() {
 
             val rawHistory by viewModel.rawHistory.collectAsState()
             val searchQuery by viewModel.searchQuery.collectAsState()
-            val collapsedDayKeys by viewModel.collapsedDayKeys.collectAsState()
 
             OnyxTheme(darkTheme = isDark, isAmoled = isAmoled, accentColor = accentColor) {
                 HistoryScreen(
                     historyItems = rawHistory,
                     searchQuery = searchQuery,
-                    collapsedDayKeys = collapsedDayKeys,
-                    isInitialCollapseConfigured = viewModel.isInitialCollapseConfigured,
-                    onConfigureInitialCollapse = { viewModel.configureInitialCollapsedDays(it) },
-                    onToggleDayHeader = { viewModel.toggleDayHeader(it) },
                     onSearchQueryChange = { viewModel.setSearchQuery(it) },
                     onBackClick = { finish() },
                     onItemClick = { item ->
@@ -127,6 +117,9 @@ class HistoryActivity : AppCompatActivity() {
                     },
                     onItemDelete = { item ->
                         viewModel.deleteHistoryItem(item)
+                    },
+                    onItemsDelete = { items ->
+                        viewModel.deleteHistoryItems(items)
                     },
                     onClearBrowsingDataClick = {
                         openClearBrowsingDataDialog()
@@ -154,26 +147,35 @@ class HistoryActivity : AppCompatActivity() {
 fun HistoryScreen(
     historyItems: List<HistoryItem>,
     searchQuery: String,
-    collapsedDayKeys: Set<String>,
-    isInitialCollapseConfigured: Boolean,
-    onConfigureInitialCollapse: (Set<String>) -> Unit,
-    onToggleDayHeader: (String) -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onBackClick: () -> Unit,
     onItemClick: (HistoryItem) -> Unit,
     onItemDelete: (HistoryItem) -> Unit,
+    onItemsDelete: (List<HistoryItem>) -> Unit,
     onClearBrowsingDataClick: () -> Unit
 ) {
     val context = LocalContext.current
     var isSearchActive by remember { mutableStateOf(false) }
+    var selectedIds by remember { mutableStateOf(setOf<Long>()) }
     val isSearch = searchQuery.isNotBlank()
+    val isSelectionMode = selectedIds.isNotEmpty()
 
-    BackHandler(enabled = isSearchActive) {
-        isSearchActive = false
-        onSearchQueryChange("")
+    BackHandler(enabled = isSelectionMode || isSearchActive) {
+        if (isSelectionMode) {
+            selectedIds = emptySet()
+        } else {
+            isSearchActive = false
+            onSearchQueryChange("")
+        }
     }
 
-    // Group items into LinkedHashMap preserving reverse-chronological order
+    LaunchedEffect(historyItems) {
+        if (selectedIds.isNotEmpty()) {
+            val existingIds = historyItems.map { it.id }.toSet()
+            selectedIds = selectedIds.filterTo(mutableSetOf()) { it in existingIds }
+        }
+    }
+
     val grouped = remember(historyItems) {
         val map = LinkedHashMap<String, MutableList<HistoryItem>>()
         for (item in historyItems) {
@@ -183,29 +185,58 @@ fun HistoryScreen(
         map
     }
 
-    // Configure initial collapse: expand Today and Yesterday, collapse older
-    LaunchedEffect(historyItems, isSearch) {
-        if (!isInitialCollapseConfigured && historyItems.isNotEmpty() && !isSearch) {
-            val nowCal = Calendar.getInstance()
-            val todayKey = HistoryDateUtils.getDayKey(nowCal.timeInMillis)
-            val yesterdayCal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
-            val yesterdayKey = HistoryDateUtils.getDayKey(yesterdayCal.timeInMillis)
-
-            val initialKeys = mutableSetOf<String>()
-            val groupedKeys = historyItems.map { HistoryDateUtils.getDayKey(it.visitTime) }.distinct()
-            groupedKeys.forEachIndexed { index, key ->
-                if (index > 0 && key != todayKey && key != yesterdayKey) {
-                    initialKeys.add(key)
-                }
-            }
-            onConfigureInitialCollapse(initialKeys)
+    val toggleSelection: (HistoryItem) -> Unit = { item ->
+        selectedIds = if (selectedIds.contains(item.id)) {
+            selectedIds - item.id
+        } else {
+            selectedIds + item.id
         }
     }
 
     Scaffold(
         topBar = {
-            if (isSearchActive) {
-                SearchTopAppBar(
+            when {
+                isSelectionMode -> TopAppBar(
+                    title = {
+                        Text(
+                            text = stringResource(R.string.history_selected_count, selectedIds.size),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Medium
+                        )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = { selectedIds = emptySet() }) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Cancel selection",
+                                tint = MaterialTheme.colorScheme.onBackground
+                            )
+                        }
+                    },
+                    actions = {
+                        IconButton(
+                            onClick = {
+                                val itemsToDelete = historyItems.filter { it.id in selectedIds }
+                                selectedIds = emptySet()
+                                onItemsDelete(itemsToDelete)
+                            }
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_delete),
+                                contentDescription = stringResource(
+                                    R.string.history_remove_selected,
+                                    selectedIds.size
+                                ),
+                                tint = MaterialTheme.colorScheme.onBackground,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.background
+                    )
+                )
+                isSearchActive -> SearchTopAppBar(
                     query = searchQuery,
                     onQueryChange = onSearchQueryChange,
                     onCloseSearch = {
@@ -214,13 +245,12 @@ fun HistoryScreen(
                     },
                     placeholder = stringResource(R.string.search_history)
                 )
-            } else {
-                TopAppBar(
+                else -> TopAppBar(
                     title = {
                         Text(
                             text = stringResource(R.string.history),
                             style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.SemiBold
+                            fontWeight = FontWeight.Normal
                         )
                     },
                     navigationIcon = {
@@ -240,14 +270,6 @@ fun HistoryScreen(
                                 tint = MaterialTheme.colorScheme.onBackground
                             )
                         }
-                        IconButton(onClick = onClearBrowsingDataClick) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_delete),
-                                contentDescription = stringResource(R.string.clear_browsing_data),
-                                tint = MaterialTheme.colorScheme.onBackground,
-                                modifier = Modifier.size(22.dp)
-                            )
-                        }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = MaterialTheme.colorScheme.background
@@ -258,29 +280,39 @@ fun HistoryScreen(
         containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
         if (historyItems.isEmpty()) {
-            Box(
-                modifier = Modifier
+            Column(
+                Modifier
                     .fillMaxSize()
-                    .padding(innerPadding),
-                contentAlignment = Alignment.Center
+                    .padding(innerPadding)
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(
-                        imageVector = Icons.Default.History,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                        modifier = Modifier.size(64.dp)
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(
-                        text = if (searchQuery.isBlank()) {
-                            stringResource(R.string.no_history)
-                        } else {
-                            "No results found for '$searchQuery'"
-                        },
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                HistoryIntroAndClear(
+                    isSelectionMode = isSelectionMode,
+                    onClearBrowsingDataClick = onClearBrowsingDataClick
+                )
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            imageVector = Icons.Default.History,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                            modifier = Modifier.size(64.dp)
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = if (searchQuery.isBlank()) {
+                                stringResource(R.string.no_history)
+                            } else {
+                                "No results found for '$searchQuery'"
+                            },
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         } else {
@@ -288,23 +320,44 @@ fun HistoryScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(bottom = 32.dp)
             ) {
+                item(key = "history_intro") {
+                    HistoryIntroAndClear(
+                        isSelectionMode = isSelectionMode,
+                        onClearBrowsingDataClick = onClearBrowsingDataClick
+                    )
+                }
                 grouped.forEach { (dayKey, items) ->
                     val title = HistoryDateUtils.formatDayGroupTitle(context, items.first().visitTime)
-                    val isExpanded = if (isSearch) true else !collapsedDayKeys.contains(dayKey)
-
-                    item(key = "group_$dayKey") {
-                        HistoryDayCard(
-                            title = title,
-                            itemCount = items.size,
-                            items = items,
-                            isExpanded = isExpanded,
-                            onToggleExpand = { onToggleDayHeader(dayKey) },
-                            onItemClick = onItemClick,
-                            onItemDelete = onItemDelete
+                    item(key = "header_$dayKey") {
+                        HistoryDayHeader(title)
+                    }
+                    items(items, key = { it.id }) { item ->
+                        val isSelected = selectedIds.contains(item.id)
+                        HistoryItemRow(
+                            item = item,
+                            isSelectionMode = isSelectionMode,
+                            isSelected = isSelected,
+                            onClick = {
+                                if (isSelectionMode) toggleSelection(item) else onItemClick(item)
+                            },
+                            onLongClick = {
+                                if (!isSelectionMode) {
+                                    selectedIds = selectedIds + item.id
+                                } else {
+                                    toggleSelection(item)
+                                }
+                            },
+                            onDelete = { onItemDelete(item) }
                         )
                     }
+                }
+                item(key = "history_bottom_spacer") {
+                    Spacer(
+                        Modifier
+                            .navigationBarsPadding()
+                            .height(24.dp)
+                    )
                 }
             }
         }
@@ -312,106 +365,55 @@ fun HistoryScreen(
 }
 
 @Composable
-private fun HistoryDayCard(
-    title: String,
-    itemCount: Int,
-    items: List<HistoryItem>,
-    isExpanded: Boolean,
-    onToggleExpand: () -> Unit,
-    onItemClick: (HistoryItem) -> Unit,
-    onItemDelete: (HistoryItem) -> Unit
+private fun HistoryIntroAndClear(
+    isSelectionMode: Boolean,
+    onClearBrowsingDataClick: () -> Unit
 ) {
-    Card(
+    val colors = MaterialTheme.colorScheme
+    Text(
+        text = stringResource(R.string.history_external_note),
+        color = colors.onSurfaceVariant,
+        fontSize = 15.sp,
+        lineHeight = 21.sp,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp)
+    )
+    Text(
+        text = stringResource(R.string.delete_browsing_data) + "…",
+        color = if (isSelectionMode) colors.onSurfaceVariant.copy(alpha = 0.5f) else colors.primary,
+        fontSize = 16.sp,
+        lineHeight = 22.sp,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-    ) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            // Header Row
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(if (isExpanded) RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp) else RoundedCornerShape(16.dp))
-                    .clickable(onClick = onToggleExpand)
-                    .padding(horizontal = 18.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f)
-                )
-
-                // Count badge
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(horizontal = 8.dp, vertical = 2.dp)
-                ) {
-                    Text(
-                        text = itemCount.toString(),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(10.dp))
-
-                Icon(
-                    painter = painterResource(
-                        if (isExpanded) R.drawable.ic_chevron_down else R.drawable.ic_chevron_right
-                    ),
-                    contentDescription = if (isExpanded) "Collapse" else "Expand",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-
-            AnimatedVisibility(
-                visible = isExpanded,
-                enter = expandVertically() + fadeIn(),
-                exit = shrinkVertically() + fadeOut()
-            ) {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    HorizontalDivider(
-                        thickness = 1.dp,
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-                    )
-
-                    items.forEachIndexed { index, item ->
-                        HistoryItemRow(
-                            item = item,
-                            onClick = { onItemClick(item) },
-                            onDelete = { onItemDelete(item) }
-                        )
-
-                        if (index < items.size - 1) {
-                            HorizontalDivider(
-                                modifier = Modifier.padding(start = 66.dp, end = 16.dp),
-                                thickness = 0.5.dp,
-                                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
+            .clickable(enabled = !isSelectionMode, onClick = onClearBrowsingDataClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+    )
+    HorizontalDivider(
+        thickness = 1.dp,
+        color = colors.outlineVariant.copy(alpha = 0.6f)
+    )
 }
 
+@Composable
+private fun HistoryDayHeader(title: String) {
+    Text(
+        text = title,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontSize = 15.sp,
+        lineHeight = 20.sp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 8.dp)
+    )
+}
+
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun HistoryItemRow(
     item: HistoryItem,
+    isSelectionMode: Boolean,
+    isSelected: Boolean,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     onDelete: () -> Unit
 ) {
     val context = LocalContext.current
@@ -427,23 +429,42 @@ private fun HistoryItemRow(
             item.title.ifBlank { item.url }
         }
     }
+    val displayHost = remember(item.url, isLocal) {
+        if (isLocal) {
+            item.url
+        } else {
+            Uri.parse(item.url).host?.removePrefix("www.") ?: item.url
+        }
+    }
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(start = 16.dp, top = 10.dp, end = 8.dp, bottom = 10.dp),
+            .combinedClickable(
+                onClick = onClick,
+                onLongClick = onLongClick
+            )
+            .padding(start = 16.dp, top = 8.dp, end = 4.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Circular Favicon / Website Logo Container
         Box(
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceVariant),
+                .background(
+                    if (isSelected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.surfaceVariant
+                ),
             contentAlignment = Alignment.Center
         ) {
-            if (favicon != null) {
+            if (isSelected) {
+                Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(22.dp)
+                )
+            } else if (favicon != null) {
                 Image(
                     bitmap = favicon,
                     contentDescription = null,
@@ -469,41 +490,44 @@ private fun HistoryItemRow(
             }
         }
 
-        Spacer(modifier = Modifier.width(14.dp))
+        Spacer(modifier = Modifier.width(16.dp))
 
         Column(
             modifier = Modifier.weight(1f)
         ) {
             Text(
                 text = displayTitle,
-                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp),
-                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onBackground,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.onSurface
+                overflow = TextOverflow.Ellipsis
             )
-
             Text(
-                text = item.url,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
+                text = displayHost,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 2.dp)
             )
         }
 
-        // Delete Button
-        IconButton(
-            onClick = onDelete,
-            modifier = Modifier.size(36.dp)
-        ) {
-            Icon(
-                imageVector = Icons.Default.Close,
-                contentDescription = stringResource(R.string.delete),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                modifier = Modifier.size(18.dp)
-            )
+        if (!isSelectionMode) {
+            IconButton(
+                onClick = onDelete,
+                modifier = Modifier.size(44.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Close,
+                    contentDescription = stringResource(R.string.delete),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        } else {
+            Spacer(modifier = Modifier.width(12.dp))
         }
     }
 }

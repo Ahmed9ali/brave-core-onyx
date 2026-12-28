@@ -180,7 +180,7 @@ fun BraveSettingsScreen(
     ) {
         TopBar(palette, onBackClick, soon("help_feedback", "Help & feedback"))
         SearchField(query, { query = it }, palette)
-        Spacer(Modifier.height(3.dp))
+        Spacer(Modifier.height(8.dp))
 
         Column(
             Modifier

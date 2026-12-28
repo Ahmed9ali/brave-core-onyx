@@ -6,6 +6,8 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.text.Html
+import android.text.format.Formatter
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -18,6 +20,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -25,11 +28,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -56,17 +61,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.onyx.browser.R
 import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.update.AppUpdateManager
 import com.onyx.browser.update.AppUpdatePromptHelper
 import com.onyx.browser.update.UpdateCheckResult
+import com.onyx.browser.update.UpdateInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -88,6 +97,7 @@ class AboutActivity : AppCompatActivity() {
     private var webViewVersionText by mutableStateOf("")
     private var webViewPackageText by mutableStateOf("")
     private var copyrightText by mutableStateOf("")
+    private var aboutDialog by mutableStateOf<AboutDialogState?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -125,7 +135,13 @@ class AboutActivity : AppCompatActivity() {
                 onContactDeveloperClick = { openUrl("https://t.me/abidhasansojib") },
                 onReportBugClick = { openUrl("https://github.com/abidhasansojib/onyx-browser/issues") },
                 onOpenUrl = { openUrl(it) },
-                onClose = { finish() }
+                onClose = { finish() },
+                dialogState = aboutDialog,
+                onDismissDialog = { aboutDialog = null },
+                onDownloadUpdate = { info ->
+                    aboutDialog = null
+                    AppUpdatePromptHelper.startUpdateDownload(this, info)
+                }
             )
         }
 
@@ -213,29 +229,22 @@ class AboutActivity : AppCompatActivity() {
                 when (result) {
                     is UpdateCheckResult.Available -> {
                         updateStatusText = "${getString(R.string.update_available)} (${result.updateInfo.tagName})"
-                        AppUpdatePromptHelper.showUpdateAvailableDialog(this@AboutActivity, result.updateInfo)
+                        if (manual) {
+                            aboutDialog = AboutDialogState.UpdateAvailable(result.updateInfo)
+                        } else {
+                            AppUpdatePromptHelper.showUpdateAvailableDialog(this@AboutActivity, result.updateInfo)
+                        }
                     }
                     is UpdateCheckResult.UpToDate -> {
                         updateStatusText = getString(R.string.app_up_to_date)
                         if (manual) {
-                            MaterialAlertDialogBuilder(this@AboutActivity)
-                                .setTitle(R.string.app_up_to_date)
-                                .setMessage(getString(R.string.app_up_to_date_desc, "v${result.currentVersion}"))
-                                .setPositiveButton(android.R.string.ok, null)
-                                .show()
+                            aboutDialog = AboutDialogState.UpToDate("v${result.currentVersion}")
                         }
                     }
                     is UpdateCheckResult.RateLimited -> {
                         updateStatusText = "Check limit reached"
                         if (manual) {
-                            MaterialAlertDialogBuilder(this@AboutActivity)
-                                .setTitle("Update Check")
-                                .setMessage(result.message)
-                                .setPositiveButton(R.string.view_on_github) { _, _ ->
-                                    openUrl("https://github.com/abidhasansojib/onyx-browser/releases")
-                                }
-                                .setNegativeButton(R.string.cancel, null)
-                                .show()
+                            aboutDialog = AboutDialogState.RateLimited(result.message)
                         }
                     }
                     is UpdateCheckResult.Error -> {
@@ -283,6 +292,12 @@ private data class AboutPalette(
     val section: Color,
     val divider: Color
 )
+
+private sealed interface AboutDialogState {
+    data class UpdateAvailable(val info: UpdateInfo) : AboutDialogState
+    data class UpToDate(val currentVersion: String) : AboutDialogState
+    data class RateLimited(val message: String) : AboutDialogState
+}
 
 private val AboutLightPalette = AboutPalette(
     background = Color(0xFFE8E7EF),
@@ -363,7 +378,10 @@ private fun AboutScreen(
     onContactDeveloperClick: () -> Unit,
     onReportBugClick: () -> Unit,
     onOpenUrl: (String) -> Unit,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    dialogState: AboutDialogState?,
+    onDismissDialog: () -> Unit,
+    onDownloadUpdate: (UpdateInfo) -> Unit
 ) {
     val palette = rememberAboutPalette(darkTheme)
     ApplyAboutSystemBars(palette, darkTheme)
@@ -462,6 +480,327 @@ private fun AboutScreen(
             Spacer(Modifier.navigationBarsPadding())
         }
     }
+
+    if (dialogState != null) {
+        when (dialogState) {
+            is AboutDialogState.UpdateAvailable -> AboutUpdateAvailableDialog(
+                palette = palette,
+                info = dialogState.info,
+                currentVersion = "v${versionFull.substringBefore(" (").removePrefix("v")}",
+                onDismiss = onDismissDialog,
+                onDownload = { onDownloadUpdate(dialogState.info) }
+            )
+            is AboutDialogState.UpToDate -> AboutMessageDialog(
+                palette = palette,
+                iconRes = R.drawable.ic_about_refresh,
+                title = stringResource(R.string.app_up_to_date),
+                message = stringResource(
+                    R.string.app_up_to_date_desc,
+                    dialogState.currentVersion
+                ),
+                confirmText = stringResource(android.R.string.ok),
+                onConfirm = onDismissDialog,
+                onDismiss = onDismissDialog
+            )
+            is AboutDialogState.RateLimited -> AboutMessageDialog(
+                palette = palette,
+                iconRes = R.drawable.ic_about_refresh,
+                title = "Update check",
+                message = dialogState.message,
+                confirmText = stringResource(R.string.view_on_github),
+                onConfirm = {
+                    onDismissDialog()
+                    onOpenUrl("https://github.com/abidhasansojib/onyx-browser/releases")
+                },
+                dismissText = stringResource(R.string.cancel),
+                onDismiss = onDismissDialog
+            )
+        }
+    }
+}
+
+@Composable
+private fun AboutMessageDialog(
+    palette: AboutPalette,
+    iconRes: Int,
+    title: String,
+    message: String,
+    confirmText: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+    dismissText: String? = null
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .widthIn(max = 420.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(palette.card)
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(
+                Modifier
+                    .size(56.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(palette.background),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(iconRes),
+                    contentDescription = null,
+                    tint = palette.icon,
+                    modifier = Modifier.size(28.dp)
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+            Text(
+                title,
+                color = palette.text,
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
+                fontWeight = FontWeight.Medium,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                message,
+                color = palette.section,
+                fontSize = 15.sp,
+                lineHeight = 21.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(24.dp))
+            if (dismissText != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    AboutDialogButton(
+                        text = dismissText,
+                        palette = palette,
+                        primary = false,
+                        onClick = onDismiss,
+                        modifier = Modifier.weight(1f)
+                    )
+                    AboutDialogButton(
+                        text = confirmText,
+                        palette = palette,
+                        primary = true,
+                        onClick = onConfirm,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            } else {
+                AboutDialogButton(
+                    text = confirmText,
+                    palette = palette,
+                    primary = true,
+                    onClick = onConfirm,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AboutUpdateAvailableDialog(
+    palette: AboutPalette,
+    info: UpdateInfo,
+    currentVersion: String,
+    onDismiss: () -> Unit,
+    onDownload: () -> Unit
+) {
+    val context = LocalContext.current
+    val assetSize = remember(info.matchingAsset.size, context) {
+        if (info.matchingAsset.size > 0L) {
+            Formatter.formatFileSize(context, info.matchingAsset.size)
+        } else {
+            ""
+        }
+    }
+    val assetInfo = remember(info.matchingAsset.name, assetSize) {
+        if (assetSize.isNotBlank()) "${info.matchingAsset.name} • $assetSize" else info.matchingAsset.name
+    }
+    val notes = remember(info.releaseNotes) {
+        if (info.releaseNotes.isBlank()) {
+            ""
+        } else {
+            val spanned = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                Html.fromHtml(info.releaseNotes, Html.FROM_HTML_MODE_LEGACY)
+            } else {
+                @Suppress("DEPRECATION")
+                Html.fromHtml(info.releaseNotes)
+            }
+            spanned.toString().trim()
+        }
+    }
+    val displayNotes = notes.ifBlank { stringResource(R.string.no_release_notes) }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .widthIn(max = 420.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(palette.card)
+                .padding(24.dp)
+        ) {
+            Box(
+                Modifier
+                    .size(56.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(palette.background)
+                    .align(Alignment.CenterHorizontally),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_about_refresh),
+                    contentDescription = null,
+                    tint = palette.icon,
+                    modifier = Modifier.size(28.dp)
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+            Text(
+                stringResource(R.string.update_available_title),
+                color = palette.text,
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
+            if (info.releaseTitle.isNotBlank()) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    info.releaseTitle,
+                    color = palette.section,
+                    fontSize = 14.sp,
+                    lineHeight = 19.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+            Row(
+                Modifier.align(Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                AboutVersionBadge(currentVersion, palette, highlighted = false)
+                Text("→", color = palette.icon, fontSize = 14.sp)
+                AboutVersionBadge(info.tagName, palette, highlighted = true)
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                assetInfo,
+                color = palette.section,
+                fontSize = 12.sp,
+                lineHeight = 17.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
+            Spacer(Modifier.height(18.dp))
+            HorizontalDivider(thickness = 1.dp, color = palette.divider)
+            Spacer(Modifier.height(14.dp))
+            Text(
+                stringResource(R.string.whats_new),
+                color = palette.text,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.Medium
+            )
+            Spacer(Modifier.height(6.dp))
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 160.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                Text(
+                    displayNotes,
+                    color = palette.section,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp
+                )
+            }
+            Spacer(Modifier.height(20.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                AboutDialogButton(
+                    text = stringResource(R.string.later),
+                    palette = palette,
+                    primary = false,
+                    onClick = onDismiss,
+                    modifier = Modifier.weight(1f)
+                )
+                AboutDialogButton(
+                    text = stringResource(R.string.download_and_install),
+                    palette = palette,
+                    primary = true,
+                    onClick = onDownload,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AboutVersionBadge(
+    text: String,
+    palette: AboutPalette,
+    highlighted: Boolean
+) {
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(50))
+            .background(palette.background)
+            .padding(horizontal = 10.dp, vertical = 4.dp)
+    ) {
+        Text(
+            text,
+            color = if (highlighted) palette.icon else palette.section,
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+            fontWeight = FontWeight.Medium
+        )
+    }
+}
+
+@Composable
+private fun AboutDialogButton(
+    text: String,
+    palette: AboutPalette,
+    primary: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier
+            .height(48.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(if (primary) palette.icon else palette.background)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text,
+            color = if (primary) Color.White else palette.text,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1
+        )
+    }
 }
 
 @Composable
@@ -551,31 +890,32 @@ private fun AboutMainContent(
     onReportBugClick: () -> Unit
 ) {
     Spacer(Modifier.height(8.dp))
-    Column(
-        Modifier.padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        AboutNavigationRow(
-            title = stringResource(R.string.about_application_version),
-            subtitle = versionSummary,
-            iconRes = R.drawable.brave_settings_info_outline,
-            palette = palette,
-            onClick = onVersionClick
-        )
-        AboutNavigationRow(
-            title = stringResource(R.string.about_operating_system),
-            subtitle = osSummary,
-            iconRes = R.drawable.ic_about_smartphone,
-            palette = palette,
-            onClick = onOsClick
-        )
-        AboutNavigationRow(
-            title = stringResource(R.string.about_legal_information),
-            subtitle = copyrightSummary,
-            iconRes = R.drawable.brave_settings_shield,
-            palette = palette,
-            onClick = onLegalClick
-        )
+    Column(Modifier.padding(horizontal = 16.dp)) {
+        AboutGroup(palette) {
+            AboutNavigationRow(
+                title = stringResource(R.string.about_application_version),
+                subtitle = versionSummary,
+                iconRes = R.drawable.brave_settings_info_outline,
+                palette = palette,
+                onClick = onVersionClick
+            )
+            AboutDivider(palette)
+            AboutNavigationRow(
+                title = stringResource(R.string.about_operating_system),
+                subtitle = osSummary,
+                iconRes = R.drawable.ic_about_smartphone,
+                palette = palette,
+                onClick = onOsClick
+            )
+            AboutDivider(palette)
+            AboutNavigationRow(
+                title = stringResource(R.string.about_legal_information),
+                subtitle = copyrightSummary,
+                iconRes = R.drawable.brave_settings_shield,
+                palette = palette,
+                onClick = onLegalClick
+            )
+        }
     }
 
     AboutSectionHeader(stringResource(R.string.about_updates_support), palette)

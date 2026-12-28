@@ -35,6 +35,11 @@
     <string name="duplicate_tab">Duplicate tab</string>
     <string name="other_tabs_closed">Other tabs closed</string>
     <string name="delete_browsing_history">Delete Browsing History</string>
+    <string name="history_external_note">You may see the history from other apps that open links in Manta Browser.</string>
+    <string name="history_selected_count">%1$d selected</string>
+    <string name="history_select_all">Select all</string>
+    <string name="history_deselect_all">Deselect all</string>
+    <string name="history_remove_selected">Remove %1$d selected</string>
     <string name="confirm_clear_history">Clear all browsing history?</string>
     <string name="confirm_close_all_tabs">Close all open tabs?</string>
     <string name="close_all_tabs_title">Close all tabs?</string>

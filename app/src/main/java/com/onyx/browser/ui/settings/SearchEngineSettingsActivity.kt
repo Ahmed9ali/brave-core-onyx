@@ -46,6 +46,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -55,9 +56,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
@@ -442,6 +446,15 @@ private fun AddEditSearchEngineScreen(
     val isEdit = existingEngine != null
     var name by remember { mutableStateOf(existingEngine?.displayName ?: "") }
     var url by remember { mutableStateOf(existingEngine?.queryUrl ?: "https://") }
+    val titleFocusRequester = remember { FocusRequester() }
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    LaunchedEffect(Unit) {
+        if (!isEdit) {
+            titleFocusRequester.requestFocus()
+            keyboardController?.show()
+        }
+    }
     val isValid = name.trim().isNotBlank() &&
         url.trim().contains("%s") &&
         (url.trim().startsWith("https://", ignoreCase = true) ||
@@ -481,10 +494,12 @@ private fun AddEditSearchEngineScreen(
                     label = { Text("Title") },
                     placeholder = { Text("Enter name of search engine") },
                     textStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp),
-                    minLines = 2,
+                    singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     colors = searchFieldColors(palette),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(titleFocusRequester)
                 )
 
                 Spacer(Modifier.height(16.dp))
@@ -503,23 +518,37 @@ private fun AddEditSearchEngineScreen(
 
                 Spacer(Modifier.height(12.dp))
 
-                Text(
-                    text = buildAnnotatedString {
-                        append("Write the search url and replace the query with ")
-                        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                            append("%s")
-                        }
-                        append(".\n\nFor example: ")
-                        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                            append("https://youtube.com/search?q=%s")
-                        }
-                        append(".")
-                    },
-                    color = palette.section,
-                    fontSize = 14.sp,
-                    lineHeight = 20.sp,
-                    modifier = Modifier.padding(horizontal = 8.dp)
-                )
+                Column(Modifier.padding(horizontal = 8.dp)) {
+                    Text(
+                        text = buildAnnotatedString {
+                            append("Write the search url and replace the query with ")
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                append("%s")
+                            }
+                            append(".")
+                        },
+                        color = palette.section,
+                        fontSize = 14.sp,
+                        lineHeight = 20.sp
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Row {
+                        Text(
+                            text = "For example: ",
+                            color = palette.section,
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp
+                        )
+                        Text(
+                            text = "https://youtube.com/search?q=%s",
+                            color = palette.section,
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
             }
 
             Spacer(Modifier.height(24.dp))
