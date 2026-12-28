@@ -112,6 +112,8 @@ class DownloadSettingsActivity : ComponentActivity() {
                     darkTheme = isDark,
                     onBackClick = { finish() },
                     onLocationClick = { showLocationDialog = true },
+                    showLocationDialog = showLocationDialog,
+                    onLocationDialogDismiss = { showLocationDialog = false },
                     askWhereToSave = askWhereToSave,
                     onAskWhereToSaveChange = { enabled ->
                         askWhereToSave = enabled
@@ -155,6 +157,8 @@ fun DownloadSettingsScreen(
     darkTheme: Boolean,
     onBackClick: () -> Unit,
     onLocationClick: () -> Unit,
+    showLocationDialog: Boolean,
+    onLocationDialogDismiss: () -> Unit,
     askWhereToSave: Boolean,
     onAskWhereToSaveChange: (Boolean) -> Unit,
     autoOpenDownloads: Boolean,
@@ -269,7 +273,7 @@ fun DownloadSettingsScreen(
         DownloadLocationDialog(
             availableStorageText = availableStorageText,
             palette = palette,
-            onDismiss = { showLocationDialog = false }
+            onDismiss = onLocationDialogDismiss
         )
     }
 }
