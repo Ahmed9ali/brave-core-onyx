@@ -52,6 +52,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
@@ -235,35 +236,45 @@ fun DownloadSettingsScreen(
             DownloadLocationCard(
                 locationPath = downloadLocationPath,
                 onClick = onLocationClick,
-                palette = palette
+                palette = palette,
+                topRadius = 16.dp,
+                bottomRadius = 4.dp
             )
             DownloadSwitchRow(
                 title = "Ask where to save files",
                 summary = if (askWhereToSave) "On" else "Off",
                 checked = askWhereToSave,
                 onCheckedChange = onAskWhereToSaveChange,
-                palette = palette
+                palette = palette,
+                topRadius = 4.dp,
+                bottomRadius = 4.dp
             )
             DownloadSwitchRow(
                 title = "Automatically open when possible",
                 summary = if (autoOpenDownloads) "On" else "Off",
                 checked = autoOpenDownloads,
                 onCheckedChange = onAutoOpenDownloadsChange,
-                palette = palette
+                palette = palette,
+                topRadius = 4.dp,
+                bottomRadius = 4.dp
             )
             DownloadSwitchRow(
                 title = "Show download progress notifications",
                 summary = if (showDownloadNotifications) "On" else "Off",
                 checked = showDownloadNotifications,
                 onCheckedChange = onShowDownloadNotificationsChange,
-                palette = palette
+                palette = palette,
+                topRadius = 4.dp,
+                bottomRadius = 4.dp
             )
             DownloadSwitchRow(
                 title = "Parallel Downloading",
                 summary = "Enable parallel downloading to accelerate download speed",
                 checked = parallelDownloading,
                 onCheckedChange = onParallelDownloadingChange,
-                palette = palette
+                palette = palette,
+                topRadius = 4.dp,
+                bottomRadius = 16.dp
             )
             Spacer(Modifier.navigationBarsPadding())
         }
@@ -336,12 +347,20 @@ private fun DownloadBarButton(
 private fun DownloadLocationCard(
     locationPath: String,
     onClick: () -> Unit,
-    palette: DownloadPalette
+    palette: DownloadPalette,
+    topRadius: Dp,
+    bottomRadius: Dp
 ) {
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
+    )
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(shape)
             .background(palette.card)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp)
@@ -373,12 +392,20 @@ private fun DownloadSwitchRow(
     summary: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    palette: DownloadPalette
+    palette: DownloadPalette,
+    topRadius: Dp,
+    bottomRadius: Dp
 ) {
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
+    )
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(shape)
             .background(palette.card)
             .clickable { onCheckedChange(!checked) }
             .padding(horizontal = 16.dp, vertical = 12.dp),

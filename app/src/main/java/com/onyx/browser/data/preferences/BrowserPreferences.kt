@@ -827,6 +827,25 @@ class BrowserPreferences private constructor(private val context: Context) {
             prefs.edit().putString(KEY_TRANSLATE_TARGET_NAME, value).apply()
         }
 
+    var isTranslateEnabled: Boolean
+        get() = prefs.getBoolean(KEY_TRANSLATE_ENABLED, true)
+        set(value) {
+            prefs.edit().putBoolean(KEY_TRANSLATE_ENABLED, value).apply()
+        }
+
+    var preferredLanguageTags: List<String>
+        get() {
+            val stored = prefs.getString(KEY_PREFERRED_LANGUAGES, null)
+            if (stored != null) {
+                return stored.split(",").map { it.trim() }.filter { it.isNotBlank() }.distinct()
+            }
+            val locale = java.util.Locale.getDefault()
+            return listOf(locale.toLanguageTag(), locale.language).filter { it.isNotBlank() }.distinct()
+        }
+        set(value) {
+            prefs.edit().putString(KEY_PREFERRED_LANGUAGES, value.distinct().joinToString(",")).apply()
+        }
+
     @Volatile
     private var cachedWhitelist: Set<String>? = null
 
@@ -2897,6 +2916,8 @@ class BrowserPreferences private constructor(private val context: Context) {
         const val KEY_ADBLOCK_WHITELIST = "pref_adblock_whitelist"
         const val KEY_TRANSLATE_TARGET_LANG = "pref_translate_target_lang"
         const val KEY_TRANSLATE_TARGET_NAME = "pref_translate_target_name"
+        const val KEY_TRANSLATE_ENABLED = "pref_translate_enabled"
+        const val KEY_PREFERRED_LANGUAGES = "pref_preferred_languages"
         const val KEY_HOMEPAGE_SHORTCUTS = "pref_homepage_shortcuts"
         private const val KEY_LEGACY_SHORTCUT_DEFAULTS_MIGRATED = "migrated_empty_shortcuts_v1"
         const val KEY_QUICK_ACTION_ORDER = "pref_quick_action_order"

@@ -479,7 +479,7 @@ private fun AddEditSearchEngineScreen(
                     value = name,
                     onValueChange = { name = it },
                     label = { Text("Title") },
-                    placeholder = { Text("Enter the name of the search engine") },
+                    placeholder = { Text("Enter name of search engine") },
                     textStyle = TextStyle(fontSize = 16.sp, lineHeight = 22.sp),
                     minLines = 2,
                     shape = RoundedCornerShape(12.dp),

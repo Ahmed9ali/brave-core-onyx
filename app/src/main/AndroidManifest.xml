@@ -425,6 +425,11 @@
             android:theme="@style/Theme.OnyxBrowser" />
 
         <activity
+            android:name=".ui.settings.LanguagesActivity"
+            android:exported="false"
+            android:theme="@style/Theme.OnyxBrowser" />
+
+        <activity
             android:name=".ui.settings.AboutActivity"
             android:exported="false"
             android:theme="@style/Theme.OnyxBrowser" />

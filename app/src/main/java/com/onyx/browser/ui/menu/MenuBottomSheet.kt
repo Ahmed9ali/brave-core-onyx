@@ -225,6 +225,7 @@ class MenuBottomSheet : DialogFragment() {
                         isTabInGroup = !activeTabGroupId.isNullOrBlank(),
                         cachedUpdate = cachedUpdate,
                         translateTargetLanguageName = prefs.targetTranslateLanguageName.ifBlank { "English" },
+                        isTranslateEnabled = prefs.isTranslateEnabled,
                         onDismiss = { dismissAllowingStateLoss() },
                         onUpdateClick = {
                             val act = activity as? AppCompatActivity
@@ -542,6 +543,7 @@ fun BrowserFloatingMenuLayout(
     isTabInGroup: Boolean,
     cachedUpdate: UpdateInfo?,
     translateTargetLanguageName: String,
+    isTranslateEnabled: Boolean = true,
     onDismiss: () -> Unit,
     onUpdateClick: () -> Unit,
     onSetDefaultBrowserClick: () -> Unit,
@@ -749,27 +751,29 @@ fun BrowserFloatingMenuLayout(
                                 onClick = onFindInPageClick
                             )
 
-                            BraveMenuRow(
-                                iconRes = R.drawable.ic_translate,
-                                title = stringResource(R.string.menu_translate_ellipsis),
-                                testTag = "menu_translate",
-                                trailing = {
-                                    IconButton(
-                                        onClick = onTranslateSettingsClick,
-                                        modifier = Modifier
-                                            .size(36.dp)
-                                            .testTag("menu_translate_settings")
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(R.drawable.ic_settings),
-                                            contentDescription = stringResource(R.string.select_translation_language),
-                                            tint = palette.icon.copy(alpha = 0.72f),
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    }
-                                },
-                                onClick = onTranslateClick
-                            )
+                            if (isTranslateEnabled) {
+                                BraveMenuRow(
+                                    iconRes = R.drawable.ic_translate,
+                                    title = stringResource(R.string.menu_translate_ellipsis),
+                                    testTag = "menu_translate",
+                                    trailing = {
+                                        IconButton(
+                                            onClick = onTranslateSettingsClick,
+                                            modifier = Modifier
+                                                .size(36.dp)
+                                                .testTag("menu_translate_settings")
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(R.drawable.ic_settings),
+                                                contentDescription = stringResource(R.string.select_translation_language),
+                                                tint = palette.icon.copy(alpha = 0.72f),
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    },
+                                    onClick = onTranslateClick
+                                )
+                            }
 
                             BraveMenuRow(
                                 iconRes = R.drawable.ic_desktop,

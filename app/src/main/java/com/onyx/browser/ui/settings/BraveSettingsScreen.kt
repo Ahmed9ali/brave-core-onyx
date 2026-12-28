@@ -81,6 +81,7 @@ fun BraveSettingsScreen(
     onVideoOptionsClick: () -> Unit,
     onDownloadSettingsClick: () -> Unit,
     onAccessibilityClick: () -> Unit,
+    onLanguagesClick: () -> Unit,
     onShieldsClick: () -> Unit,
     onUserAgentClick: () -> Unit = {},
     onSitePermissionsClick: () -> Unit = {},
@@ -154,7 +155,7 @@ fun BraveSettingsScreen(
             SettingsItem("Appearance", R.drawable.brave_settings_appearance, onAppearanceClick),
             SettingsItem("New Tab Page", R.drawable.brave_settings_new_tab, onNewTabPageClick),
             SettingsItem("Accessibility", R.drawable.brave_settings_accessibility, onAccessibilityClick),
-            SettingsItem("Languages", R.drawable.brave_settings_languages, soon("brave_languages", "Languages")),
+            SettingsItem("Languages", R.drawable.brave_settings_languages, onLanguagesClick),
             SettingsItem("Autofill and passwords", R.drawable.brave_settings_autofill, onAutofillClick)
         ),
         "Support" to listOf(

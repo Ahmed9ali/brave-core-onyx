@@ -18,6 +18,7 @@ enum class SettingsDestination {
     NEW_TAB_PAGE,
     AUTOFILL,
     ACCESSIBILITY,
+    LANGUAGES,
     DOWNLOADS,
     CONTENT_FILTERS,
     SEARCH_ENGINE,
@@ -38,6 +39,7 @@ object SettingsNavigator {
             SettingsDestination.NEW_TAB_PAGE -> NewTabPageSettingsActivity::class.java
             SettingsDestination.AUTOFILL -> AutofillSettingsActivity::class.java
             SettingsDestination.ACCESSIBILITY -> AccessibilitySettingsActivity::class.java
+            SettingsDestination.LANGUAGES -> LanguagesActivity::class.java
             SettingsDestination.DOWNLOADS -> DownloadSettingsActivity::class.java
             SettingsDestination.CONTENT_FILTERS -> ContentFiltersActivity::class.java
             SettingsDestination.SEARCH_ENGINE -> SearchEngineSettingsActivity::class.java

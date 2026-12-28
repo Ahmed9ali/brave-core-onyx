@@ -44,6 +44,7 @@ class SettingsActivity : AppCompatActivity() {
                     onVideoOptionsClick = { SettingsNavigator.navigate(this, SettingsDestination.VIDEO_PLAYBACK) },
                     onDownloadSettingsClick = { SettingsNavigator.navigate(this, SettingsDestination.DOWNLOADS) },
                     onAccessibilityClick = { SettingsNavigator.navigate(this, SettingsDestination.ACCESSIBILITY) },
+                    onLanguagesClick = { SettingsNavigator.navigate(this, SettingsDestination.LANGUAGES) },
                     onShieldsClick = { SettingsNavigator.navigate(this, SettingsDestination.SHIELDS) },
                     onUserAgentClick = {
                         UserAgentPickerBottomSheet().show(

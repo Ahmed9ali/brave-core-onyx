@@ -1,0 +1,47 @@
+Manta Browser – Open Source Software Notices
+============================================
+
+Manta Browser is built using open source software. The projects listed
+below are provided under their respective licenses.
+
+Android Open Source Project
+License: Apache License 2.0
+https://source.android.com/
+
+AndroidX and Jetpack (Core, AppCompat, Activity, Fragment, Lifecycle,
+RecyclerView, ConstraintLayout, CardView, Room, WorkManager, Security,
+Biometric, Media, Preference, WebKit, CameraX, Credentials)
+License: Apache License 2.0
+https://developer.android.com/jetpack/androidx
+
+Material Components for Android and Material 3
+License: Apache License 2.0
+https://github.com/material-components/material-components-android
+
+Kotlin, Kotlin Coroutines
+License: Apache License 2.0
+https://kotlinlang.org/
+
+OkHttp
+License: Apache License 2.0
+https://square.github.io/okhttp/
+
+SQLCipher for Android
+License: BSD-style license
+https://www.zetetic.net/sqlcipher/
+
+ML Kit Barcode Scanning
+License: Google APIs Terms of Service and ML Kit terms
+https://developers.google.com/ml-kit/terms
+
+Brave Leo Icons
+License: Mozilla Public License 2.0
+https://github.com/brave/leo
+
+Chromium and Android System WebView
+License: BSD-style license and other open source licenses
+https://www.chromium.org/
+
+Additional license texts are available from the project websites listed
+above. The Mozilla Public License 2.0 text is available under the
+"Brave License" item in this Legal information section.

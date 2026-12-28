@@ -22,6 +22,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,6 +35,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -61,18 +65,26 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
 import com.onyx.browser.R
-import com.onyx.browser.ui.components.SearchTopAppBar
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -1018,22 +1030,23 @@ fun DownloadsScreen(
                     )
                 )
             } else if (isSearchActive) {
-                SearchTopAppBar(
+                DownloadsSearchTopBar(
+                    darkTheme = darkTheme,
                     query = searchQuery,
                     onQueryChange = onSearchQueryChange,
                     onCloseSearch = {
                         isSearchActive = false
                         onSearchQueryChange("")
                     },
-                    placeholder = stringResource(R.string.search_downloads_hint),
-                    containerColor = background
+                    placeholder = stringResource(R.string.search_downloads_hint)
                 )
             } else {
                 DownloadsTopBar(
                     background = background,
                     onSettingsClick = onSettingsClick,
                     onSearchClick = { isSearchActive = true },
-                    onCloseClick = onBackClick
+                    onCloseClick = onBackClick,
+                    showSearchAction = allDownloads.isNotEmpty()
                 )
             }
         },
@@ -1054,21 +1067,22 @@ fun DownloadsScreen(
                     .padding(horizontal = 16.dp, vertical = 6.dp)
             )
 
+            HorizontalDivider(
+                modifier = Modifier.fillMaxWidth(),
+                thickness = 1.dp,
+                color = if (darkTheme) Color(0xFF3D3D45) else Color(0xFFE2E2E9)
+            )
+
             if (downloads.isEmpty()) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Icon(
-                            imageVector = Icons.Default.FileDownload,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.outline,
-                            modifier = Modifier.size(64.dp)
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
+                if (searchQuery.isBlank()) {
+                    DownloadEmptyState(darkTheme = darkTheme)
+                } else {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
                         Text(
-                            text = if (searchQuery.isBlank()) "No downloads found" else "No results for '$searchQuery'",
+                            text = "No results for '$searchQuery'",
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -1119,11 +1133,155 @@ fun DownloadsScreen(
 }
 
 @Composable
+private fun DownloadEmptyState(darkTheme: Boolean) {
+    val textColor = if (darkTheme) Color(0xFFE8EAED) else Color(0xFF44464F)
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 56.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Image(
+                painter = painterResource(
+                    if (darkTheme) R.drawable.ic_downloads_empty_night else R.drawable.ic_downloads_empty_day
+                ),
+                contentDescription = null,
+                modifier = Modifier.size(96.dp),
+                contentScale = ContentScale.Fit
+            )
+            Text(
+                text = "You’ll find your downloads here",
+                color = textColor,
+                fontSize = 18.sp,
+                lineHeight = 24.sp,
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 0.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .padding(top = 18.dp)
+                    .widthIn(max = 341.dp)
+            )
+            Text(
+                text = "You can save images and files to view offline or share in other apps",
+                color = textColor,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                letterSpacing = 0.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .padding(top = 8.dp)
+                    .widthIn(max = 341.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun DownloadsSearchTopBar(
+    darkTheme: Boolean,
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onCloseSearch: () -> Unit,
+    placeholder: String
+) {
+    val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val fieldColor = if (darkTheme) Color(0xFF333439) else Color(0xFFF2F0F0)
+    val textColor = if (darkTheme) Color(0xFFE8EAED) else Color(0xFF47454F)
+    val hintColor = if (darkTheme) Color(0xFF9AA0A6) else Color(0xFF47454F)
+
+    LaunchedEffect(Unit) {
+        focusRequester.requestFocus()
+        keyboardController?.show()
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = 8.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(40.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .background(fieldColor)
+                .padding(end = 2.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(
+                onClick = onCloseSearch,
+                modifier = Modifier.size(40.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = stringResource(R.string.back),
+                    tint = textColor,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(4.dp))
+            Box(
+                modifier = Modifier.weight(1f),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                if (query.isEmpty()) {
+                    Text(
+                        text = placeholder,
+                        color = hintColor,
+                        fontSize = 15.sp,
+                        lineHeight = 20.sp,
+                        maxLines = 1
+                    )
+                }
+                BasicTextField(
+                    value = query,
+                    onValueChange = onQueryChange,
+                    singleLine = true,
+                    textStyle = TextStyle(
+                        color = textColor,
+                        fontSize = 15.sp,
+                        lineHeight = 20.sp
+                    ),
+                    cursorBrush = SolidColor(textColor),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(
+                        onSearch = { focusManager.clearFocus() }
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester)
+                )
+            }
+            if (query.isNotEmpty()) {
+                IconButton(
+                    onClick = { onQueryChange("") },
+                    modifier = Modifier.size(36.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.clear),
+                        tint = hintColor,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun DownloadsTopBar(
     background: Color,
     onSettingsClick: () -> Unit,
     onSearchClick: () -> Unit,
-    onCloseClick: () -> Unit
+    onCloseClick: () -> Unit,
+    showSearchAction: Boolean
 ) {
     Row(
         modifier = Modifier
@@ -1148,11 +1306,13 @@ private fun DownloadsTopBar(
                 label = "Settings",
                 onClick = onSettingsClick
             )
-            DownloadsBarButton(
-                iconRes = R.drawable.brave_settings_search,
-                label = "Search",
-                onClick = onSearchClick
-            )
+            if (showSearchAction) {
+                DownloadsBarButton(
+                    iconRes = R.drawable.brave_settings_search,
+                    label = "Search",
+                    onClick = onSearchClick
+                )
+            }
             DownloadsBarButton(
                 iconRes = R.drawable.brave_settings_close,
                 label = "Close",

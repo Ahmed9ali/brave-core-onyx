@@ -26,54 +26,6 @@ class LanguageSelectionDialog(
     private var _binding: DialogSelectLanguageBinding? = null
     private val binding get() = _binding!!
 
-    private val supportedLanguages = listOf(
-        TranslateLanguage("en", "English"),
-        TranslateLanguage("es", "Spanish (Español)"),
-        TranslateLanguage("fr", "French (Français)"),
-        TranslateLanguage("de", "German (Deutsch)"),
-        TranslateLanguage("zh-CN", "Chinese Simplified (简体中文)"),
-        TranslateLanguage("zh-TW", "Chinese Traditional (繁體中文)"),
-        TranslateLanguage("ja", "Japanese (日本語)"),
-        TranslateLanguage("ko", "Korean (한국어)"),
-        TranslateLanguage("ru", "Russian (Русский)"),
-        TranslateLanguage("ar", "Arabic (العربية)"),
-        TranslateLanguage("pt", "Portuguese (Português)"),
-        TranslateLanguage("pt-BR", "Portuguese Brazil (Português Brasil)"),
-        TranslateLanguage("it", "Italian (Italiano)"),
-        TranslateLanguage("hi", "Hindi (हिन्दी)"),
-        TranslateLanguage("bn", "Bengali (বাংলা)"),
-        TranslateLanguage("tr", "Turkish (Türkçe)"),
-        TranslateLanguage("id", "Indonesian (Bahasa Indonesia)"),
-        TranslateLanguage("vi", "Vietnamese (Tiếng Việt)"),
-        TranslateLanguage("pl", "Polish (Polski)"),
-        TranslateLanguage("nl", "Dutch (Nederlands)"),
-        TranslateLanguage("th", "Thai (ไทย)"),
-        TranslateLanguage("sv", "Swedish (Svenska)"),
-        TranslateLanguage("da", "Danish (Dansk)"),
-        TranslateLanguage("no", "Norwegian (Norsk)"),
-        TranslateLanguage("fi", "Finnish (Suomi)"),
-        TranslateLanguage("cs", "Czech (Čeština)"),
-        TranslateLanguage("sk", "Slovak (Slovenčina)"),
-        TranslateLanguage("hu", "Hungarian (Magyar)"),
-        TranslateLanguage("ro", "Romanian (Română)"),
-        TranslateLanguage("uk", "Ukrainian (Українська)"),
-        TranslateLanguage("el", "Greek (Ελληνικά)"),
-        TranslateLanguage("he", "Hebrew (עברית)"),
-        TranslateLanguage("fa", "Persian (فارسی)"),
-        TranslateLanguage("ur", "Urdu (اردو)"),
-        TranslateLanguage("ms", "Malay (Bahasa Melayu)"),
-        TranslateLanguage("fil", "Filipino (Filipino)"),
-        TranslateLanguage("bg", "Bulgarian (Български)"),
-        TranslateLanguage("hr", "Croatian (Hrvatski)"),
-        TranslateLanguage("sr", "Serbian (Српски)"),
-        TranslateLanguage("ca", "Catalan (Català)"),
-        TranslateLanguage("lt", "Lithuanian (Lietuvių)"),
-        TranslateLanguage("lv", "Latvian (Latviešu)"),
-        TranslateLanguage("et", "Estonian (Eesti)"),
-        TranslateLanguage("af", "Afrikaans"),
-        TranslateLanguage("sw", "Swahili (Kiswahili)")
-    )
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setStyle(STYLE_NO_TITLE, 0)
@@ -156,5 +108,53 @@ class LanguageSelectionDialog(
 
     companion object {
         const val TAG = "LanguageSelectionDialog"
+
+        val supportedLanguages = listOf(
+            TranslateLanguage("en", "English"),
+            TranslateLanguage("es", "Spanish (Español)"),
+            TranslateLanguage("fr", "French (Français)"),
+            TranslateLanguage("de", "German (Deutsch)"),
+            TranslateLanguage("zh-CN", "Chinese Simplified (简体中文)"),
+            TranslateLanguage("zh-TW", "Chinese Traditional (繁體中文)"),
+            TranslateLanguage("ja", "Japanese (日本語)"),
+            TranslateLanguage("ko", "Korean (한국어)"),
+            TranslateLanguage("ru", "Russian (Русский)"),
+            TranslateLanguage("ar", "Arabic (العربية)"),
+            TranslateLanguage("pt", "Portuguese (Português)"),
+            TranslateLanguage("pt-BR", "Portuguese Brazil (Português Brasil)"),
+            TranslateLanguage("it", "Italian (Italiano)"),
+            TranslateLanguage("hi", "Hindi (हिन्दी)"),
+            TranslateLanguage("bn", "Bengali (বাংলা)"),
+            TranslateLanguage("tr", "Turkish (Türkçe)"),
+            TranslateLanguage("id", "Indonesian (Bahasa Indonesia)"),
+            TranslateLanguage("vi", "Vietnamese (Tiếng Việt)"),
+            TranslateLanguage("pl", "Polish (Polski)"),
+            TranslateLanguage("nl", "Dutch (Nederlands)"),
+            TranslateLanguage("th", "Thai (ไทย)"),
+            TranslateLanguage("sv", "Swedish (Svenska)"),
+            TranslateLanguage("da", "Danish (Dansk)"),
+            TranslateLanguage("no", "Norwegian (Norsk)"),
+            TranslateLanguage("fi", "Finnish (Suomi)"),
+            TranslateLanguage("cs", "Czech (Čeština)"),
+            TranslateLanguage("sk", "Slovak (Slovenčina)"),
+            TranslateLanguage("hu", "Hungarian (Magyar)"),
+            TranslateLanguage("ro", "Romanian (Română)"),
+            TranslateLanguage("uk", "Ukrainian (Українська)"),
+            TranslateLanguage("el", "Greek (Ελληνικά)"),
+            TranslateLanguage("he", "Hebrew (עברית)"),
+            TranslateLanguage("fa", "Persian (فارسی)"),
+            TranslateLanguage("ur", "Urdu (اردو)"),
+            TranslateLanguage("ms", "Malay (Bahasa Melayu)"),
+            TranslateLanguage("fil", "Filipino (Filipino)"),
+            TranslateLanguage("bg", "Bulgarian (Български)"),
+            TranslateLanguage("hr", "Croatian (Hrvatski)"),
+            TranslateLanguage("sr", "Serbian (Српски)"),
+            TranslateLanguage("ca", "Catalan (Català)"),
+            TranslateLanguage("lt", "Lithuanian (Lietuvių)"),
+            TranslateLanguage("lv", "Latvian (Latviešu)"),
+            TranslateLanguage("et", "Estonian (Eesti)"),
+            TranslateLanguage("af", "Afrikaans"),
+            TranslateLanguage("sw", "Swahili (Kiswahili)")
+        )
     }
 }

@@ -462,7 +462,7 @@
     <string name="qr_scan">Scan QR code</string>
 
     <!-- About Screen -->
-    <string name="about_title">About</string>
+    <string name="about_title">About Brave</string>
     <string name="about_category">About &amp; Support</string>
     <string name="about_desc">Version info, system details &amp; developer contact</string>
     <string name="about_app_name">Manta Browser</string>
@@ -473,6 +473,22 @@
     <string name="about_package_name">Package Name</string>
     <string name="about_os_version">Operating System</string>
     <string name="about_webview_version">WebView Engine</string>
+    <string name="about_application_version">Application version</string>
+    <string name="about_operating_system">Operating system</string>
+    <string name="about_legal_information">Legal information</string>
+    <string name="about_updates_support">Updates &amp; support</string>
+    <string name="about_open_source_licenses">Open source licenses</string>
+    <string name="about_terms_of_service">Brave Terms of Service</string>
+    <string name="about_privacy_policy">Brave Privacy Policy</string>
+    <string name="about_brave_license">Brave License</string>
+    <string name="about_android_version">Android version</string>
+    <string name="about_build_number">Build number</string>
+    <string name="about_device">Device</string>
+    <string name="about_supported_abi">Supported ABI</string>
+    <string name="about_build_type">Build type</string>
+    <string name="about_webview_engine">WebView engine</string>
+    <string name="about_copyright">Copyright © %1$d Manta Browser. All rights reserved.</string>
+    <string name="about_copy">Copy</string>
 
     <!-- In-App Update Checker -->
     <string name="check_for_updates">Check for updates</string>
