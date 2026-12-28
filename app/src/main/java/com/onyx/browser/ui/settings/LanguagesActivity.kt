@@ -7,19 +7,21 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -27,17 +29,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
@@ -45,7 +43,6 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -53,22 +50,31 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.zIndex
 import androidx.core.view.WindowCompat
 import com.onyx.browser.R
 import com.onyx.browser.data.preferences.BrowserPreferences
+import com.onyx.browser.ui.components.groupPositionFor
+import com.onyx.browser.ui.components.toShape
 import com.onyx.browser.ui.menu.LanguageSelectionDialog
 import com.onyx.browser.ui.theme.OnyxTheme
 import java.util.Locale
@@ -248,6 +254,7 @@ fun LanguagesSettingsScreen(
     val palette = rememberLanguagePalette(darkTheme)
     ApplyLanguageSystemBars(palette, darkTheme)
     var showAddLanguage by remember { mutableStateOf(false) }
+    BackHandler(enabled = showAddLanguage) { showAddLanguage = false }
 
     Column(
         Modifier
@@ -255,59 +262,65 @@ fun LanguagesSettingsScreen(
             .background(palette.background)
             .statusBarsPadding()
     ) {
-        LanguageTopBar(
-            palette = palette,
-            title = "Languages",
-            onBack = onBackClick,
-            onClose = onBackClick
-        )
+        if (showAddLanguage) {
+            LanguageTopBar(
+                palette = palette,
+                title = "Add language",
+                onBack = { showAddLanguage = false },
+                onClose = onBackClick
+            )
+            AddLanguagePage(
+                modifier = Modifier.weight(1f),
+                existingLanguages = preferredLanguages,
+                palette = palette,
+                onLanguageSelected = { tag ->
+                    onAddLanguage(tag)
+                    showAddLanguage = false
+                }
+            )
+        } else {
+            LanguageTopBar(
+                palette = palette,
+                title = "Languages",
+                onBack = onBackClick,
+                onClose = onBackClick
+            )
 
-        Column(
-            Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-        ) {
-            LanguageSectionHeader("Brave’s language", palette)
             Column(
-                Modifier.padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
             ) {
-                DeviceLanguageCard(deviceLanguage, palette, onDeviceLanguageClick)
-                TranslateToggleCard(isTranslateEnabled, onTranslateEnabledChange, palette)
-            }
+                LanguageSectionHeader("Brave’s language", palette)
+                Column(
+                    Modifier.padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    DeviceLanguageCard(deviceLanguage, palette, onDeviceLanguageClick)
+                    TranslateToggleCard(isTranslateEnabled, onTranslateEnabledChange, palette)
+                }
 
-            Spacer(Modifier.height(10.dp))
-            LanguageSectionHeader("Preferred languages", palette)
-            Column(
-                Modifier.padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                PreferredLanguagesDescription(palette)
-                PreferredLanguagesCard(
-                    languages = preferredLanguages,
-                    palette = palette,
-                    onMoveLanguage = onMoveLanguage,
-                    onRemoveLanguage = onRemoveLanguage,
-                    onAddClick = { showAddLanguage = true }
-                )
-            }
+                Spacer(Modifier.height(10.dp))
+                LanguageSectionHeader("Preferred languages", palette)
+                Column(
+                    Modifier.padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    PreferredLanguagesDescription(palette)
+                    PreferredLanguagesCard(
+                        languages = preferredLanguages,
+                        palette = palette,
+                        onMoveLanguage = onMoveLanguage,
+                        onRemoveLanguage = onRemoveLanguage,
+                        onAddClick = { showAddLanguage = true }
+                    )
+                }
 
-            Spacer(Modifier.height(24.dp))
-            Spacer(Modifier.navigationBarsPadding())
+                Spacer(Modifier.height(24.dp))
+                Spacer(Modifier.navigationBarsPadding())
+            }
         }
-    }
-
-    if (showAddLanguage) {
-        AddLanguageSheet(
-            existingLanguages = preferredLanguages,
-            palette = palette,
-            onLanguageSelected = { tag ->
-                onAddLanguage(tag)
-                showAddLanguage = false
-            },
-            onDismiss = { showAddLanguage = false }
-        )
     }
 }
 
@@ -454,19 +467,50 @@ private fun PreferredLanguagesCard(
     onRemoveLanguage: (Int) -> Unit,
     onAddClick: () -> Unit
 ) {
+    var draggingTag by remember { mutableStateOf<String?>(null) }
+    var dragOffsetY by remember { mutableStateOf(0f) }
+    val rowHeightPx = with(LocalDensity.current) { 64.dp.toPx() }
+
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(palette.card)
+            .background(palette.card, RoundedCornerShape(16.dp))
     ) {
         languages.forEachIndexed { index, tag ->
             key(tag) {
+                val isDragging = draggingTag == tag
                 PreferredLanguageRow(
                     tag = tag,
                     index = index,
                     count = languages.size,
                     palette = palette,
+                    isDragging = isDragging,
+                    dragTranslationY = if (isDragging) dragOffsetY else 0f,
+                    onDragStart = {
+                        draggingTag = tag
+                        dragOffsetY = 0f
+                    },
+                    onDrag = { deltaY ->
+                        if (draggingTag == tag) {
+                            dragOffsetY += deltaY
+                            val currentIndex = languages.indexOf(tag)
+                            if (currentIndex >= 0) {
+                                if (dragOffsetY > rowHeightPx / 2f && currentIndex < languages.lastIndex) {
+                                    onMoveLanguage(currentIndex, currentIndex + 1)
+                                    dragOffsetY -= rowHeightPx
+                                } else if (dragOffsetY < -rowHeightPx / 2f && currentIndex > 0) {
+                                    onMoveLanguage(currentIndex, currentIndex - 1)
+                                    dragOffsetY += rowHeightPx
+                                }
+                            }
+                        }
+                    },
+                    onDragEnd = {
+                        if (draggingTag == tag) {
+                            draggingTag = null
+                            dragOffsetY = 0f
+                        }
+                    },
                     onMoveLanguage = onMoveLanguage,
                     onRemoveLanguage = onRemoveLanguage
                 )
@@ -477,28 +521,50 @@ private fun PreferredLanguagesCard(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PreferredLanguageRow(
     tag: String,
     index: Int,
     count: Int,
     palette: LanguagePalette,
+    isDragging: Boolean,
+    dragTranslationY: Float,
+    onDragStart: () -> Unit,
+    onDrag: (Float) -> Unit,
+    onDragEnd: () -> Unit,
     onMoveLanguage: (Int, Int) -> Unit,
     onRemoveLanguage: (Int) -> Unit
 ) {
-    var menuExpanded by remember { mutableStateOf(false) }
+    var showOptions by remember { mutableStateOf(false) }
     val displayName = languageDisplayName(tag)
+    val density = LocalDensity.current
 
     Row(
         Modifier
             .fillMaxWidth()
             .height(64.dp)
-            .padding(start = 16.dp),
+            .zIndex(if (isDragging) 1f else 0f)
+            .graphicsLayer {
+                translationY = dragTranslationY
+                shadowElevation = if (isDragging) with(density) { 6.dp.toPx() } else 0f
+                shape = RoundedCornerShape(16.dp)
+                clip = isDragging
+            }
+            .background(
+                color = if (isDragging) palette.card else Color.Transparent,
+                shape = RoundedCornerShape(16.dp)
+            )
+            .padding(start = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        LanguageDragHandle(palette)
-        Spacer(Modifier.width(20.dp))
+        LanguageDragHandle(
+            tag = tag,
+            palette = palette,
+            onDragStart = onDragStart,
+            onDrag = onDrag,
+            onDragEnd = onDragEnd
+        )
+        Spacer(Modifier.width(16.dp))
         Text(
             displayName,
             color = palette.text,
@@ -508,59 +574,69 @@ private fun PreferredLanguageRow(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)
         )
-        Box {
-            IconButton(
-                onClick = { menuExpanded = true },
-                modifier = Modifier.size(56.dp)
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_more_vert),
-                    contentDescription = "$displayName Options",
-                    tint = palette.text,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-            DropdownMenu(
-                expanded = menuExpanded,
-                onDismissRequest = { menuExpanded = false },
-                containerColor = palette.card
-            ) {
-                if (index > 0) {
-                    DropdownMenuItem(
-                        text = { Text("Move up", color = palette.text) },
-                        onClick = {
-                            menuExpanded = false
-                            onMoveLanguage(index, index - 1)
-                        }
-                    )
-                }
-                if (index < count - 1) {
-                    DropdownMenuItem(
-                        text = { Text("Move down", color = palette.text) },
-                        onClick = {
-                            menuExpanded = false
-                            onMoveLanguage(index, index + 1)
-                        }
-                    )
-                }
-                if (count > 1) {
-                    DropdownMenuItem(
-                        text = { Text("Remove", color = palette.text) },
-                        onClick = {
-                            menuExpanded = false
-                            onRemoveLanguage(index)
-                        }
-                    )
-                }
-            }
+        IconButton(
+            onClick = { showOptions = true },
+            modifier = Modifier.size(56.dp)
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_more_vert),
+                contentDescription = "$displayName Options",
+                tint = palette.text,
+                modifier = Modifier.size(24.dp)
+            )
         }
+    }
+
+    if (showOptions) {
+        LanguageOptionsDialog(
+            displayName = displayName,
+            palette = palette,
+            canMoveUp = index > 0,
+            canMoveDown = index < count - 1,
+            canRemove = count > 1,
+            onMoveUp = {
+                showOptions = false
+                onMoveLanguage(index, index - 1)
+            },
+            onMoveDown = {
+                showOptions = false
+                onMoveLanguage(index, index + 1)
+            },
+            onRemove = {
+                showOptions = false
+                onRemoveLanguage(index)
+            },
+            onDismiss = { showOptions = false }
+        )
     }
 }
 
 @Composable
-private fun LanguageDragHandle(palette: LanguagePalette) {
+private fun LanguageDragHandle(
+    tag: String,
+    palette: LanguagePalette,
+    onDragStart: () -> Unit,
+    onDrag: (Float) -> Unit,
+    onDragEnd: () -> Unit
+) {
+    val currentOnDragStart by rememberUpdatedState(onDragStart)
+    val currentOnDrag by rememberUpdatedState(onDrag)
+    val currentOnDragEnd by rememberUpdatedState(onDragEnd)
+
     Box(
-        modifier = Modifier.size(36.dp),
+        modifier = Modifier
+            .size(48.dp)
+            .pointerInput(tag) {
+                detectDragGestures(
+                    onDragStart = { currentOnDragStart() },
+                    onDragEnd = { currentOnDragEnd() },
+                    onDragCancel = { currentOnDragEnd() },
+                    onDrag = { change, dragAmount ->
+                        change.consume()
+                        currentOnDrag(dragAmount.y)
+                    }
+                )
+            },
         contentAlignment = Alignment.Center
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -581,6 +657,76 @@ private fun LanguageDragHandle(palette: LanguagePalette) {
 }
 
 @Composable
+private fun LanguageOptionsDialog(
+    displayName: String,
+    palette: LanguagePalette,
+    canMoveUp: Boolean,
+    canMoveDown: Boolean,
+    canRemove: Boolean,
+    onMoveUp: () -> Unit,
+    onMoveDown: () -> Unit,
+    onRemove: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(palette.card)
+        ) {
+            Text(
+                displayName,
+                color = palette.text,
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 8.dp)
+            )
+            if (canMoveUp) {
+                LanguageDialogOption("Move up", palette, onClick = onMoveUp)
+                HorizontalDivider(thickness = 1.dp, color = palette.divider)
+            }
+            if (canMoveDown) {
+                LanguageDialogOption("Move down", palette, onClick = onMoveDown)
+                HorizontalDivider(thickness = 1.dp, color = palette.divider)
+            }
+            if (canRemove) {
+                LanguageDialogOption("Remove", palette, onClick = onRemove)
+                HorizontalDivider(thickness = 1.dp, color = palette.divider)
+            }
+            LanguageDialogOption("Cancel", palette, onClick = onDismiss, textColor = palette.icon)
+        }
+    }
+}
+
+@Composable
+private fun LanguageDialogOption(
+    label: String,
+    palette: LanguagePalette,
+    textColor: Color = palette.text,
+    onClick: () -> Unit
+) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 24.dp, vertical = 16.dp)
+    ) {
+        Text(
+            label,
+            color = textColor,
+            fontSize = 16.sp,
+            lineHeight = 22.sp
+        )
+    }
+}
+
+@Composable
 private fun AddLanguageRow(
     palette: LanguagePalette,
     onClick: () -> Unit
@@ -589,6 +735,7 @@ private fun AddLanguageRow(
         Modifier
             .fillMaxWidth()
             .height(54.dp)
+            .clip(RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp))
             .clickable(onClick = onClick)
             .padding(start = 16.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -614,15 +761,13 @@ private fun AddLanguageRow(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AddLanguageSheet(
+private fun AddLanguagePage(
+    modifier: Modifier = Modifier,
     existingLanguages: List<String>,
     palette: LanguagePalette,
-    onLanguageSelected: (String) -> Unit,
-    onDismiss: () -> Unit
+    onLanguageSelected: (String) -> Unit
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var query by remember { mutableStateOf("") }
     val existing = existingLanguages.map { it.lowercase(Locale.ROOT) }.toSet()
     val candidates = remember(query, existing) {
@@ -635,73 +780,94 @@ private fun AddLanguageSheet(
         }
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = palette.card,
-        contentColor = palette.text,
-        tonalElevation = 0.dp
+    Column(
+        modifier
+            .fillMaxWidth()
+            .imePadding()
     ) {
-        Column(
-            Modifier
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            placeholder = { Text("Search languages") },
+            leadingIcon = {
+                Icon(
+                    painter = painterResource(R.drawable.brave_settings_search),
+                    contentDescription = null,
+                    tint = palette.section,
+                    modifier = Modifier.size(20.dp)
+                )
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(16.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedTextColor = palette.text,
+                unfocusedTextColor = palette.text,
+                focusedContainerColor = palette.card,
+                unfocusedContainerColor = palette.card,
+                focusedBorderColor = palette.icon,
+                unfocusedBorderColor = palette.divider,
+                cursorColor = palette.icon,
+                focusedPlaceholderColor = palette.section.copy(alpha = 0.7f),
+                unfocusedPlaceholderColor = palette.section.copy(alpha = 0.7f)
+            ),
+            modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .imePadding()
-                .padding(bottom = 16.dp)
-        ) {
-            Text(
-                "Add language",
-                color = palette.text,
-                fontSize = 22.sp,
-                lineHeight = 28.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
-            )
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = { Text("Search languages") },
-                singleLine = true,
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = palette.text,
-                    unfocusedTextColor = palette.text,
-                    focusedContainerColor = palette.card,
-                    unfocusedContainerColor = palette.card,
-                    focusedBorderColor = palette.icon,
-                    unfocusedBorderColor = palette.section.copy(alpha = 0.5f),
-                    cursorColor = palette.icon,
-                    focusedPlaceholderColor = palette.section.copy(alpha = 0.7f),
-                    unfocusedPlaceholderColor = palette.section.copy(alpha = 0.7f)
-                ),
-                modifier = Modifier
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        )
+
+        if (candidates.isEmpty()) {
+            Box(
+                Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 24.dp, vertical = 8.dp)
-            )
-            if (candidates.isEmpty()) {
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(palette.card)
+                    .padding(vertical = 24.dp),
+                contentAlignment = Alignment.Center
+            ) {
                 Text(
                     "No languages found",
                     color = palette.section,
-                    fontSize = 14.sp,
-                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 24.dp)
+                    fontSize = 14.sp
                 )
-            } else {
-                LazyColumn(
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 360.dp)
-                ) {
-                    items(candidates, key = { it.code }) { language ->
-                        Text(
-                            language.name,
-                            color = palette.text,
-                            fontSize = 16.sp,
-                            lineHeight = 22.sp,
-                            modifier = Modifier
+            }
+            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.navigationBarsPadding())
+        } else {
+            LazyColumn(
+                Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .navigationBarsPadding(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp)
+            ) {
+                itemsIndexed(candidates, key = { _, language -> language.code }) { index, language ->
+                    val shape = groupPositionFor(index, candidates.size)
+                        .toShape(outerRadius = 16.dp, innerRadius = 0.dp)
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(shape)
+                            .background(palette.card)
+                            .clickable { onLanguageSelected(language.code) }
+                    ) {
+                        Row(
+                            Modifier
                                 .fillMaxWidth()
-                                .clickable { onLanguageSelected(language.code) }
-                                .padding(horizontal = 24.dp, vertical = 14.dp)
-                        )
+                                .height(56.dp)
+                                .padding(horizontal = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                language.name,
+                                color = palette.text,
+                                fontSize = 16.sp,
+                                lineHeight = 22.sp
+                            )
+                        }
+                        if (index < candidates.lastIndex) {
+                            HorizontalDivider(thickness = 1.dp, color = palette.divider)
+                        }
                     }
                 }
             }
