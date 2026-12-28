@@ -13,6 +13,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.FileProvider
 import android.webkit.MimeTypeMap
 import com.onyx.browser.R
+import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.ui.downloads.DownloadsActivity
 import java.io.File
 
@@ -27,6 +28,9 @@ object DownloadNotificationHelper {
     const val ACTION_RETRY = "com.onyx.browser.download.ACTION_RETRY"
 
     const val EXTRA_TASK_ID = "extra_task_id"
+
+    fun isDownloadNotificationsEnabled(context: Context): Boolean =
+        BrowserPreferences.getInstance(context).isShowDownloadProgressNotifications
 
     fun initChannels(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -264,6 +268,7 @@ object DownloadNotificationHelper {
         mimeType: String,
         fileSize: Long
     ) {
+        if (!isDownloadNotificationsEnabled(context)) return
         initChannels(context)
         val task = DownloadTask(
             id = id,

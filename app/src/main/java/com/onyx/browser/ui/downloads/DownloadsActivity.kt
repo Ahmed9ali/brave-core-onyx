@@ -11,6 +11,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Environment
+import android.os.StatFs
 import android.provider.MediaStore
 import android.text.format.DateUtils
 import android.text.format.Formatter
@@ -67,7 +68,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -85,6 +89,7 @@ import com.onyx.browser.download.DownloadHandler
 import com.onyx.browser.download.DownloadTaskSnapshot
 import com.onyx.browser.download.FileUtils
 import com.onyx.browser.ui.components.AppAlertDialog
+import com.onyx.browser.ui.settings.DownloadSettingsActivity
 import com.onyx.browser.ui.theme.OnyxTheme
 import com.onyx.browser.ui.viewmodel.DownloadsViewModel
 import com.onyx.browser.web.LocalFileLoader
@@ -95,6 +100,7 @@ import java.io.File
 import java.io.FileInputStream
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
+import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
@@ -141,6 +147,7 @@ class DownloadsActivity : ComponentActivity() {
 
             OnyxTheme(darkTheme = isDark, isAmoled = false) {
                 DownloadsScreen(
+                    darkTheme = isDark,
                     downloads = filteredDownloads,
                     allDownloads = allDownloads,
                     activeSnapshots = activeSnapshots,
@@ -170,6 +177,9 @@ class DownloadsActivity : ComponentActivity() {
                     },
                     onDeleteSelected = { showBatchDeleteDialog = true },
                     onBackClick = { finish() },
+                    onSettingsClick = {
+                        startActivity(Intent(this@DownloadsActivity, DownloadSettingsActivity::class.java))
+                    },
                     onOpenSystemDownloads = { openSystemDownloadsFolder() },
                     onItemClick = { item -> openFile(item) },
                     onItemLongClick = { item -> selectedIds = setOf(item.id) },
@@ -898,6 +908,7 @@ class DownloadsActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DownloadsScreen(
+    darkTheme: Boolean,
     downloads: List<DownloadItem>,
     allDownloads: List<DownloadItem>,
     activeSnapshots: Map<Long, DownloadTaskSnapshot>,
@@ -912,6 +923,7 @@ fun DownloadsScreen(
     onShareSelected: (Set<Long>) -> Unit,
     onDeleteSelected: () -> Unit,
     onBackClick: () -> Unit,
+    onSettingsClick: () -> Unit,
     onOpenSystemDownloads: () -> Unit,
     onItemClick: (DownloadItem) -> Unit,
     onItemLongClick: (DownloadItem) -> Unit,
@@ -921,6 +933,15 @@ fun DownloadsScreen(
 ) {
     var isSearchActive by remember { mutableStateOf(false) }
     val isSelectionMode = selectedIds.isNotEmpty()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val view = LocalView.current
+    val background = if (darkTheme) MaterialTheme.colorScheme.surface else Color(0xFFFAF8FF)
+
+    SideEffect {
+        val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
+        window.statusBarColor = background.toArgb()
+        window.navigationBarColor = background.toArgb()
+    }
 
     BackHandler(enabled = isSelectionMode || isSearchActive) {
         if (isSelectionMode) {
@@ -931,11 +952,23 @@ fun DownloadsScreen(
         }
     }
 
-    val totalCount = allDownloads.size
-    val apkCount = allDownloads.count { ApkInstallerHelper.isApkFile(it.fileName, it.mimeType) }
-    val imgCount = allDownloads.count { DownloadsViewModel.isImageFile(it.fileName, it.mimeType) }
-    val vidCount = allDownloads.count { DownloadsViewModel.isVideoFile(it.fileName, it.mimeType) }
-    val docCount = allDownloads.count { DownloadsViewModel.isDocumentFile(it.fileName, it.mimeType) }
+    val usedBytes = remember(allDownloads) {
+        allDownloads.sumOf { it.fileSize.coerceAtLeast(0L) }
+    }
+    val usedStorageText = remember(context, usedBytes) {
+        Formatter.formatFileSize(context, usedBytes)
+    }
+    val totalStorageText = remember(context) {
+        val totalBytes = try {
+            StatFs(Environment.getExternalStorageDirectory().absolutePath).totalBytes
+        } catch (_: Exception) {
+            0L
+        }
+        Formatter.formatFileSize(context, totalBytes)
+    }
+    val groupedDownloads = remember(downloads) {
+        downloads.groupBy { formatDownloadDateHeader(it.downloadTime) }
+    }
 
     Scaffold(
         topBar = {
@@ -981,7 +1014,7 @@ fun DownloadsScreen(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background
+                        containerColor = background
                     )
                 )
             } else if (isSearchActive) {
@@ -992,98 +1025,34 @@ fun DownloadsScreen(
                         isSearchActive = false
                         onSearchQueryChange("")
                     },
-                    placeholder = stringResource(R.string.search_downloads_hint)
+                    placeholder = stringResource(R.string.search_downloads_hint),
+                    containerColor = background
                 )
             } else {
-                TopAppBar(
-                    title = {
-                        Text(
-                            text = "Downloads",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.back),
-                                tint = MaterialTheme.colorScheme.onBackground
-                            )
-                        }
-                    },
-                    actions = {
-                        IconButton(onClick = { isSearchActive = true }) {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = stringResource(R.string.search),
-                                tint = MaterialTheme.colorScheme.onBackground
-                            )
-                        }
-                        IconButton(onClick = onOpenSystemDownloads) {
-                            Icon(
-                                imageVector = Icons.Default.Folder,
-                                contentDescription = "System Downloads",
-                                tint = MaterialTheme.colorScheme.onBackground
-                            )
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background
-                    )
+                DownloadsTopBar(
+                    background = background,
+                    onSettingsClick = onSettingsClick,
+                    onSearchClick = { isSearchActive = true },
+                    onCloseClick = onBackClick
                 )
             }
         },
-        containerColor = MaterialTheme.colorScheme.background
+        containerColor = background
     ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            // Category Chips Row
-            LazyRow(
+            Text(
+                text = "Using $usedStorageText of $totalStorageText",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                item {
-                    FilterChip(
-                        selected = categoryFilter == DownloadsViewModel.FILTER_ALL,
-                        onClick = { onCategorySelect(DownloadsViewModel.FILTER_ALL) },
-                        label = { Text("All ($totalCount)") }
-                    )
-                }
-                item {
-                    FilterChip(
-                        selected = categoryFilter == DownloadsViewModel.FILTER_APKS,
-                        onClick = { onCategorySelect(DownloadsViewModel.FILTER_APKS) },
-                        label = { Text("APKs ($apkCount)") }
-                    )
-                }
-                item {
-                    FilterChip(
-                        selected = categoryFilter == DownloadsViewModel.FILTER_IMAGES,
-                        onClick = { onCategorySelect(DownloadsViewModel.FILTER_IMAGES) },
-                        label = { Text("Images ($imgCount)") }
-                    )
-                }
-                item {
-                    FilterChip(
-                        selected = categoryFilter == DownloadsViewModel.FILTER_VIDEOS,
-                        onClick = { onCategorySelect(DownloadsViewModel.FILTER_VIDEOS) },
-                        label = { Text("Videos ($vidCount)") }
-                    )
-                }
-                item {
-                    FilterChip(
-                        selected = categoryFilter == DownloadsViewModel.FILTER_DOCUMENTS,
-                        onClick = { onCategorySelect(DownloadsViewModel.FILTER_DOCUMENTS) },
-                        label = { Text("Documents ($docCount)") }
-                    )
-                }
-            }
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+            )
 
             if (downloads.isEmpty()) {
                 Box(
@@ -1107,46 +1076,144 @@ fun DownloadsScreen(
                 }
             } else {
                 LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(bottom = 16.dp)
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(top = 8.dp, bottom = 16.dp)
                 ) {
-                    items(downloads, key = { it.id }) { item ->
-                        val snapshot = activeSnapshots[item.id]
-                        val isSelected = selectedIds.contains(item.id)
-                        DownloadItemRow(
-                            item = item,
-                            snapshot = snapshot,
-                            isSelectionMode = isSelectionMode,
-                            isSelected = isSelected,
-                            onClick = {
-                                if (isSelectionMode) {
-                                    onToggleSelect(item)
-                                } else {
-                                    onItemClick(item)
-                                }
-                            },
-                            onLongClick = {
-                                if (isSelectionMode) {
-                                    onToggleSelect(item)
-                                } else {
-                                    onItemLongClick(item)
-                                }
-                            },
-                            onToggleSelect = { onToggleSelect(item) },
-                            onOptionsClick = { onOptionsClick(item) },
-                            onActionClick = { onActionClick(item) },
-                            onCancelClick = { onCancelClick(item) }
-                        )
-                        HorizontalDivider(
-                            modifier = Modifier.padding(start = if (isSelectionMode) 100.dp else 68.dp, end = 16.dp),
-                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),
-                            thickness = 0.5.dp
-                        )
+                    groupedDownloads.forEach { (dateHeader, groupItems) ->
+                        item(key = "header_$dateHeader") {
+                            DownloadDateHeader(dateHeader)
+                        }
+                        items(groupItems, key = { it.id }) { item ->
+                            val snapshot = activeSnapshots[item.id]
+                            val isSelected = selectedIds.contains(item.id)
+                            DownloadItemRow(
+                                item = item,
+                                snapshot = snapshot,
+                                isSelectionMode = isSelectionMode,
+                                isSelected = isSelected,
+                                onClick = {
+                                    if (isSelectionMode) {
+                                        onToggleSelect(item)
+                                    } else {
+                                        onItemClick(item)
+                                    }
+                                },
+                                onLongClick = {
+                                    if (isSelectionMode) {
+                                        onToggleSelect(item)
+                                    } else {
+                                        onItemLongClick(item)
+                                    }
+                                },
+                                onToggleSelect = { onToggleSelect(item) },
+                                onOptionsClick = { onOptionsClick(item) },
+                                onActionClick = { onActionClick(item) },
+                                onCancelClick = { onCancelClick(item) }
+                            )
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DownloadsTopBar(
+    background: Color,
+    onSettingsClick: () -> Unit,
+    onSearchClick: () -> Unit,
+    onCloseClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(background)
+            .statusBarsPadding()
+            .height(56.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = "Downloads",
+            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = 22.sp,
+            lineHeight = 28.sp,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 16.dp)
+        )
+        Row(modifier = Modifier.padding(end = 8.dp)) {
+            DownloadsBarButton(
+                iconRes = R.drawable.brave_menu_settings,
+                label = "Settings",
+                onClick = onSettingsClick
+            )
+            DownloadsBarButton(
+                iconRes = R.drawable.brave_settings_search,
+                label = "Search",
+                onClick = onSearchClick
+            )
+            DownloadsBarButton(
+                iconRes = R.drawable.brave_settings_close,
+                label = "Close",
+                onClick = onCloseClick
+            )
+        }
+    }
+}
+
+@Composable
+private fun DownloadsBarButton(
+    iconRes: Int,
+    label: String,
+    onClick: () -> Unit
+) {
+    IconButton(onClick = onClick, modifier = Modifier.size(48.dp)) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = label,
+            tint = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.size(24.dp)
+        )
+    }
+}
+
+@Composable
+private fun DownloadDateHeader(title: String) {
+    Text(
+        text = title,
+        color = MaterialTheme.colorScheme.onSurface,
+        fontSize = 18.sp,
+        lineHeight = 22.sp,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, top = 24.dp, end = 16.dp, bottom = 8.dp)
+    )
+}
+
+private fun formatDownloadDateHeader(downloadTime: Long): String {
+    val date = Calendar.getInstance().apply { timeInMillis = downloadTime }
+    val today = Calendar.getInstance()
+    val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
+    val formatted = SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date(downloadTime))
+    fun isSameDay(first: Calendar, second: Calendar): Boolean {
+        return first.get(Calendar.YEAR) == second.get(Calendar.YEAR) &&
+                first.get(Calendar.DAY_OF_YEAR) == second.get(Calendar.DAY_OF_YEAR)
+    }
+    return when {
+        isSameDay(date, today) -> "Today - $formatted"
+        isSameDay(date, yesterday) -> "Yesterday - $formatted"
+        else -> formatted
+    }
+}
+
+private fun extractDownloadHost(url: String): String {
+    if (url.isBlank()) return ""
+    if (url.startsWith("data:", ignoreCase = true) || url.startsWith("blob:", ignoreCase = true)) return ""
+    return try {
+        Uri.parse(url).host?.takeIf { it.isNotBlank() } ?: ""
+    } catch (_: Exception) {
+        ""
     }
 }
 
@@ -1165,7 +1232,6 @@ private fun DownloadItemRow(
     onCancelClick: () -> Unit
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val icon = getFileIcon(item.fileName, item.mimeType)
 
     val isOngoing = snapshot != null && (snapshot.status == DownloadItem.STATUS_RUNNING ||
             snapshot.status == DownloadItem.STATUS_PAUSED ||
@@ -1194,7 +1260,7 @@ private fun DownloadItemRow(
                 onClick = onClick,
                 onLongClick = onLongClick
             )
-            .padding(horizontal = 16.dp, vertical = 11.dp),
+            .padding(start = 16.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (isSelectionMode) {
@@ -1207,31 +1273,31 @@ private fun DownloadItemRow(
 
         Box(
             modifier = Modifier
-                .size(40.dp)
+                .size(36.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceVariant),
+                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = icon,
+                painter = painterResource(R.drawable.ic_download_file),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary.copy(alpha = contentAlpha),
-                modifier = Modifier.size(20.dp)
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha),
+                modifier = Modifier.size(24.dp)
             )
         }
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(16.dp))
 
         Column(
             modifier = Modifier.weight(1f)
         ) {
             Text(
                 text = item.fileName,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha),
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha)
+                overflow = TextOverflow.Ellipsis
             )
 
             if (isOngoing && snapshot != null) {
@@ -1251,8 +1317,9 @@ private fun DownloadItemRow(
 
                 Text(
                     text = progressText,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
@@ -1282,8 +1349,9 @@ private fun DownloadItemRow(
 
                 Text(
                     text = pausedText,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp
                 )
 
                 if (item.fileSize > 0) {
@@ -1300,11 +1368,7 @@ private fun DownloadItemRow(
                     Formatter.formatFileSize(context, item.fileSize)
                 } else ""
 
-                val timeFormatted = DateUtils.getRelativeTimeSpanString(
-                    item.downloadTime,
-                    System.currentTimeMillis(),
-                    DateUtils.MINUTE_IN_MILLIS
-                ).toString()
+                val host = remember(item.url) { extractDownloadHost(item.url) }
 
                 val statusPrefix = when {
                     isDeleted -> "File deleted • "
@@ -1316,13 +1380,14 @@ private fun DownloadItemRow(
 
                 val details = listOfNotNull(
                     sizeFormatted.ifEmpty { null },
-                    timeFormatted
+                    host.ifBlank { null }
                 ).joinToString(" • ")
 
                 Text(
                     text = "$statusPrefix$details",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = detailsAlpha)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = detailsAlpha),
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp
                 )
             }
         }
@@ -1335,7 +1400,7 @@ private fun DownloadItemRow(
                         imageVector = if (isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
                         contentDescription = if (isPaused) "Resume" else "Pause",
                         tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                 }
                 IconButton(onClick = onCancelClick) {
@@ -1343,16 +1408,16 @@ private fun DownloadItemRow(
                         imageVector = Icons.Default.Close,
                         contentDescription = "Cancel download",
                         tint = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                 }
             } else {
-                IconButton(onClick = onOptionsClick) {
+                IconButton(onClick = onOptionsClick, modifier = Modifier.size(48.dp)) {
                     Icon(
                         imageVector = Icons.Default.MoreVert,
-                        contentDescription = "More options",
+                        contentDescription = "${item.fileName} Options",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                 }
             }

@@ -731,6 +731,24 @@ class BrowserPreferences private constructor(private val context: Context) {
             prefs.edit().putBoolean("download_wifi_only", value).apply()
         }
 
+    var isAutoOpenDownloads: Boolean
+        get() = prefs.getBoolean("auto_open_downloads", true)
+        set(value) {
+            prefs.edit().putBoolean("auto_open_downloads", value).apply()
+        }
+
+    var isShowDownloadProgressNotifications: Boolean
+        get() = prefs.getBoolean("download_progress_notifications", true)
+        set(value) {
+            prefs.edit().putBoolean("download_progress_notifications", value).apply()
+        }
+
+    var isParallelDownloadingEnabled: Boolean
+        get() = prefs.getBoolean("parallel_downloading", true)
+        set(value) {
+            prefs.edit().putBoolean("parallel_downloading", value).apply()
+        }
+
     var downloadSpeedLimit: Long
         get() = prefs.getLong("download_speed_limit", 0L) // 0 = Unlimited, or bytes/sec
         set(value) {

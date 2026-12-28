@@ -335,7 +335,9 @@ fun NewTabPageSettingsScreen(
                     options = topSitesOptions,
                     selectedValue = topSitesMode,
                     onSelect = onTopSitesModeChange,
-                    palette = palette
+                    palette = palette,
+                    topRadius = 4.dp,
+                    bottomRadius = 16.dp
                 )
             }
 
@@ -531,12 +533,20 @@ private fun NtpRadioGroupCard(
     options: List<NtpRadioOption>,
     selectedValue: Int,
     onSelect: (Int) -> Unit,
-    palette: NtpPalette
+    palette: NtpPalette,
+    topRadius: Dp = 16.dp,
+    bottomRadius: Dp = 16.dp
 ) {
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
+    )
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(shape)
             .background(palette.card)
             .padding(top = 1.dp, bottom = 9.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)

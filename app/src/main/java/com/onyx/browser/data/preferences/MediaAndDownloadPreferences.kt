@@ -83,4 +83,22 @@ class MediaAndDownloadPreferences(private val browserPrefs: BrowserPreferences) 
         set(value) {
             browserPrefs.isDownloadWifiOnly = value
         }
+
+    var isAutoOpenDownloads: Boolean
+        get() = browserPrefs.isAutoOpenDownloads
+        set(value) {
+            browserPrefs.isAutoOpenDownloads = value
+        }
+
+    var isShowDownloadProgressNotifications: Boolean
+        get() = browserPrefs.isShowDownloadProgressNotifications
+        set(value) {
+            browserPrefs.isShowDownloadProgressNotifications = value
+        }
+
+    var isParallelDownloadingEnabled: Boolean
+        get() = browserPrefs.isParallelDownloadingEnabled
+        set(value) {
+            browserPrefs.isParallelDownloadingEnabled = value
+        }
 }

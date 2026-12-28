@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -148,7 +149,8 @@ fun SearchTopAppBar(
     onCloseSearch: () -> Unit,
     placeholder: String,
     modifier: Modifier = Modifier,
-    onSearchAction: (() -> Unit)? = null
+    onSearchAction: (() -> Unit)? = null,
+    containerColor: Color? = null
 ) {
     TopAppBar(
         title = {
@@ -173,7 +175,7 @@ fun SearchTopAppBar(
         },
         actions = {},
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.background
+            containerColor = containerColor ?: MaterialTheme.colorScheme.background
         ),
         modifier = modifier
     )

@@ -85,8 +85,8 @@ class DownloadForegroundService : Service() {
                     it.status == DownloadTask.STATUS_PENDING
                 }
 
-                if (activeOrPaused.isEmpty()) {
-                    // No active tasks remain -> stop foreground
+                val notificationsEnabled = DownloadNotificationHelper.isDownloadNotificationsEnabled(this@DownloadForegroundService)
+                if (activeOrPaused.isEmpty() || !notificationsEnabled) {
                     if (isForeground) {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                             stopForeground(STOP_FOREGROUND_REMOVE)

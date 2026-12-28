@@ -11,6 +11,7 @@ import android.webkit.MimeTypeMap
 import android.webkit.URLUtil
 import com.onyx.browser.data.local.AppDatabase
 import com.onyx.browser.data.model.DownloadItem
+import com.onyx.browser.data.preferences.BrowserPreferences
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -267,8 +268,9 @@ class DownloadEngine(
         val total = task.totalBytes
         val tempFile = File(task.tempFilePath)
         val existingLen = if (tempFile.exists()) tempFile.length() else 0L
+        val parallelEnabled = BrowserPreferences.getInstance(context).isParallelDownloadingEnabled
 
-        if (!task.isRangeSupported || total < 5L * 1024L * 1024L) {
+        if (!parallelEnabled || !task.isRangeSupported || total < 5L * 1024L * 1024L) {
             // Single chunk
             val startOffset = if (total > 0L && existingLen in 1 until total) existingLen else 0L
             task.chunks.add(

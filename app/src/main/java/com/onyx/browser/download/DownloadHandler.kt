@@ -565,7 +565,14 @@ object DownloadHandler {
                     )
                     val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
                     val notif = com.onyx.browser.download.DownloadNotificationHelper.buildCompletedNotification(context, completedTask)
-                    nm?.notify(completedTask.notificationId, notif)
+                    if (com.onyx.browser.download.DownloadNotificationHelper.isDownloadNotificationsEnabled(context)) {
+                        nm?.notify(completedTask.notificationId, notif)
+                    }
+                    if (BrowserPreferences.getInstance(context).isAutoOpenDownloads) {
+                        try {
+                            notif.contentIntent.send()
+                        } catch (_: Exception) {}
+                    }
                 } catch (_: Exception) {}
 
                 withContext(Dispatchers.Main) {

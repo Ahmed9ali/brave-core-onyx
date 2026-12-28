@@ -136,9 +136,7 @@ object DownloadEngineManager {
         activeTasks[assignedId] = task
         emitSnapshot()
 
-        // Start Foreground Service
-        val serviceIntent = Intent(app, DownloadForegroundService::class.java)
-        ContextCompat.startForegroundService(app, serviceIntent)
+        startNotificationServiceIfEnabled(app)
 
         val prefs = BrowserPreferences.getInstance(app)
         val isWifiOnly = prefs.isDownloadWifiOnly
@@ -207,8 +205,7 @@ object DownloadEngineManager {
             return
         }
 
-        val serviceIntent = Intent(app, DownloadForegroundService::class.java)
-        ContextCompat.startForegroundService(app, serviceIntent)
+        startNotificationServiceIfEnabled(app)
 
         startTaskExecution(task)
     }
@@ -260,8 +257,7 @@ object DownloadEngineManager {
         activeTasks[item.id] = task
         emitSnapshot()
 
-        val serviceIntent = Intent(app, DownloadForegroundService::class.java)
-        ContextCompat.startForegroundService(app, serviceIntent)
+        startNotificationServiceIfEnabled(app)
 
         startTaskExecution(task)
     }
@@ -346,8 +342,17 @@ object DownloadEngineManager {
         appContext?.let { ctx ->
             val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             nm?.cancel(task.notificationId)
+
             val completedNotif = DownloadNotificationHelper.buildCompletedNotification(ctx, task)
-            nm?.notify(task.notificationId, completedNotif)
+            if (DownloadNotificationHelper.isDownloadNotificationsEnabled(ctx)) {
+                nm?.notify(task.notificationId, completedNotif)
+            }
+
+            if (BrowserPreferences.getInstance(ctx).isAutoOpenDownloads) {
+                try {
+                    completedNotif.contentIntent.send()
+                } catch (_: Exception) {}
+            }
         }
 
         activeTasks.remove(task.id)
@@ -359,12 +364,20 @@ object DownloadEngineManager {
         appContext?.let { ctx ->
             val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
             nm?.cancel(task.notificationId)
-            val failedNotif = DownloadNotificationHelper.buildFailedNotification(ctx, task)
-            nm?.notify(task.notificationId, failedNotif)
+            if (DownloadNotificationHelper.isDownloadNotificationsEnabled(ctx)) {
+                val failedNotif = DownloadNotificationHelper.buildFailedNotification(ctx, task)
+                nm?.notify(task.notificationId, failedNotif)
+            }
         }
 
         emitSnapshot()
         eventListeners.forEach { it.onFailed(task, error) }
+    }
+
+    private fun startNotificationServiceIfEnabled(context: Context) {
+        if (!DownloadNotificationHelper.isDownloadNotificationsEnabled(context)) return
+        val serviceIntent = Intent(context, DownloadForegroundService::class.java)
+        ContextCompat.startForegroundService(context, serviceIntent)
     }
 
     private fun handleNetworkStateChange(isAvailable: Boolean, isWifi: Boolean) {
