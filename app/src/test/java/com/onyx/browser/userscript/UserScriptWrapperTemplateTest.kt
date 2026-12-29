@@ -11,7 +11,8 @@ class UserScriptWrapperTemplateTest {
         "EXCLUDE_ARRAY", "MATCH_ARRAY", "NO_FRAMES", "SCRIPT_ID", "SCRIPT_KEY", "SCRIPT_NAME",
         "RESOURCES", "NAMESPACE", "VERSION", "DESCRIPTION", "AUTHOR", "CONNECTS", "GRANTS",
         "RUN_AT", "UNWRAP", "INJECT_INTO", "SANDBOX", "SANDBOX_MODE", "IS_ISOLATED",
-        "IS_INCOGNITO", "REQUIRE_BLOCK", "CODE"
+        "IS_INCOGNITO", "REQUIRE_BLOCK", "CODE",
+        "SURFACE_HIGH", "ON_SURFACE", "OUTLINE", "SHADOW_45", "SHADOW_55"
     )
 
     private fun template(): String {
