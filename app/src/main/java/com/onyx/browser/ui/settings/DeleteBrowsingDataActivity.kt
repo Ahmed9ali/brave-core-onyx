@@ -65,6 +65,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -77,8 +78,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.onyx.browser.R
-import com.onyx.browser.automation.AutomationScriptRepository
-import com.onyx.browser.automation.VaultRepository
 import com.onyx.browser.autofill.AutofillVault
 import com.onyx.browser.data.filter.FilterListManager
 import com.onyx.browser.data.local.AppDatabase
@@ -150,7 +149,6 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
     var clearPasswords by remember { mutableStateOf(prefs.clearDataPasswords) }
     var clearAutofill by remember { mutableStateOf(prefs.clearDataAutofill) }
     var clearSiteSettings by remember { mutableStateOf(prefs.clearDataSiteSettings) }
-    var clearAutomation by remember { mutableStateOf(prefs.clearDataAutomation) }
 
     var showHelp by remember { mutableStateOf(false) }
     var isClearing by remember { mutableStateOf(false) }
@@ -219,7 +217,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
     }
 
     val hasSelection = clearHistory || clearCookies || clearCache || clearTabs ||
-        clearPasswords || clearAutofill || clearSiteSettings || clearAutomation
+        clearPasswords || clearAutofill || clearSiteSettings
 
     Box(
         modifier = Modifier
@@ -281,13 +279,13 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { timeRangeDropdownExpanded = true }
-                        .padding(horizontal = 24.dp, vertical = 18.dp),
+                        .padding(horizontal = 16.dp, vertical = 18.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = stringResource(R.string.clear_data_time_range),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 18.sp,
+                        fontSize = 16.sp,
                         modifier = Modifier.weight(1f)
                     )
                     Box {
@@ -297,7 +295,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                             Text(
                                 text = timeRanges[selectedTimeRangeIndex],
                                 color = MaterialTheme.colorScheme.onSurface,
-                                fontSize = 18.sp
+                                fontSize = 16.sp
                             )
                             Icon(
                                 imageVector = Icons.Default.ArrowDropDown,
@@ -347,7 +345,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                         .padding(horizontal = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    val rowCount = 8
+                    val rowCount = 7
                     ClearDataRow(
                         containerColor = cardBg,
                         shape = clearDataRowShape(0, rowCount),
@@ -411,15 +409,6 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                         checked = clearSiteSettings,
                         onCheckedChange = { clearSiteSettings = it }
                     )
-                    ClearDataRow(
-                        containerColor = cardBg,
-                        shape = clearDataRowShape(7, rowCount),
-                        icon = R.drawable.brave_settings_leo,
-                        title = stringResource(R.string.clear_data_automation),
-                        subtitle = stringResource(R.string.clear_data_automation_desc),
-                        checked = clearAutomation,
-                        onCheckedChange = { clearAutomation = it }
-                    )
                 }
             }
         }
@@ -436,7 +425,6 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                 prefs.clearDataPasswords = clearPasswords
                 prefs.clearDataAutofill = clearAutofill
                 prefs.clearDataSiteSettings = clearSiteSettings
-                prefs.clearDataAutomation = clearAutomation
 
                 scope.launch {
                     try {
@@ -450,8 +438,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                             clearCache = clearCache,
                             clearPasswords = clearPasswords,
                             clearAutofill = clearAutofill,
-                            clearSiteSettings = clearSiteSettings,
-                            clearAutomation = clearAutomation
+                            clearSiteSettings = clearSiteSettings
                         )
                         Toast.makeText(appContext, R.string.browsing_data_cleared, Toast.LENGTH_SHORT).show()
                     } catch (_: Exception) {
@@ -466,26 +453,26 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                 .align(Alignment.BottomEnd)
                 .navigationBarsPadding()
                 .padding(end = 24.dp, bottom = 20.dp)
-                .height(52.dp),
-            shape = RoundedCornerShape(26.dp),
+                .height(48.dp),
+            shape = RoundedCornerShape(24.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 disabledContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.38f),
                 disabledContentColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.38f)
             ),
-            contentPadding = PaddingValues(horizontal = 28.dp)
+            contentPadding = PaddingValues(horizontal = 24.dp)
         ) {
             if (isClearing) {
                 CircularProgressIndicator(
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(20.dp),
                     strokeWidth = 2.dp,
                     color = MaterialTheme.colorScheme.onPrimary
                 )
             } else {
                 Text(
                     text = stringResource(R.string.delete_data),
-                    fontSize = 17.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Medium
                 )
             }
@@ -506,20 +493,11 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
     }
 }
 
-@Composable
-private fun clearDataRowShape(index: Int, count: Int): Shape {
-    val outer = 24.dp
-    val inner = 4.dp
-    val topStart = if (index == 0) outer else inner
-    val topEnd = if (index == 0) outer else inner
-    val bottomStart = if (index == count - 1) outer else inner
-    val bottomEnd = if (index == count - 1) outer else inner
-    return RoundedCornerShape(
-        topStart = topStart,
-        topEnd = topEnd,
-        bottomStart = bottomStart,
-        bottomEnd = bottomEnd
-    )
+private fun clearDataRowShape(index: Int, count: Int): Shape = when {
+    count <= 1 -> RoundedCornerShape(16.dp)
+    index == 0 -> RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
+    index == count - 1 -> RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
+    else -> RectangleShape
 }
 
 @Composable
@@ -540,7 +518,7 @@ private fun ClearDataRow(
             .clip(shape)
             .background(containerColor)
             .clickable { onCheckedChange(!checked) }
-            .padding(start = 18.dp, top = 14.dp, end = 12.dp, bottom = 14.dp),
+            .padding(start = 16.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         when {
@@ -548,31 +526,30 @@ private fun ClearDataRow(
                 imageVector = iconVector,
                 contentDescription = null,
                 tint = iconTint,
-                modifier = Modifier.size(26.dp)
+                modifier = Modifier.size(24.dp)
             )
             icon != null -> Icon(
                 painter = painterResource(icon),
                 contentDescription = null,
                 tint = iconTint,
-                modifier = Modifier.size(26.dp)
+                modifier = Modifier.size(24.dp)
             )
         }
-        Spacer(modifier = Modifier.width(20.dp))
+        Spacer(modifier = Modifier.width(32.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
                 color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 15.sp,
-                lineHeight = 20.sp,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
                 fontWeight = FontWeight.Normal
             )
             if (subtitle.isNotBlank()) {
                 Text(
                     text = subtitle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp,
-                    modifier = Modifier.padding(top = 2.dp)
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp
                 )
             }
         }
@@ -619,8 +596,7 @@ private suspend fun performClearData(
     clearCache: Boolean,
     clearPasswords: Boolean,
     clearAutofill: Boolean,
-    clearSiteSettings: Boolean,
-    clearAutomation: Boolean
+    clearSiteSettings: Boolean
 ) {
     val database = AppDatabase.getInstance(context)
     val tm = TabCoordinator.activeInstance
@@ -706,16 +682,6 @@ private suspend fun performClearData(
                 FilterListManager.recompileFilters(context)
             } catch (_: Exception) {
             }
-        }
-    }
-
-    if (clearAutomation) {
-        try {
-            VaultRepository.init(context)
-            AutomationScriptRepository.init(context)
-            VaultRepository.clearAll()
-            AutomationScriptRepository.clearAll()
-        } catch (_: Exception) {
         }
     }
 

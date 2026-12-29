@@ -884,8 +884,6 @@
     <string name="home_privacy_stats">Privacy Stats</string>
     <string name="home_hide_stats">Hide privacy stats</string>
     <string name="home_add_new">Add new</string>
-    <string name="home_photo_by">Photo by\u0020</string>
-    <string name="home_photo_credit_warby">William Warby</string>
     <string name="home_stat_trackers_ads_blocked">Trackers &amp; Ads\nBlocked</string>
     <string name="home_stat_data_saved">Est. Data\nSaved</string>
     <string name="home_stat_time_saved">Est. Time\nSaved</string>

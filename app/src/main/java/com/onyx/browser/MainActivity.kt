@@ -1724,7 +1724,11 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         updateHomeButtonAppearance()
         hideTranslateBar(restoreOriginal = false)
 
-        val isIncognito = tabManager.activeTab.value?.isIncognito == true
+        val activeTab = tabManager.activeTab.value
+        if (::homeScreenController.isInitialized) {
+            homeScreenController.onHomeTabShown(activeTab?.id)
+        }
+        val isIncognito = activeTab?.isIncognito == true
         updateIncognitoUI(isIncognito)
         if (::browserViewModel.isInitialized) {
             browserViewModel.updateLoadingState(isLoading = false, progress = 0)

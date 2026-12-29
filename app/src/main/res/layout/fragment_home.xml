@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_bridge_warby"
+    android:background="@drawable/bg_ntp_sebastian"
     android:fillViewport="true"
     android:overScrollMode="never">
 
@@ -364,37 +364,6 @@
                 android:clipToPadding="false"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never" />
-        </LinearLayout>
-
-        <!-- ── Background Photo Attribution ───────────────────────────────── -->
-        <LinearLayout
-            android:id="@+id/attributionPill"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginBottom="24dp"
-            android:background="@drawable/bg_home_attribution"
-            android:orientation="horizontal"
-            android:padding="5dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif"
-                android:text="@string/home_photo_by"
-                android:textColor="@color/ntp_overlay_text"
-                android:textSize="12sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif"
-                android:text="@string/home_photo_credit_warby"
-                android:textColor="@color/ntp_overlay_text"
-                android:textSize="12sp"
-                android:textStyle="bold" />
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

@@ -38,6 +38,16 @@ import com.onyx.browser.ui.home.ShortcutsAdapter
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
+private val homeWallpapers = listOf(
+    R.drawable.bg_ntp_sebastian,
+    R.drawable.bg_ntp_steve,
+    R.drawable.bg_ntp_alexander,
+    R.drawable.bg_ntp_mariano,
+    R.drawable.bg_ntp_nik,
+    R.drawable.bg_ntp_ahmet,
+    R.drawable.bg_ntp_queensland
+)
+
 /**
  * Manages the browser home screen shortcuts grid, drag-and-drop reordering,
  * shortcut add/edit dialogs, quick actions, and incognito branding state.
@@ -59,6 +69,8 @@ class HomeScreenController(
     private var lastBookmarkIconState: Boolean? = null
     private var lastBookmarkIsWebPage: Boolean? = null
     private var lastBookmarkAccentHex: String? = null
+    private var currentWallpaperIndex = 0
+    private val wallpaperIndexByTabId = mutableMapOf<String, Int>()
 
     fun setup() {
         setupQuickActions()
@@ -525,7 +537,6 @@ class HomeScreenController(
             home.statsCard.visibility = View.GONE
             home.shortcutsCard.visibility = View.GONE
             home.incognitoHeader.visibility = View.VISIBLE
-            home.attributionPill.visibility = View.GONE
             home.root.setBackgroundColor(ContextCompat.getColor(activity, R.color.primitive_private_window_10))
             binding.etUrl.hint = activity.getString(R.string.search_or_type_url)
             binding.etUrl.imeOptions = binding.etUrl.imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
@@ -544,6 +555,27 @@ class HomeScreenController(
         SearchEngineIconHelper.loadSearchEngineIcon(activity, binding.ivHomeLion, engine)
     }
 
+    fun onHomeTabShown(tabId: String?) {
+        if (tabId == null) return
+        val existing = wallpaperIndexByTabId[tabId]
+        if (existing != null) {
+            currentWallpaperIndex = existing
+            return
+        }
+        val nextIndex = if (homeWallpapers.size <= 1) {
+            0
+        } else {
+            var candidate = kotlin.random.Random.nextInt(homeWallpapers.size)
+            if (candidate == currentWallpaperIndex) {
+                candidate = (currentWallpaperIndex + 1 +
+                    kotlin.random.Random.nextInt(homeWallpapers.size - 1)) % homeWallpapers.size
+            }
+            candidate
+        }
+        wallpaperIndexByTabId[tabId] = nextIndex
+        currentWallpaperIndex = nextIndex
+    }
+
     private fun applyNormalHomeChrome() {
         val home = binding.homeLayout
         home.statsCard.visibility =
@@ -551,10 +583,11 @@ class HomeScreenController(
         home.shortcutsCard.visibility =
             if (preferences.isShowShortcutsOnHome) View.VISIBLE else View.GONE
         val showBackgroundImages = preferences.isShowNtpBackgroundImages
-        home.attributionPill.visibility =
-            if (showBackgroundImages) View.VISIBLE else View.GONE
-        home.root.setBackgroundResource(
-            if (showBackgroundImages) R.drawable.bg_bridge_warby else R.drawable.bg_home_wallpaper
-        )
+        if (showBackgroundImages) {
+            val wallpaperRes = homeWallpapers[currentWallpaperIndex.coerceIn(homeWallpapers.indices)]
+            home.root.setBackgroundResource(wallpaperRes)
+        } else {
+            home.root.setBackgroundResource(R.drawable.bg_home_wallpaper)
+        }
     }
 }
