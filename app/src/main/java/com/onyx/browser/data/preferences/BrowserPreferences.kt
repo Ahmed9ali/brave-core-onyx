@@ -2758,6 +2758,18 @@ class BrowserPreferences private constructor(private val context: Context) {
         get() = isAutoHideToolbarEnabled
         set(value) { isAutoHideToolbarEnabled = value }
 
+    var isHomepageEnabled: Boolean
+        get() = prefs.getBoolean(KEY_HOMEPAGE_ENABLED, true)
+        set(value) = prefs.edit().putBoolean(KEY_HOMEPAGE_ENABLED, value).apply()
+
+    var homepageType: Int
+        get() = prefs.getInt(KEY_HOMEPAGE_TYPE, HOMEPAGE_TYPE_DEFAULT)
+        set(value) = prefs.edit().putInt(KEY_HOMEPAGE_TYPE, value).apply()
+
+    var homepageCustomUrl: String
+        get() = prefs.getString(KEY_HOMEPAGE_CUSTOM_URL, "") ?: ""
+        set(value) = prefs.edit().putString(KEY_HOMEPAGE_CUSTOM_URL, value).apply()
+
     var isShowShortcutsOnHome: Boolean
         get() = prefs.getBoolean(KEY_SHOW_SHORTCUTS_ON_HOME, true)
         set(value) = prefs.edit().putBoolean(KEY_SHOW_SHORTCUTS_ON_HOME, value).apply()
@@ -3095,6 +3107,12 @@ class BrowserPreferences private constructor(private val context: Context) {
 
         const val KEY_SITE_PERMS_ROOM_MIGRATED = "pref_site_perms_room_migrated"
 
+        const val KEY_HOMEPAGE_ENABLED = "pref_homepage_enabled"
+        const val KEY_HOMEPAGE_TYPE = "pref_homepage_type"
+        const val KEY_HOMEPAGE_CUSTOM_URL = "pref_homepage_custom_url"
+        const val HOMEPAGE_TYPE_DEFAULT = 0
+        const val HOMEPAGE_TYPE_BOOKMARKS = 1
+        const val HOMEPAGE_TYPE_CUSTOM = 2
         const val KEY_SHOW_SHORTCUTS_ON_HOME = "pref_show_shortcuts_on_home"
         const val KEY_SHOW_QUICK_ACTIONS_ON_HOME = "pref_show_quick_actions_on_home"
         const val KEY_SHOW_NTP_BACKGROUND_IMAGES = "pref_show_ntp_background_images"

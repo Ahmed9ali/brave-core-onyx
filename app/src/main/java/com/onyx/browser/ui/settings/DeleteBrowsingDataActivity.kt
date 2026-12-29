@@ -71,6 +71,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
@@ -83,6 +84,7 @@ import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.ui.browser.TabCoordinator
 import com.onyx.browser.ui.theme.AccentColorManager
 import com.onyx.browser.ui.theme.OnyxTheme
+import com.onyx.browser.ui.theme.nalaColorInt
 import com.onyx.browser.web.LocalFileLoader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -109,6 +111,7 @@ class DeleteBrowsingDataActivity : ComponentActivity() {
 
             OnyxTheme(darkTheme = isDark, isAmoled = false, accentColor = accentColor) {
                 DeleteBrowsingDataScreen(
+                    darkTheme = isDark,
                     onBack = { finish() }
                 )
             }
@@ -118,9 +121,11 @@ class DeleteBrowsingDataActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
+private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
     val context = LocalContext.current
     val appContext = remember(context) { context.applicationContext }
+    val pageBg = Color(nalaColorInt(context, R.color.clear_data_page_bg, darkTheme))
+    val cardBg = Color(nalaColorInt(context, R.color.clear_data_card_bg, darkTheme))
     val prefs = remember { BrowserPreferences.getInstance(appContext) }
     val scope = rememberCoroutineScope()
 
@@ -217,7 +222,7 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(pageBg)
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             Row(
@@ -270,61 +275,66 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = 112.dp)
             ) {
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { timeRangeDropdownExpanded = true }
-                            .padding(horizontal = 24.dp, vertical = 18.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(R.string.clear_data_time_range),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = 18.sp,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Text(
-                            text = timeRanges[selectedTimeRangeIndex],
-                            color = MaterialTheme.colorScheme.onSurface,
-                            fontSize = 18.sp
-                        )
-                        Icon(
-                            imageVector = Icons.Default.ArrowDropDown,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier
-                                .padding(start = 4.dp)
-                                .size(24.dp)
-                        )
-                    }
-
-                    DropdownMenu(
-                        expanded = timeRangeDropdownExpanded,
-                        onDismissRequest = { timeRangeDropdownExpanded = false },
-                        modifier = Modifier.width(220.dp),
-                        shape = RoundedCornerShape(16.dp),
-                        containerColor = MaterialTheme.colorScheme.surface
-                    ) {
-                        timeRanges.forEachIndexed { index, text ->
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text = text,
-                                        fontSize = 16.sp,
-                                        fontWeight = if (index == selectedTimeRangeIndex) FontWeight.Bold else FontWeight.Normal,
-                                        color = if (index == selectedTimeRangeIndex) {
-                                            MaterialTheme.colorScheme.primary
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurface
-                                        }
-                                    )
-                                },
-                                onClick = {
-                                    selectedTimeRangeIndex = index
-                                    timeRangeDropdownExpanded = false
-                                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { timeRangeDropdownExpanded = true }
+                        .padding(horizontal = 24.dp, vertical = 18.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.clear_data_time_range),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 18.sp,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Box {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = timeRanges[selectedTimeRangeIndex],
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 18.sp
                             )
+                            Icon(
+                                imageVector = Icons.Default.ArrowDropDown,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier
+                                    .padding(start = 4.dp)
+                                    .size(24.dp)
+                            )
+                        }
+
+                        DropdownMenu(
+                            expanded = timeRangeDropdownExpanded,
+                            onDismissRequest = { timeRangeDropdownExpanded = false },
+                            modifier = Modifier.width(190.dp),
+                            offset = DpOffset((-110).dp, 0.dp),
+                            shape = RoundedCornerShape(20.dp),
+                            containerColor = cardBg
+                        ) {
+                            timeRanges.forEachIndexed { index, text ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = text,
+                                            fontSize = 16.sp,
+                                            fontWeight = if (index == selectedTimeRangeIndex) FontWeight.Bold else FontWeight.Normal,
+                                            color = if (index == selectedTimeRangeIndex) {
+                                                MaterialTheme.colorScheme.primary
+                                            } else {
+                                                MaterialTheme.colorScheme.onSurface
+                                            }
+                                        )
+                                    },
+                                    onClick = {
+                                        selectedTimeRangeIndex = index
+                                        timeRangeDropdownExpanded = false
+                                    }
+                                )
+                            }
                         }
                     }
                 }
@@ -333,9 +343,10 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     ClearDataRow(
+                        containerColor = cardBg,
                         icon = R.drawable.ic_history,
                         title = stringResource(R.string.clear_data_history),
                         subtitle = historySubtitle,
@@ -343,6 +354,7 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
                         onCheckedChange = { clearHistory = it }
                     )
                     ClearDataRow(
+                        containerColor = cardBg,
                         iconVector = Icons.Default.Cookie,
                         title = stringResource(R.string.clear_data_cookies),
                         subtitle = cookiesSubtitle,
@@ -350,6 +362,7 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
                         onCheckedChange = { clearCookies = it }
                     )
                     ClearDataRow(
+                        containerColor = cardBg,
                         iconVector = Icons.Default.Image,
                         title = stringResource(R.string.clear_data_cache),
                         subtitle = cacheSubtitle,
@@ -357,6 +370,7 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
                         onCheckedChange = { clearCache = it }
                     )
                     ClearDataRow(
+                        containerColor = cardBg,
                         iconVector = Icons.Default.Tab,
                         title = stringResource(R.string.clear_data_tabs_title),
                         subtitle = tabsSubtitle,
@@ -364,6 +378,7 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
                         onCheckedChange = { clearTabs = it }
                     )
                     ClearDataRow(
+                        containerColor = cardBg,
                         iconVector = Icons.Default.Key,
                         title = stringResource(R.string.clear_data_passwords),
                         subtitle = stringResource(R.string.clear_data_none),
@@ -371,6 +386,7 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
                         onCheckedChange = { clearPasswords = it }
                     )
                     ClearDataRow(
+                        containerColor = cardBg,
                         iconVector = Icons.Default.Edit,
                         title = stringResource(R.string.clear_data_autofill),
                         subtitle = stringResource(R.string.clear_data_none),
@@ -378,6 +394,7 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
                         onCheckedChange = { clearAutofill = it }
                     )
                     ClearDataRow(
+                        containerColor = cardBg,
                         iconVector = Icons.Default.Settings,
                         title = stringResource(R.string.clear_data_site_settings),
                         subtitle = siteSettingsSubtitle,
@@ -385,12 +402,12 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
                         onCheckedChange = { clearSiteSettings = it }
                     )
                     ClearDataRow(
+                        containerColor = cardBg,
                         icon = R.drawable.brave_settings_leo,
                         title = stringResource(R.string.clear_data_automation),
                         subtitle = stringResource(R.string.clear_data_automation_desc),
                         checked = clearAutomation,
-                        onCheckedChange = { clearAutomation = it },
-                        iconTint = MaterialTheme.colorScheme.primary
+                        onCheckedChange = { clearAutomation = it }
                     )
                 }
             }
@@ -480,6 +497,7 @@ private fun DeleteBrowsingDataScreen(onBack: () -> Unit) {
 
 @Composable
 private fun ClearDataRow(
+    containerColor: Color,
     title: String,
     subtitle: String,
     checked: Boolean,
@@ -491,8 +509,8 @@ private fun ClearDataRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surface)
+            .clip(RoundedCornerShape(16.dp))
+            .background(containerColor)
             .clickable { onCheckedChange(!checked) }
             .padding(start = 18.dp, top = 14.dp, end = 12.dp, bottom = 14.dp),
         verticalAlignment = Alignment.CenterVertically

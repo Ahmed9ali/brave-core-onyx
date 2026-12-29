@@ -75,6 +75,7 @@ import com.onyx.browser.update.AppUpdateManager
 import com.onyx.browser.update.AppUpdatePromptHelper
 import com.onyx.browser.update.UpdateCheckResult
 import com.onyx.browser.update.UpdateInfo
+import com.onyx.browser.ui.theme.OnyxTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -113,35 +114,37 @@ class AboutActivity : AppCompatActivity() {
                 else -> isSystemInDarkTheme()
             }
 
-            AboutScreen(
-                darkTheme = isDark,
-                versionFull = versionFullText,
-                versionSummary = versionSummaryText,
-                buildType = buildTypeText,
-                packageNameText = packageName,
-                osVersion = osVersionText,
-                osSummary = osSummaryText,
-                buildNumber = buildNumberText,
-                deviceModel = deviceModelText,
-                abi = abiText,
-                webViewVersion = webViewVersionText,
-                webViewPackage = webViewPackageText,
-                copyrightSummary = copyrightText,
-                updateStatus = updateStatusText,
-                isCheckingUpdate = isCheckingUpdate,
-                onCopy = { label, value -> copyToClipboard(label, value) },
-                onCheckUpdatesClick = { performUpdateCheck(manual = true) },
-                onContactDeveloperClick = { openUrl("https://t.me/abidhasansojib") },
-                onReportBugClick = { openUrl("https://github.com/abidhasansojib/onyx-browser/issues") },
-                onOpenUrl = { openUrl(it) },
-                onClose = { finish() },
-                dialogState = aboutDialog,
-                onDismissDialog = { aboutDialog = null },
-                onDownloadUpdate = { info ->
-                    aboutDialog = null
-                    AppUpdatePromptHelper.startUpdateDownload(this, info)
-                }
-            )
+            OnyxTheme(darkTheme = isDark, isAmoled = false) {
+                AboutScreen(
+                    darkTheme = isDark,
+                    versionFull = versionFullText,
+                    versionSummary = versionSummaryText,
+                    buildType = buildTypeText,
+                    packageNameText = packageName,
+                    osVersion = osVersionText,
+                    osSummary = osSummaryText,
+                    buildNumber = buildNumberText,
+                    deviceModel = deviceModelText,
+                    abi = abiText,
+                    webViewVersion = webViewVersionText,
+                    webViewPackage = webViewPackageText,
+                    copyrightSummary = copyrightText,
+                    updateStatus = updateStatusText,
+                    isCheckingUpdate = isCheckingUpdate,
+                    onCopy = { label, value -> copyToClipboard(label, value) },
+                    onCheckUpdatesClick = { performUpdateCheck(manual = true) },
+                    onContactDeveloperClick = { openUrl("https://t.me/abidhasansojib") },
+                    onReportBugClick = { openUrl("https://github.com/abidhasansojib/onyx-browser/issues") },
+                    onOpenUrl = { openUrl(it) },
+                    onClose = { finish() },
+                    dialogState = aboutDialog,
+                    onDismissDialog = { aboutDialog = null },
+                    onDownloadUpdate = { info ->
+                        aboutDialog = null
+                        AppUpdatePromptHelper.startUpdateDownload(this, info)
+                    }
+                )
+            }
         }
 
         performUpdateCheck(manual = false)
@@ -284,6 +287,7 @@ private data class AboutPalette(
     val card: Color,
     val text: Color,
     val icon: Color,
+    val accent: Color,
     val section: Color,
     val divider: Color
 )
@@ -302,7 +306,8 @@ private fun rememberAboutPalette(darkTheme: Boolean): AboutPalette {
             background = scheme.surfaceContainerHigh,
             card = scheme.surfaceBright,
             text = scheme.onSurface,
-            icon = scheme.primary,
+            icon = scheme.onSurface,
+            accent = scheme.primary,
             section = scheme.onSurfaceVariant,
             divider = scheme.outlineVariant
         )
@@ -663,7 +668,7 @@ private fun AboutUpdateAvailableDialog(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 AboutVersionBadge(currentVersion, palette, highlighted = false)
-                Text("→", color = palette.icon, fontSize = 14.sp)
+                Text("→", color = palette.accent, fontSize = 14.sp)
                 AboutVersionBadge(info.tagName, palette, highlighted = true)
             }
             Spacer(Modifier.height(10.dp))
@@ -735,7 +740,7 @@ private fun AboutVersionBadge(
     ) {
         Text(
             text,
-            color = if (highlighted) palette.icon else palette.section,
+            color = if (highlighted) palette.accent else palette.section,
             fontSize = 12.sp,
             lineHeight = 16.sp,
             fontWeight = FontWeight.Medium
@@ -755,7 +760,7 @@ private fun AboutDialogButton(
         modifier
             .height(48.dp)
             .clip(RoundedCornerShape(24.dp))
-            .background(if (primary) palette.icon else palette.background)
+            .background(if (primary) palette.accent else palette.background)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -898,7 +903,7 @@ private fun AboutMainContent(
                         CircularProgressIndicator(
                             modifier = Modifier.size(20.dp),
                             strokeWidth = 2.dp,
-                            color = palette.icon
+                            color = palette.accent
                         )
                     }
                 } else null

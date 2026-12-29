@@ -77,6 +77,16 @@
 
     <color name="page_background">@color/primitive_neutral_5</color>
 
+    <color name="clear_data_page_bg">@color/primitive_neutral_4</color>
+    <color name="clear_data_card_bg">@color/primitive_neutral_12</color>
+
+    <color name="search_page_bg">@color/primitive_neutral_4</color>
+    <color name="search_page_field_bg">@color/primitive_neutral_12</color>
+    <color name="search_page_card_bg">@color/primitive_neutral_12</color>
+    <color name="search_page_text_primary">@color/primitive_neutral_90</color>
+    <color name="search_page_text_secondary">@color/primitive_neutral_70</color>
+    <color name="search_page_divider">@color/primitive_neutral_20</color>
+
     <color name="button_background">@color/schemes_primary</color>
     <color name="button_disabled">#33E4E4E5</color>
     <color name="button_background_10">#19BCC6F3</color>
@@ -143,9 +153,6 @@
     <color name="incognito_purple">@color/primitive_tertiary_80</color>
     <color name="green_success">@color/primitive_green_70</color>
     <color name="google_blue">@color/primitive_blue_70</color>
-    <color name="home_stat_orange">@color/primitive_orange_70</color>
-    <color name="home_stat_blue">@color/primitive_primary_80</color>
-    <color name="home_stat_blue_unit">@color/primitive_primary_90</color>
     <color name="home_wallpaper_start">@color/primitive_primary_10</color>
     <color name="home_wallpaper_center">@color/primitive_primary_15</color>
     <color name="home_wallpaper_end">@color/primitive_primary_20</color>

@@ -80,7 +80,7 @@ class HomeScreenController(
                 binding.homeLayout.root.smoothScrollTo(0, 0)
                 activity.showHomeScreen()
             } else {
-                binding.btnHome.performClick()
+                activity.navigateToHomepage()
             }
         }
         binding.btnBottomHome.setOnLongClickListener { binding.btnHome.performLongClick() }

@@ -64,6 +64,7 @@ private data class DownloadPalette(
     val card: Color,
     val text: Color,
     val icon: Color,
+    val accent: Color,
     val section: Color
 )
 
@@ -160,7 +161,8 @@ fun DownloadSettingsScreen(
             background = scheme.surfaceContainerHigh,
             card = scheme.surfaceBright,
             text = scheme.onSurface,
-            icon = scheme.primary,
+            icon = scheme.onSurface,
+            accent = scheme.primary,
             section = scheme.onSurfaceVariant
         )
     }
@@ -405,7 +407,7 @@ private fun DownloadSwitchRow(
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                checkedTrackColor = palette.icon,
+                checkedTrackColor = palette.accent,
                 checkedBorderColor = Color.Transparent,
                 uncheckedThumbColor = palette.section,
                 uncheckedTrackColor = palette.card,
@@ -453,7 +455,7 @@ private fun DownloadLocationDialog(
             TextButton(onClick = onDismiss) {
                 Text(
                     "Done",
-                    color = palette.icon,
+                    color = palette.accent,
                     fontSize = 15.sp
                 )
             }

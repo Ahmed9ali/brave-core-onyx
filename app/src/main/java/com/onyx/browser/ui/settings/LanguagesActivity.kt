@@ -176,6 +176,7 @@ private data class LanguagePalette(
     val card: Color,
     val text: Color,
     val icon: Color,
+    val accent: Color,
     val section: Color,
     val divider: Color
 )
@@ -188,7 +189,8 @@ private fun rememberLanguagePalette(darkTheme: Boolean): LanguagePalette {
             background = scheme.surfaceContainerHigh,
             card = scheme.surfaceBright,
             text = scheme.onSurface,
-            icon = scheme.primary,
+            icon = scheme.onSurface,
+            accent = scheme.primary,
             section = scheme.onSurfaceVariant,
             divider = scheme.outlineVariant
         )
@@ -401,7 +403,7 @@ private fun TranslateToggleCard(
             onCheckedChange = onTranslateEnabledChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                checkedTrackColor = palette.icon,
+                checkedTrackColor = palette.accent,
                 checkedBorderColor = Color.Transparent,
                 uncheckedThumbColor = palette.section,
                 uncheckedTrackColor = palette.card,
@@ -669,7 +671,7 @@ private fun LanguageOptionsDialog(
                 LanguageDialogOption("Remove", palette, onClick = onRemove)
                 HorizontalDivider(thickness = 1.dp, color = palette.divider)
             }
-            LanguageDialogOption("Cancel", palette, onClick = onDismiss, textColor = palette.icon)
+            LanguageDialogOption("Cancel", palette, onClick = onDismiss, textColor = palette.accent)
         }
     }
 }
@@ -774,9 +776,9 @@ private fun AddLanguagePage(
                 unfocusedTextColor = palette.text,
                 focusedContainerColor = palette.card,
                 unfocusedContainerColor = palette.card,
-                focusedBorderColor = palette.icon,
+                focusedBorderColor = palette.accent,
                 unfocusedBorderColor = palette.divider,
-                cursorColor = palette.icon,
+                cursorColor = palette.accent,
                 focusedPlaceholderColor = palette.section.copy(alpha = 0.7f),
                 unfocusedPlaceholderColor = palette.section.copy(alpha = 0.7f)
             ),

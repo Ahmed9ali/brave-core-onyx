@@ -1090,11 +1090,8 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
                 if (steps != null) activeWebView.goBackOrForward(steps) else activeWebView.goBack()
             } else if (preferences.isHomeReplacedWithRefresh) {
                 activeWebView?.reload()
-            } else if (currentTab != null && currentTab.url.isNotBlank() && !currentTab.url.startsWith("about:blank", ignoreCase = true)) {
-                val newTab = tabManager.createNewTab(url = "", isIncognito = currentTab.isIncognito)
-                displayTab(newTab)
             } else {
-                showHomeScreen()
+                navigateToHomepage()
             }
         }
 
@@ -1576,6 +1573,39 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
             if (switchedAppearance) {
                 homeScreenController.updateIncognitoUI(activeIsIncognito)
             }
+        }
+    }
+
+    private fun openHomeTab() {
+        val currentTab = tabManager.activeTab.value
+        val isOnHome = binding.homeLayout.root.visibility == View.VISIBLE
+        if (!isOnHome && currentTab != null && currentTab.url.isNotBlank() &&
+            !currentTab.url.startsWith("about:blank", ignoreCase = true)
+        ) {
+            val newTab = tabManager.createNewTab(url = "", isIncognito = currentTab.isIncognito)
+            displayTab(newTab)
+        } else {
+            showHomeScreen()
+        }
+    }
+
+    fun navigateToHomepage() {
+        if (!preferences.isHomepageEnabled) {
+            openHomeTab()
+            return
+        }
+        when (preferences.homepageType) {
+            BrowserPreferences.HOMEPAGE_TYPE_BOOKMARKS -> openBookmarks()
+            BrowserPreferences.HOMEPAGE_TYPE_CUSTOM -> {
+                val target = preferences.homepageCustomUrl.trim()
+                if (target.isEmpty()) {
+                    openHomeTab()
+                } else {
+                    openHomeTab()
+                    performSearchOrLoad(target)
+                }
+            }
+            else -> openHomeTab()
         }
     }
 

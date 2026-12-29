@@ -55,7 +55,7 @@
                     android:layout_weight="1"
                     android:fontFamily="sans-serif"
                     android:text="@string/home_privacy_stats"
-                    android:textColor="@android:color/white"
+                    android:textColor="@color/ntp_overlay_text"
                     android:textSize="12sp" />
 
                 <androidx.appcompat.widget.AppCompatImageView
@@ -121,7 +121,7 @@
                         android:fontFamily="sans-serif"
                         android:gravity="center"
                         android:text="@string/home_stat_trackers_ads_blocked"
-                        android:textColor="@android:color/white"
+                        android:textColor="@color/ntp_overlay_subtext"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -165,7 +165,7 @@
                         android:fontFamily="sans-serif"
                         android:gravity="center"
                         android:text="@string/home_stat_data_saved"
-                        android:textColor="@android:color/white"
+                        android:textColor="@color/ntp_overlay_subtext"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -190,7 +190,7 @@
                             android:fontFamily="sans-serif"
                             android:maxLines="1"
                             android:text="0"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/ntp_stat_time"
                             android:textSize="28sp" />
 
                         <TextView
@@ -199,7 +199,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif"
                             android:maxLines="1"
-                            android:textColor="@android:color/white"
+                            android:textColor="@color/ntp_stat_time"
                             android:textSize="16sp" />
                     </LinearLayout>
 
@@ -209,7 +209,7 @@
                         android:fontFamily="sans-serif"
                         android:gravity="center"
                         android:text="@string/home_stat_time_saved"
-                        android:textColor="@android:color/white"
+                        android:textColor="@color/ntp_overlay_subtext"
                         android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -246,7 +246,7 @@
                     android:layout_gravity="center"
                     android:contentDescription="@string/incognito_mode"
                     app:srcCompat="@drawable/ic_incognito"
-                    app:tint="@android:color/white" />
+                    app:tint="@color/ntp_overlay_text" />
             </FrameLayout>
 
             <TextView
@@ -256,7 +256,7 @@
                 android:layout_marginTop="14dp"
                 android:fontFamily="sans-serif"
                 android:text="@string/incognito_mode"
-                android:textColor="@android:color/white"
+                android:textColor="@color/ntp_overlay_text"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -269,7 +269,7 @@
                 android:gravity="center"
                 android:maxWidth="300dp"
                 android:text="@string/incognito_privacy_desc"
-                android:textColor="@color/home_icon_tint"
+                android:textColor="@color/ntp_overlay_subtext"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -316,7 +316,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
                 android:text="@string/home_photo_by"
-                android:textColor="@android:color/white"
+                android:textColor="@color/ntp_overlay_text"
                 android:textSize="12sp" />
 
             <TextView
@@ -324,7 +324,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
                 android:text="@string/home_photo_credit_warby"
-                android:textColor="@android:color/white"
+                android:textColor="@color/ntp_overlay_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>

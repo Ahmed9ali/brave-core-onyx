@@ -326,6 +326,8 @@
     <color name="tab_close_icon">@color/schemes_on_surface_variant</color>
 
     <color name="dialog_clear_data_bg">@color/schemes_surface</color>
+    <color name="clear_data_page_bg">@color/primitive_neutral_95</color>
+    <color name="clear_data_card_bg">@color/primitive_neutral_100</color>
     <color name="dialog_close_all_tabs_bg">@color/schemes_surface</color>
     <color name="dialog_search_engine_bg">@color/schemes_surface</color>
     <color name="btn_cancel_bg">@color/schemes_surface_container_high</color>
@@ -343,14 +345,28 @@
 
     <color name="history_icon_placeholder_bg">@color/schemes_surface_container_high</color>
     <color name="history_icon_placeholder_tint">@color/schemes_on_surface_variant</color>
-    <color name="home_card_bg">@color/schemes_surface_container</color>
-    <color name="home_shortcut_circle_bg">@color/schemes_surface_container_high</color>
-    <color name="home_stat_orange">@color/primitive_orange_60</color>
-    <color name="home_stat_blue">@color/primitive_primary_70</color>
-    <color name="home_stat_blue_unit">@color/primitive_primary_80</color>
-    <color name="home_icon_tint">@color/schemes_on_surface_variant</color>
-    <color name="home_add_icon_tint">@color/schemes_on_surface_variant</color>
-    <color name="home_letter_color">@color/schemes_on_surface</color>
+    <!-- NTP wallpaper overlay — fixed, does not follow theme/dynamic color -->
+    <color name="ntp_overlay_card">#991C1D24</color>
+    <color name="ntp_overlay_text">#FFFFFFFF</color>
+    <color name="ntp_overlay_subtext">#FFE3E3E3</color>
+    <color name="ntp_overlay_icon">#FFC2C4CF</color>
+
+    <color name="ntp_stat_ads">#FFFF7654</color>
+    <color name="ntp_stat_data_value">#FF96A5F1</color>
+    <color name="ntp_stat_data_unit">#FFBCC6F3</color>
+    <color name="ntp_stat_time">#FFFFFFFF</color>
+
+    <color name="ntp_favicon_circle">#FFFFFFFF</color>
+    <color name="ntp_favicon_glyph">#FF1C1D24</color>
+
+    <color name="home_card_bg">@color/ntp_overlay_card</color>
+    <color name="home_shortcut_circle_bg">@color/ntp_favicon_circle</color>
+    <color name="home_stat_orange">@color/ntp_stat_ads</color>
+    <color name="home_stat_blue">@color/ntp_stat_data_value</color>
+    <color name="home_stat_blue_unit">@color/ntp_stat_data_unit</color>
+    <color name="home_icon_tint">@color/ntp_overlay_icon</color>
+    <color name="home_add_icon_tint">@color/ntp_favicon_glyph</color>
+    <color name="home_letter_color">@color/ntp_favicon_glyph</color>
     <color name="home_attribution_bg">@color/brave_stats_bg_color_20_alpha</color>
     <color name="home_top_bar_bg">@color/schemes_surface</color>
     <color name="home_search_bar_bg">@color/schemes_surface_container_high</color>
@@ -360,12 +376,12 @@
     <color name="home_wallpaper_center">@color/primitive_primary_95</color>
     <color name="home_wallpaper_end">@color/primitive_primary_98</color>
     <color name="bottom_nav_bg">@color/schemes_surface</color>
-    <color name="search_page_bg">@color/schemes_background</color>
-    <color name="search_page_field_bg">@color/schemes_surface</color>
-    <color name="search_page_card_bg">@color/schemes_surface</color>
+    <color name="search_page_bg">@color/primitive_neutral_95</color>
+    <color name="search_page_field_bg">@color/primitive_neutral_100</color>
+    <color name="search_page_card_bg">@color/primitive_neutral_100</color>
     <color name="search_page_text_primary">@color/schemes_on_surface</color>
-    <color name="search_page_text_secondary">@color/schemes_on_surface_variant</color>
-    <color name="search_page_divider">@color/schemes_outline_variant</color>
+    <color name="search_page_text_secondary">@color/primitive_neutral_40</color>
+    <color name="search_page_divider">@color/primitive_neutral_90</color>
 
     <color name="syntax_metadata">@color/primitive_blue_40</color>
     <color name="syntax_comment">@color/primitive_green_40</color>

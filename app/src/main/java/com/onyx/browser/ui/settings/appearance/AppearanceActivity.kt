@@ -65,6 +65,7 @@ private data class Palette(
     val card: Color,
     val text: Color,
     val icon: Color,
+    val accent: Color,
     val section: Color
 )
 
@@ -200,7 +201,8 @@ fun AppearanceScreen(
             background = scheme.surfaceContainerHigh,
             card = scheme.surfaceBright,
             text = scheme.onSurface,
-            icon = scheme.primary,
+            icon = scheme.onSurface,
+            accent = scheme.primary,
             section = scheme.onSurfaceVariant
         )
     }
@@ -419,7 +421,7 @@ private fun ThemeOptionRow(
             onClick = null,
             modifier = Modifier.size(24.dp),
             colors = RadioButtonDefaults.colors(
-                selectedColor = palette.icon,
+                selectedColor = palette.accent,
                 unselectedColor = palette.section
             )
         )
@@ -588,7 +590,7 @@ private fun AppearanceRow(
                 onCheckedChange = item.onSwitchChange,
                 colors = SwitchDefaults.colors(
                     checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                    checkedTrackColor = palette.icon,
+                    checkedTrackColor = palette.accent,
                     checkedBorderColor = Color.Transparent,
                     uncheckedThumbColor = palette.section,
                     uncheckedTrackColor = palette.card,

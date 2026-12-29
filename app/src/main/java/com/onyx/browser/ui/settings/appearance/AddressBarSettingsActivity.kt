@@ -62,6 +62,7 @@ private data class AddressBarPalette(
     val card: Color,
     val text: Color,
     val icon: Color,
+    val accent: Color,
     val section: Color
 )
 
@@ -146,7 +147,8 @@ fun AddressBarSettingsScreen(
         background = scheme.surfaceContainerHigh,
         card = scheme.surfaceBright,
         text = scheme.onSurface,
-        icon = scheme.primary,
+        icon = scheme.onSurface,
+        accent = scheme.primary,
         section = scheme.onSurfaceVariant
     )
     val context = LocalContext.current
@@ -335,7 +337,7 @@ private fun AddressBarPositionCard(
         shape = shape,
         color = palette.card,
         border = if (isSelected) {
-            BorderStroke(2.dp, palette.icon)
+            BorderStroke(2.dp, palette.accent)
         } else {
             BorderStroke(1.dp, palette.section.copy(alpha = 0.25f))
         }
@@ -370,7 +372,7 @@ private fun AddressBarPositionCard(
                         )
                         .padding(horizontal = 4.dp, vertical = 2.dp)
                         .clip(RoundedCornerShape(4.dp))
-                        .background(if (isSelected) palette.icon else palette.section)
+                        .background(if (isSelected) palette.accent else palette.section)
                 )
             }
 
@@ -390,7 +392,7 @@ private fun AddressBarPositionCard(
                         modifier = Modifier
                             .size(18.dp)
                             .clip(CircleShape)
-                            .background(palette.icon),
+                            .background(palette.accent),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -472,7 +474,7 @@ private fun AddressBarSwitchRow(
             onCheckedChange = item.onSwitchChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                checkedTrackColor = palette.icon,
+                checkedTrackColor = palette.accent,
                 checkedBorderColor = Color.Transparent,
                 uncheckedThumbColor = MaterialTheme.colorScheme.onPrimary,
                 uncheckedTrackColor = palette.section.copy(alpha = 0.35f),

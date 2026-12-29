@@ -16,6 +16,7 @@ enum class SettingsDestination {
     APPEARANCE,
     ADDRESS_BAR,
     NEW_TAB_PAGE,
+    HOMEPAGE,
     AUTOFILL,
     ACCESSIBILITY,
     LANGUAGES,
@@ -37,6 +38,7 @@ object SettingsNavigator {
             SettingsDestination.APPEARANCE -> AppearanceActivity::class.java
             SettingsDestination.ADDRESS_BAR -> AddressBarSettingsActivity::class.java
             SettingsDestination.NEW_TAB_PAGE -> NewTabPageSettingsActivity::class.java
+            SettingsDestination.HOMEPAGE -> HomepageSettingsActivity::class.java
             SettingsDestination.AUTOFILL -> AutofillSettingsActivity::class.java
             SettingsDestination.ACCESSIBILITY -> AccessibilitySettingsActivity::class.java
             SettingsDestination.LANGUAGES -> LanguagesActivity::class.java

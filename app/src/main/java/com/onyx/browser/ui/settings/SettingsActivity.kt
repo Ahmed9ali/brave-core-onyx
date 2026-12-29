@@ -18,6 +18,7 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var preferences: BrowserPreferences
 
     private var hasUpdateBadge by mutableStateOf(false)
+    private var homepageEnabled by mutableStateOf(true)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AccentColorManager.applyThemeOverlay(this)
@@ -40,6 +41,7 @@ class SettingsActivity : AppCompatActivity() {
                     onSearchEngineClick = { SettingsNavigator.navigate(this, SettingsDestination.SEARCH_ENGINE) },
                     onAppearanceClick = { SettingsNavigator.navigate(this, SettingsDestination.APPEARANCE) },
                     onNewTabPageClick = { SettingsNavigator.navigate(this, SettingsDestination.NEW_TAB_PAGE) },
+                    onHomepageClick = { SettingsNavigator.navigate(this, SettingsDestination.HOMEPAGE) },
                     onAutofillClick = { SettingsNavigator.navigate(this, SettingsDestination.AUTOFILL) },
                     onVideoOptionsClick = { SettingsNavigator.navigate(this, SettingsDestination.VIDEO_PLAYBACK) },
                     onDownloadSettingsClick = { SettingsNavigator.navigate(this, SettingsDestination.DOWNLOADS) },
@@ -56,7 +58,8 @@ class SettingsActivity : AppCompatActivity() {
                     onUserScriptsClick = { SettingsNavigator.navigate(this, SettingsDestination.USER_SCRIPTS) },
                     onAboutClick = { SettingsNavigator.navigate(this, SettingsDestination.ABOUT) },
                     hasUpdateBadge = hasUpdateBadge,
-                    darkTheme = isDark
+                    darkTheme = isDark,
+                    homepageEnabled = homepageEnabled
                 )
             }
         }
@@ -69,5 +72,6 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun loadState() {
         hasUpdateBadge = AppUpdateManager.getCachedUpdate(this) != null
+        homepageEnabled = preferences.isHomepageEnabled
     }
 }

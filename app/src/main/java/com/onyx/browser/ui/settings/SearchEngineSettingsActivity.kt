@@ -231,6 +231,7 @@ private data class SearchPalette(
     val card: Color,
     val text: Color,
     val icon: Color,
+    val accent: Color,
     val section: Color,
     val error: Color
 )
@@ -243,7 +244,8 @@ private fun rememberSearchPalette(darkTheme: Boolean): SearchPalette {
             background = scheme.surfaceContainerHigh,
             card = scheme.surfaceBright,
             text = scheme.onSurface,
-            icon = scheme.primary,
+            icon = scheme.onSurface,
+            accent = scheme.primary,
             section = scheme.onSurfaceVariant,
             error = scheme.error
         )
@@ -564,7 +566,7 @@ private fun AddEditSearchEngineScreen(
                 enabled = isValid,
                 shape = RoundedCornerShape(50),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = palette.icon,
+                    containerColor = palette.accent,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
                     disabledContainerColor = palette.section.copy(alpha = 0.25f),
                     disabledContentColor = palette.section.copy(alpha = 0.7f)
@@ -609,11 +611,11 @@ private fun searchFieldColors(palette: SearchPalette) = OutlinedTextFieldDefault
     unfocusedTextColor = palette.text,
     focusedContainerColor = palette.card,
     unfocusedContainerColor = palette.card,
-    focusedBorderColor = palette.icon,
+    focusedBorderColor = palette.accent,
     unfocusedBorderColor = palette.section.copy(alpha = 0.5f),
-    focusedLabelColor = palette.icon,
+    focusedLabelColor = palette.accent,
     unfocusedLabelColor = palette.section,
-    cursorColor = palette.icon,
+    cursorColor = palette.accent,
     focusedPlaceholderColor = palette.section.copy(alpha = 0.7f),
     unfocusedPlaceholderColor = palette.section.copy(alpha = 0.7f)
 )
@@ -754,7 +756,7 @@ private fun SearchToggleRow(
             onCheckedChange = onSwitchChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-                checkedTrackColor = palette.icon,
+                checkedTrackColor = palette.accent,
                 checkedBorderColor = Color.Transparent,
                 uncheckedThumbColor = palette.section,
                 uncheckedTrackColor = palette.card,
@@ -837,7 +839,7 @@ private fun SearchEnginePickerRow(
             onClick = null,
             modifier = Modifier.size(24.dp),
             colors = RadioButtonDefaults.colors(
-                selectedColor = palette.icon,
+                selectedColor = palette.accent,
                 unselectedColor = palette.section
             )
         )
@@ -939,7 +941,7 @@ private fun AddCustomSearchEngineRow(
     ) {
         Text(
             text = "Add a custom search engine",
-            color = palette.icon,
+            color = palette.accent,
             fontSize = 16.sp,
             lineHeight = 22.sp,
             fontWeight = FontWeight.Normal,

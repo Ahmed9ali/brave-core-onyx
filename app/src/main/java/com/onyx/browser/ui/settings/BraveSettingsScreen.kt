@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,6 +44,7 @@ private data class Palette(
     val card: Color,
     val text: Color,
     val icon: Color,
+    val accent: Color,
     val section: Color
 )
 
@@ -60,6 +62,7 @@ fun BraveSettingsScreen(
     onSearchEngineClick: () -> Unit,
     onAppearanceClick: () -> Unit,
     onNewTabPageClick: () -> Unit = {},
+    onHomepageClick: () -> Unit = {},
     onAutofillClick: () -> Unit,
     onVideoOptionsClick: () -> Unit,
     onDownloadSettingsClick: () -> Unit,
@@ -72,7 +75,8 @@ fun BraveSettingsScreen(
     onAboutClick: () -> Unit = {},
     onBraveItemClick: (String) -> Unit = {},
     hasUpdateBadge: Boolean = false,
-    darkTheme: Boolean = isSystemInDarkTheme()
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    homepageEnabled: Boolean = true
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -82,7 +86,8 @@ fun BraveSettingsScreen(
             background = scheme.surfaceContainerHigh,
             card = scheme.surfaceBright,
             text = scheme.onSurface,
-            icon = scheme.primary,
+            icon = scheme.onSurface,
+            accent = scheme.primary,
             section = scheme.onSurfaceVariant
         )
     }
@@ -112,7 +117,7 @@ fun BraveSettingsScreen(
         ),
         "General" to listOf(
             SettingsItem("Search engines", R.drawable.brave_settings_search, onSearchEngineClick),
-            SettingsItem("Homepage", R.drawable.brave_settings_home, soon("homepage", "Homepage"), summary = "On"),
+            SettingsItem("Homepage", R.drawable.brave_settings_home, onHomepageClick, summary = if (homepageEnabled) "On" else "Off"),
             SettingsItem("Home screen widget", R.drawable.brave_settings_widget, soon("home_screen_widget", "Home screen widget")),
             SettingsItem("Sync", R.drawable.brave_settings_sync, soon("brave_sync_layout", "Sync")),
             SettingsItem("Privacy Report", R.drawable.brave_settings_privacy_report, soon("privacy_report", "Privacy Report"), summary = "Off"),
@@ -120,7 +125,17 @@ fun BraveSettingsScreen(
             SettingsItem("Site settings", R.drawable.brave_settings_tune, onSitePermissionsClick),
             SettingsItem("Downloads", R.drawable.brave_settings_download, onDownloadSettingsClick),
             SettingsItem("Brave Origin", R.drawable.brave_settings_origin, soon("brave_origin", "Brave Origin")),
-            SettingsItem("Default browser", R.drawable.brave_settings_default_browser, soon("default_browser", "Default browser"))
+            SettingsItem(
+                "Default browser",
+                R.drawable.brave_settings_default_browser,
+                {
+                    try {
+                        context.startActivity(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
+                    } catch (_: Exception) {
+                        Toast.makeText(context, "Could not open default apps settings", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            )
         ),
         "Display" to listOf(
             SettingsItem("Tabs and tab groups", R.drawable.brave_settings_tabs, soon("tabs", "Tabs and tab groups")),
@@ -212,7 +227,7 @@ private fun TopBar(palette: Palette, onBack: () -> Unit, onHelp: () -> Unit) {
                 .padding(start = 4.dp)
         )
         BarButton(R.drawable.brave_settings_close, "Close settings", palette.text, onBack, 48)
-        BarButton(R.drawable.brave_settings_help, "Help & feedback", palette.section, onHelp, 48)
+        BarButton(R.drawable.brave_settings_help, "Help & feedback", palette.text, onHelp, 48)
     }
 }
 
@@ -248,7 +263,7 @@ private fun SearchField(query: String, onChange: (String) -> Unit, palette: Pale
             modifier = Modifier.weight(1f),
             singleLine = true,
             textStyle = TextStyle(color = palette.text, fontSize = 16.sp, lineHeight = 22.sp),
-            cursorBrush = SolidColor(palette.icon),
+            cursorBrush = SolidColor(palette.accent),
             decorationBox = { field ->
                 Box(contentAlignment = Alignment.CenterStart) {
                     if (query.isEmpty()) {
