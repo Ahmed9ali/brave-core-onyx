@@ -14,6 +14,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -305,7 +306,7 @@ private fun DownloadImageThumbnail(
 }
 
 @Composable
-private fun ActiveImageCardContent(
+private fun BoxScope.ActiveImageCardContent(
     item: DownloadItem,
     snapshot: DownloadTaskSnapshot?,
     onActionClick: () -> Unit,
