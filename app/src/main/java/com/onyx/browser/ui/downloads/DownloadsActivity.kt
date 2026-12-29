@@ -979,8 +979,8 @@ fun DownloadsScreen(
         }
         Formatter.formatFileSize(context, totalBytes)
     }
-    val groupedDownloads = remember(downloads) {
-        downloads.groupBy { formatDownloadDateHeader(it.downloadTime) }
+    val downloadEntries = remember(downloads) {
+        buildDownloadEntries(downloads)
     }
 
     Scaffold(
@@ -1092,39 +1092,53 @@ fun DownloadsScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(top = 8.dp, bottom = 16.dp)
+                    contentPadding = PaddingValues(top = 0.dp, bottom = 16.dp)
                 ) {
-                    groupedDownloads.forEach { (dateHeader, groupItems) ->
-                        item(key = "header_$dateHeader") {
-                            DownloadDateHeader(dateHeader)
-                        }
-                        items(groupItems, key = { it.id }) { item ->
-                            val snapshot = activeSnapshots[item.id]
-                            val isSelected = selectedIds.contains(item.id)
-                            DownloadItemRow(
-                                item = item,
-                                snapshot = snapshot,
+                    items(downloadEntries, key = { it.key }) { entry ->
+                        when (entry) {
+                            is DownloadListEntry.Header -> DownloadDateHeader(entry.title)
+                            is DownloadListEntry.ImageRow -> DownloadImageRow(
+                                items = entry.items,
+                                activeSnapshots = activeSnapshots,
+                                selectedIds = selectedIds,
                                 isSelectionMode = isSelectionMode,
-                                isSelected = isSelected,
-                                onClick = {
-                                    if (isSelectionMode) {
-                                        onToggleSelect(item)
-                                    } else {
-                                        onItemClick(item)
-                                    }
+                                onItemClick = { item ->
+                                    if (isSelectionMode) onToggleSelect(item) else onItemClick(item)
                                 },
-                                onLongClick = {
-                                    if (isSelectionMode) {
-                                        onToggleSelect(item)
-                                    } else {
-                                        onItemLongClick(item)
-                                    }
+                                onItemLongClick = { item ->
+                                    if (isSelectionMode) onToggleSelect(item) else onItemLongClick(item)
                                 },
-                                onToggleSelect = { onToggleSelect(item) },
-                                onOptionsClick = { onOptionsClick(item) },
-                                onActionClick = { onActionClick(item) },
-                                onCancelClick = { onCancelClick(item) }
+                                onToggleSelect = onToggleSelect,
+                                onActionClick = onActionClick,
+                                onCancelClick = onCancelClick
                             )
+                            is DownloadListEntry.FileRow -> {
+                                val item = entry.item
+                                DownloadItemRow(
+                                    item = item,
+                                    snapshot = activeSnapshots[item.id],
+                                    isSelectionMode = isSelectionMode,
+                                    isSelected = selectedIds.contains(item.id),
+                                    onClick = {
+                                        if (isSelectionMode) {
+                                            onToggleSelect(item)
+                                        } else {
+                                            onItemClick(item)
+                                        }
+                                    },
+                                    onLongClick = {
+                                        if (isSelectionMode) {
+                                            onToggleSelect(item)
+                                        } else {
+                                            onItemLongClick(item)
+                                        }
+                                    },
+                                    onToggleSelect = { onToggleSelect(item) },
+                                    onOptionsClick = { onOptionsClick(item) },
+                                    onActionClick = { onActionClick(item) },
+                                    onCancelClick = { onCancelClick(item) }
+                                )
+                            }
                         }
                     }
                 }
@@ -1337,6 +1351,50 @@ private fun DownloadsBarButton(
             modifier = Modifier.size(24.dp)
         )
     }
+}
+
+private sealed interface DownloadListEntry {
+    val key: String
+
+    data class Header(val title: String) : DownloadListEntry {
+        override val key: String get() = "header:$title"
+    }
+
+    data class ImageRow(val items: List<DownloadItem>) : DownloadListEntry {
+        override val key: String get() = "images:" + items.joinToString("_") { it.id.toString() }
+    }
+
+    data class FileRow(val item: DownloadItem) : DownloadListEntry {
+        override val key: String get() = "file:${item.id}"
+    }
+}
+
+private fun buildDownloadEntries(downloads: List<DownloadItem>): List<DownloadListEntry> {
+    val entries = ArrayList<DownloadListEntry>()
+    downloads.groupBy { formatDownloadDateHeader(it.downloadTime) }.forEach { (header, groupItems) ->
+        entries.add(DownloadListEntry.Header(header))
+        var index = 0
+        while (index < groupItems.size) {
+            val item = groupItems[index]
+            if (DownloadsViewModel.isImageFile(item.fileName, item.mimeType)) {
+                val images = ArrayList<DownloadItem>()
+                while (
+                    index < groupItems.size &&
+                    DownloadsViewModel.isImageFile(groupItems[index].fileName, groupItems[index].mimeType)
+                ) {
+                    images.add(groupItems[index])
+                    index++
+                }
+                images.chunked(2).forEach { pair ->
+                    entries.add(DownloadListEntry.ImageRow(pair))
+                }
+            } else {
+                entries.add(DownloadListEntry.FileRow(item))
+                index++
+            }
+        }
+    }
+    return entries
 }
 
 @Composable

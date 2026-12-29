@@ -626,7 +626,7 @@
                     android:contentDescription="@string/bookmarks"
                     android:padding="0dp"
                     android:scaleType="center"
-                    app:srcCompat="@drawable/ic_bookmark"
+                    app:srcCompat="@drawable/ic_bottom_bookmark"
                     app:tint="?attr/colorControlNormal" />
 
                 <Space
@@ -660,11 +660,12 @@
                     android:focusable="true">
 
                     <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/ivBottomTabsIcon"
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
-                        app:srcCompat="@drawable/ic_bottom_tabs"
+                        app:srcCompat="@drawable/ic_bottom_tabs_one"
                         app:tint="?attr/colorControlNormal" />
 
                     <TextView
@@ -677,7 +678,8 @@
                         android:includeFontPadding="false"
                         android:text="1"
                         android:textColor="?android:attr/textColorPrimary"
-                        android:textSize="12sp" />
+                        android:textSize="11sp"
+                        android:visibility="gone" />
                 </FrameLayout>
 
                 <Space

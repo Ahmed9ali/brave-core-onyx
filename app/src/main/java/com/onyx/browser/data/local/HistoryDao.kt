@@ -31,6 +31,9 @@ interface HistoryDao {
     @Query("SELECT * FROM history WHERE visitTime >= :sinceTime ORDER BY visitTime DESC")
     suspend fun getHistorySince(sinceTime: Long): List<HistoryItem>
 
+    @Query("SELECT MAX(visitTime) FROM history WHERE LOWER(url) LIKE '%' || LOWER(:host) || '%'")
+    suspend fun getLastVisitTimeForHost(host: String): Long?
+
     @Query("DELETE FROM history WHERE visitTime >= :sinceTime")
     suspend fun deleteHistorySince(sinceTime: Long)
 

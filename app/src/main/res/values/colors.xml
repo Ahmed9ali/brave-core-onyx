@@ -349,6 +349,8 @@
     <color name="ntp_overlay_card">#991C1D24</color>
     <color name="ntp_overlay_text">#FFFFFFFF</color>
     <color name="ntp_overlay_subtext">#FFE3E3E3</color>
+    <color name="incognito_card_bg">#1FFFFFFF</color>
+    <color name="incognito_link">@color/primitive_primary_80</color>
     <color name="ntp_overlay_icon">#FFC2C4CF</color>
 
     <color name="ntp_stat_ads">#FFFF7654</color>

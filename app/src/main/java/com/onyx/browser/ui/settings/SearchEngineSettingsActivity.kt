@@ -147,14 +147,13 @@ class SearchEngineSettingsActivity : ComponentActivity() {
                                 when (target) {
                                     SearchEnginePickerTarget.STANDARD -> {
                                         preferences.searchEngine = engine
-                                        standardEngineId = preferences.searchEngine.id
-                                        privateEngineId = preferences.privateSearchEngine.id
+                                        standardEngineId = engine.id
                                         SearchWidgetProvider.updateAllWidgets(this)
                                         Toast.makeText(this, "Standard search engine set to ${engine.displayName}", Toast.LENGTH_SHORT).show()
                                     }
                                     SearchEnginePickerTarget.PRIVATE -> {
                                         preferences.privateSearchEngine = engine
-                                        privateEngineId = preferences.privateSearchEngine.id
+                                        privateEngineId = engine.id
                                         Toast.makeText(this, "Private search engine set to ${engine.displayName}", Toast.LENGTH_SHORT).show()
                                     }
                                 }

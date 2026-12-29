@@ -209,7 +209,7 @@ class BrowserPreferences private constructor(private val context: Context) {
     var privateSearchEngine: SearchEngine
         get() {
             val id = prefs.getString(KEY_PRIVATE_SEARCH_ENGINE, null)
-            if (id.isNullOrBlank()) return searchEngine
+            if (id.isNullOrBlank()) return SearchEngine.BRAVE
             return SearchEngine.fromId(id, getCustomSearchEngines())
         }
         set(value) {

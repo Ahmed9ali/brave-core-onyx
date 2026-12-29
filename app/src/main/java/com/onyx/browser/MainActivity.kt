@@ -85,6 +85,7 @@ import com.onyx.browser.ui.home.EditShortcutDialog
 import com.onyx.browser.ui.home.ManageShortcutsBottomSheet
 import com.onyx.browser.ui.home.ShortcutsAdapter
 import com.onyx.browser.ui.menu.MenuBottomSheet
+import com.onyx.browser.ui.menu.PageInfoBottomSheet
 import com.onyx.browser.ui.menu.ContextMenuBottomSheet
 import com.onyx.browser.ui.menu.LanguageSelectionDialog
 import com.onyx.browser.ui.tabs.TabSwitcherBottomSheet
@@ -1110,9 +1111,18 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
             }
         }
 
-        // SSL Lock Icon: opens per-site adblock controls (Brave Shields panel)
+        // Site controls icon: opens Brave-style Page info sheet
         binding.ivSslLock.setOnClickListener {
-            showSiteShieldDialog()
+            val activeTab = tabManager.activeTab.value
+            val pageUrl = getActivePageUrl().ifBlank { activeTab?.url.orEmpty() }
+            if (pageUrl.isNotBlank()) {
+                val activeWv = tabManager.getActiveWebView()
+                PageInfoBottomSheet.newInstance(
+                    currentUrl = pageUrl,
+                    sslCertificate = activeWv?.certificate,
+                    isIncognito = activeTab?.isIncognito == true
+                ).show(supportFragmentManager, PageInfoBottomSheet.TAG)
+            }
         }
 
         binding.btnBraveShield.setOnClickListener {
@@ -2406,10 +2416,15 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         val count = totalTabs.coerceAtLeast(1)
         val label = if (count > 99) "99+" else count.toString()
         binding.tvTabCount.text = label
+        val singleTab = count == 1
+        binding.ivBottomTabsIcon.setImageResource(
+            if (singleTab) R.drawable.ic_bottom_tabs_one else R.drawable.ic_bottom_tabs
+        )
+        binding.tvBottomTabCount.visibility = if (singleTab) View.GONE else View.VISIBLE
         binding.tvBottomTabCount.text = label
         binding.tvBottomTabCount.setTextSize(
             TypedValue.COMPLEX_UNIT_SP,
-            if (count > 99) 8f else 12f
+            if (count > 99) 8f else 11f
         )
     }
 

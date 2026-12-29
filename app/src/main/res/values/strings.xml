@@ -317,6 +317,14 @@
     <!-- Incognito Mode Indicator -->
     <string name="incognito_mode">Incognito</string>
     <string name="incognito_privacy_desc">Pages you view in incognito tabs won\'t be saved in your browsing history or cookies.</string>
+    <string name="incognito_title">You’ve gone Incognito</string>
+    <string name="incognito_description">Others who use this device won’t see your activity, so you can browse more privately. This won’t change how data is collected by websites you visit and the services they use. Downloads, bookmarks and reading list items will be saved.</string>
+    <string name="incognito_wont_save">Manta won’t save:\n•  Your browsing history\n•  Cookies and site data\n•  Information entered in forms</string>
+    <string name="incognito_visible_to">Your activity might still be visible to:\n•  Websites you visit\n•  Your employer or school\n•  Your internet service provider</string>
+    <string name="incognito_learn_more">Learn more</string>
+    <string name="incognito_learn_more_desc">Learn more about Incognito</string>
+    <string name="incognito_third_party_title">Third-party cookies are blocked</string>
+    <string name="incognito_third_party_desc">When you’re in Incognito mode, sites can’t use third-party cookies. If a site that relies on these cookies isn’t working, you can try giving that site temporary access to third-party cookies.</string>
     <string name="search_privately">Search or type URL</string>
 
     <!-- Adjust Quick Actions -->

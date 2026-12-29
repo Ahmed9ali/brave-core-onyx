@@ -1,8 +1,10 @@
 package com.onyx.browser.download
 
+import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
 import android.os.Build
+import android.os.Environment
 import android.provider.MediaStore
 import android.webkit.MimeTypeMap
 import java.io.File
@@ -165,12 +167,15 @@ object FileUtils {
      */
     fun resolveExistingPath(filePath: String?, context: Context? = null): String? {
         if (filePath.isNullOrBlank()) return null
+        val resolver = context?.contentResolver
+
         if (filePath.startsWith("content://", ignoreCase = true)) {
             val uri = Uri.parse(filePath)
-            val accessible = try {
-                context?.contentResolver?.openFileDescriptor(uri, "r")?.use { true } ?: false
-            } catch (_: Exception) { false }
-            return if (accessible) filePath else null
+            if (canOpenUri(resolver, uri)) return filePath
+            // A provider can reject direct descriptor opening while the row still exists.
+            // Keep the URI instead of falsely flagging the download as deleted.
+            if (resolver != null && contentUriExists(resolver, uri)) return filePath
+            return null
         }
 
         val cleanPath = if (filePath.startsWith("file://", ignoreCase = true)) {
@@ -179,42 +184,121 @@ object FileUtils {
             filePath
         }
 
-        // 1. Exact match on disk
-        val directFile = File(cleanPath)
-        if (directFile.exists()) return directFile.absolutePath
+        val candidates = buildList {
+            add(cleanPath)
+            add("$cleanPath.txt")
+            if (cleanPath.endsWith(".txt", ignoreCase = true)) {
+                add(cleanPath.substringBeforeLast(".txt"))
+            }
+        }.distinct()
 
-        // 2. Fallback check for .txt extension appended by MediaStore (e.g. README.md -> README.md.txt)
-        val txtAppended = File("$cleanPath.txt")
-        if (txtAppended.exists()) return txtAppended.absolutePath
-
-        // 3. Fallback check if cleanPath ended in .txt but on disk it has no .txt
-        if (cleanPath.endsWith(".txt", ignoreCase = true)) {
-            val withoutTxt = File(cleanPath.substringBeforeLast(".txt"))
-            if (withoutTxt.exists()) return withoutTxt.absolutePath
+        // 1. Direct paths on disk
+        for (candidate in candidates) {
+            val file = File(candidate)
+            if (file.exists()) return file.absolutePath
         }
 
-        // 4. MediaStore check for Scoped Storage (Android 10+)
+        // 2. MediaStore lookup for scoped storage (Android 10+). Raw paths to Downloads
+        // can be hidden from File.exists() even when the app owns the file.
         if (context != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            findInMediaStore(context, candidates)?.let { return it }
+        }
+
+        return null
+    }
+
+    private fun canOpenUri(resolver: android.content.ContentResolver?, uri: Uri): Boolean {
+        if (resolver == null) return false
+        return try {
+            resolver.openFileDescriptor(uri, "r")?.use { true } ?: false
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun contentUriExists(resolver: android.content.ContentResolver, uri: Uri): Boolean {
+        return try {
+            resolver.query(
+                uri,
+                arrayOf(MediaStore.MediaColumns._ID),
+                null,
+                null,
+                null
+            )?.use { cursor -> cursor.moveToFirst() } ?: false
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun findInMediaStore(context: Context, candidates: List<String>): String? {
+        val resolver = context.contentResolver
+
+        // Prefer the Downloads collection by DISPLAY_NAME. DATA-only queries miss
+        // app-owned files on newer Android releases and can return paths that
+        // File.exists() cannot stat without broad storage permission.
+        for (candidate in candidates) {
+            val displayName = File(candidate).name
+            if (displayName.isBlank()) continue
             try {
-                val candidates = mutableListOf(cleanPath, "$cleanPath.txt")
-                if (cleanPath.endsWith(".txt", ignoreCase = true)) {
-                    candidates.add(cleanPath.substringBeforeLast(".txt"))
+                val collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+                val projection = arrayOf(
+                    MediaStore.MediaColumns._ID,
+                    MediaStore.MediaColumns.DISPLAY_NAME,
+                    MediaStore.MediaColumns.RELATIVE_PATH
+                )
+                resolver.query(
+                    collection,
+                    projection,
+                    "${MediaStore.MediaColumns.DISPLAY_NAME} = ?",
+                    arrayOf(displayName),
+                    null
+                )?.use { cursor ->
+                    val idIdx = cursor.getColumnIndex(MediaStore.MediaColumns._ID)
+                    val relativeIdx = cursor.getColumnIndex(MediaStore.MediaColumns.RELATIVE_PATH)
+                    if (idIdx == -1) return@use
+                    var fallbackUri: String? = null
+                    while (cursor.moveToNext()) {
+                        val id = cursor.getLong(idIdx)
+                        val uri = ContentUris.withAppendedId(collection, id)
+                        val relativePath = if (relativeIdx != -1) cursor.getString(relativeIdx).orEmpty() else ""
+                        val inDownloads = relativePath.isBlank() ||
+                            relativePath.contains(Environment.DIRECTORY_DOWNLOADS, ignoreCase = true)
+                        val accessible = canOpenUri(resolver, uri)
+                        if (inDownloads && accessible) return uri.toString()
+                        if (accessible && fallbackUri == null) fallbackUri = uri.toString()
+                        if (inDownloads && fallbackUri == null) fallbackUri = uri.toString()
+                    }
+                    if (fallbackUri != null) return fallbackUri
                 }
-                for (candidate in candidates) {
-                    val projection = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DATA)
-                    val selection = "${MediaStore.MediaColumns.DATA} = ?"
-                    val selectionArgs = arrayOf(candidate)
-                    val queryUri = MediaStore.Files.getContentUri("external")
-                    context.contentResolver.query(queryUri, projection, selection, selectionArgs, null)?.use { cursor ->
-                        if (cursor.moveToFirst()) {
-                            val dataIdx = cursor.getColumnIndex(MediaStore.MediaColumns.DATA)
-                            if (dataIdx != -1) {
-                                val realData = cursor.getString(dataIdx)
-                                if (!realData.isNullOrBlank() && File(realData).exists()) {
-                                    return realData
-                                }
-                            }
-                            return candidate
+            } catch (_: Exception) {}
+        }
+
+        // Fallback for providers where the DATA column still resolves the row.
+        for (candidate in candidates) {
+            try {
+                val queryUri = MediaStore.Files.getContentUri("external")
+                val projection = arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DATA)
+                resolver.query(
+                    queryUri,
+                    projection,
+                    "${MediaStore.MediaColumns.DATA} = ?",
+                    arrayOf(candidate),
+                    null
+                )?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        val idIdx = cursor.getColumnIndex(MediaStore.MediaColumns._ID)
+                        val dataIdx = cursor.getColumnIndex(MediaStore.MediaColumns.DATA)
+                        val realData = if (dataIdx != -1) cursor.getString(dataIdx) else null
+                        if (!realData.isNullOrBlank() && File(realData).exists()) return realData
+                        if (idIdx != -1) {
+                            val id = cursor.getLong(idIdx)
+                            val downloadsUri = ContentUris.withAppendedId(
+                                MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                                id
+                            )
+                            if (canOpenUri(resolver, downloadsUri)) return downloadsUri.toString()
+                            val filesUri = ContentUris.withAppendedId(queryUri, id)
+                            if (canOpenUri(resolver, filesUri)) return filesUri.toString()
                         }
                     }
                 }

@@ -65,6 +65,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -343,10 +344,12 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
+                    val rowCount = 8
                     ClearDataRow(
                         containerColor = cardBg,
+                        shape = clearDataRowShape(0, rowCount),
                         icon = R.drawable.ic_history,
                         title = stringResource(R.string.clear_data_history),
                         subtitle = historySubtitle,
@@ -355,6 +358,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                     )
                     ClearDataRow(
                         containerColor = cardBg,
+                        shape = clearDataRowShape(1, rowCount),
                         iconVector = Icons.Default.Cookie,
                         title = stringResource(R.string.clear_data_cookies),
                         subtitle = cookiesSubtitle,
@@ -363,6 +367,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                     )
                     ClearDataRow(
                         containerColor = cardBg,
+                        shape = clearDataRowShape(2, rowCount),
                         iconVector = Icons.Default.Image,
                         title = stringResource(R.string.clear_data_cache),
                         subtitle = cacheSubtitle,
@@ -371,6 +376,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                     )
                     ClearDataRow(
                         containerColor = cardBg,
+                        shape = clearDataRowShape(3, rowCount),
                         iconVector = Icons.Default.Tab,
                         title = stringResource(R.string.clear_data_tabs_title),
                         subtitle = tabsSubtitle,
@@ -379,6 +385,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                     )
                     ClearDataRow(
                         containerColor = cardBg,
+                        shape = clearDataRowShape(4, rowCount),
                         iconVector = Icons.Default.Key,
                         title = stringResource(R.string.clear_data_passwords),
                         subtitle = stringResource(R.string.clear_data_none),
@@ -387,6 +394,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                     )
                     ClearDataRow(
                         containerColor = cardBg,
+                        shape = clearDataRowShape(5, rowCount),
                         iconVector = Icons.Default.Edit,
                         title = stringResource(R.string.clear_data_autofill),
                         subtitle = stringResource(R.string.clear_data_none),
@@ -395,6 +403,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                     )
                     ClearDataRow(
                         containerColor = cardBg,
+                        shape = clearDataRowShape(6, rowCount),
                         iconVector = Icons.Default.Settings,
                         title = stringResource(R.string.clear_data_site_settings),
                         subtitle = siteSettingsSubtitle,
@@ -403,6 +412,7 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
                     )
                     ClearDataRow(
                         containerColor = cardBg,
+                        shape = clearDataRowShape(7, rowCount),
                         icon = R.drawable.brave_settings_leo,
                         title = stringResource(R.string.clear_data_automation),
                         subtitle = stringResource(R.string.clear_data_automation_desc),
@@ -496,8 +506,25 @@ private fun DeleteBrowsingDataScreen(darkTheme: Boolean, onBack: () -> Unit) {
 }
 
 @Composable
+private fun clearDataRowShape(index: Int, count: Int): Shape {
+    val outer = 24.dp
+    val inner = 4.dp
+    val topStart = if (index == 0) outer else inner
+    val topEnd = if (index == 0) outer else inner
+    val bottomStart = if (index == count - 1) outer else inner
+    val bottomEnd = if (index == count - 1) outer else inner
+    return RoundedCornerShape(
+        topStart = topStart,
+        topEnd = topEnd,
+        bottomStart = bottomStart,
+        bottomEnd = bottomEnd
+    )
+}
+
+@Composable
 private fun ClearDataRow(
     containerColor: Color,
+    shape: Shape,
     title: String,
     subtitle: String,
     checked: Boolean,
@@ -509,7 +536,7 @@ private fun ClearDataRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .clip(shape)
             .background(containerColor)
             .clickable { onCheckedChange(!checked) }
             .padding(start = 18.dp, top = 14.dp, end = 12.dp, bottom = 14.dp),
@@ -534,16 +561,16 @@ private fun ClearDataRow(
             Text(
                 text = title,
                 color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 18.sp,
-                lineHeight = 24.sp,
+                fontSize = 15.sp,
+                lineHeight = 20.sp,
                 fontWeight = FontWeight.Normal
             )
             if (subtitle.isNotBlank()) {
                 Text(
                     text = subtitle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 15.sp,
-                    lineHeight = 20.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 16.sp,
                     modifier = Modifier.padding(top = 2.dp)
                 )
             }

@@ -66,6 +66,9 @@ class HomeScreenController(
         setupPrivacyStats()
         setupHomeBottomBar()
         observeBookmarkState()
+        binding.homeLayout.tvIncognitoLearnMore.setOnClickListener {
+            onNavigateToUrl("https://support.brave.com/hc/en-us/articles/360018185612")
+        }
         applyNormalHomeChrome()
     }
 
@@ -155,7 +158,7 @@ class HomeScreenController(
 
         val btn = binding.btnBottomBookmarks
         if (effectiveBookmarked) {
-            btn.setImageResource(R.drawable.ic_bookmark_solid_24)
+            btn.setImageResource(R.drawable.ic_bottom_bookmark_checked)
             btn.contentDescription = activity.getString(R.string.bookmark_menu_remove)
             val accentTint = try {
                 Color.parseColor(currentAccent)
@@ -164,7 +167,7 @@ class HomeScreenController(
             }
             ImageViewCompat.setImageTintList(btn, ColorStateList.valueOf(accentTint))
         } else {
-            btn.setImageResource(R.drawable.ic_bookmark)
+            btn.setImageResource(R.drawable.ic_bottom_bookmark)
             btn.contentDescription = activity.getString(
                 if (isWebPage) R.string.bookmark_menu_add else R.string.bookmarks
             )
@@ -520,6 +523,7 @@ class HomeScreenController(
         val home = binding.homeLayout
         if (isIncognito) {
             home.statsCard.visibility = View.GONE
+            home.shortcutsCard.visibility = View.GONE
             home.incognitoHeader.visibility = View.VISIBLE
             home.attributionPill.visibility = View.GONE
             home.root.setBackgroundColor(ContextCompat.getColor(activity, R.color.primitive_private_window_10))
