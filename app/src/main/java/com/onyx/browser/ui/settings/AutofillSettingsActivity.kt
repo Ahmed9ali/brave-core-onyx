@@ -86,6 +86,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
@@ -151,6 +153,13 @@ private data class PaymentAppInfo(
     val packageName: String,
     val label: String
 )
+
+private fun groupedCardShape(index: Int, count: Int): Shape = when {
+    count <= 1 -> RoundedCornerShape(16.dp)
+    index == 0 -> RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
+    index == count - 1 -> RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
+    else -> RectangleShape
+}
 
 class AutofillSettingsActivity : ComponentActivity() {
 
@@ -510,7 +519,7 @@ private fun AutofillTopBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(58.dp),
+            .height(56.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(
@@ -568,16 +577,17 @@ private fun AutofillHomeScreen(
         onBack = onBack,
         onHelp = onHelp
     ) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(1.dp))
         Column(
             modifier = Modifier.padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             AutofillNavCard(
                 icon = Icons.Default.Key,
                 title = "Brave Password Manager",
                 subtitle = "Passwords",
                 palette = palette,
+                shape = groupedCardShape(0, 4),
                 onClick = onOpenPasswords
             )
             AutofillNavCard(
@@ -585,6 +595,7 @@ private fun AutofillHomeScreen(
                 title = "Payments",
                 subtitle = "Credit & debit cards · IBANs · Loyalty cards",
                 palette = palette,
+                shape = groupedCardShape(1, 4),
                 onClick = onOpenPayments
             )
             AutofillNavCard(
@@ -592,6 +603,7 @@ private fun AutofillHomeScreen(
                 title = "Contact info",
                 subtitle = "Addresses",
                 palette = palette,
+                shape = groupedCardShape(2, 4),
                 onClick = onOpenContact
             )
             AutofillNavCard(
@@ -599,6 +611,7 @@ private fun AutofillHomeScreen(
                 title = "Autofill services",
                 subtitle = "Change autofill provider and other settings",
                 palette = palette,
+                shape = groupedCardShape(3, 4),
                 onClick = onOpenAutofillServices
             )
         }
@@ -612,18 +625,19 @@ private fun AutofillNavCard(
     subtitle: String?,
     palette: AutofillPalette,
     onClick: (() -> Unit)?,
+    shape: Shape = RoundedCornerShape(16.dp),
     trailing: (@Composable () -> Unit)? = null
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = shape,
         color = palette.card
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-                .padding(horizontal = 20.dp, vertical = 20.dp),
+                .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
@@ -632,22 +646,21 @@ private fun AutofillNavCard(
                 tint = palette.text,
                 modifier = Modifier.size(24.dp)
             )
-            Spacer(Modifier.width(22.dp))
+            Spacer(Modifier.width(32.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     text = title,
                     color = palette.text,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp,
+                    fontSize = 16.sp,
+                    lineHeight = 22.sp,
                     fontWeight = FontWeight.Normal
                 )
                 if (!subtitle.isNullOrBlank()) {
                     Text(
                         text = subtitle,
                         color = palette.muted,
-                        fontSize = 15.sp,
-                        lineHeight = 20.sp,
-                        modifier = Modifier.padding(top = 3.dp)
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp
                     )
                 }
             }
@@ -664,32 +677,33 @@ private fun AutofillTextActionCard(
     title: String,
     subtitle: String?,
     palette: AutofillPalette,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    shape: Shape = RoundedCornerShape(16.dp)
 ) {
+    val verticalPadding = if (subtitle.isNullOrBlank()) 16.dp else 12.dp
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = shape,
         color = palette.card
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onClick)
-                .padding(horizontal = 18.dp, vertical = 16.dp)
+                .padding(horizontal = 16.dp, vertical = verticalPadding)
         ) {
             Text(
                 text = title,
                 color = palette.text,
-                fontSize = 18.sp,
-                lineHeight = 24.sp
+                fontSize = 16.sp,
+                lineHeight = 22.sp
             )
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
                     color = palette.muted,
-                    fontSize = 15.sp,
-                    lineHeight = 20.sp,
-                    modifier = Modifier.padding(top = 3.dp)
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp
                 )
             }
         }
@@ -702,34 +716,34 @@ private fun AutofillSwitchCard(
     subtitle: String?,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    palette: AutofillPalette
+    palette: AutofillPalette,
+    shape: Shape = RoundedCornerShape(16.dp)
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = shape,
         color = palette.card
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable { onCheckedChange(!checked) }
-                .padding(horizontal = 18.dp, vertical = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
                     text = title,
                     color = palette.text,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp
+                    fontSize = 16.sp,
+                    lineHeight = 22.sp
                 )
                 if (!subtitle.isNullOrBlank()) {
                     Text(
                         text = subtitle,
                         color = palette.muted,
-                        fontSize = 15.sp,
-                        lineHeight = 20.sp,
-                        modifier = Modifier.padding(top = 3.dp)
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp
                     )
                 }
             }
@@ -755,8 +769,8 @@ private fun SectionLabel(text: String, palette: AutofillPalette) {
     Text(
         text = text,
         color = palette.muted,
-        fontSize = 15.sp,
-        lineHeight = 20.sp,
+        fontSize = 14.sp,
+        lineHeight = 18.sp,
         modifier = Modifier.padding(start = 20.dp, top = 10.dp, bottom = 2.dp)
     )
 }
@@ -872,32 +886,35 @@ private fun PasswordManagerScreen(
             )
             Spacer(Modifier.height(8.dp))
         } else {
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(1.dp))
         }
 
         Column(
             modifier = Modifier.padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             AutofillSwitchCard(
                 title = "Save passwords",
                 subtitle = if (savePasswords) "On" else "Off",
                 checked = savePasswords,
                 onCheckedChange = onSavePasswordsChange,
-                palette = palette
+                palette = palette,
+                shape = groupedCardShape(0, 4)
             )
             AutofillSwitchCard(
                 title = "Auto Sign-in",
                 subtitle = "Automatically sign in to websites using stored credentials. When the feature is off, you’ll be asked for verification every time before signing in to a website.",
                 checked = autoSignIn,
                 onCheckedChange = onAutoSignInChange,
-                palette = palette
+                palette = palette,
+                shape = groupedCardShape(1, 4)
             )
             AutofillActionCard(
                 icon = Icons.Default.FileDownload,
                 title = "Import passwords",
                 subtitle = "Select a .csv file that contains your passwords to import them to Brave's password manager.",
                 palette = palette,
+                shape = groupedCardShape(2, 4),
                 onClick = {
                     importLauncher.launch(
                         arrayOf("text/csv", "text/comma-separated-values", "text/plain", "*/*")
@@ -909,6 +926,7 @@ private fun PasswordManagerScreen(
                 title = "Export passwords…",
                 subtitle = "Export passwords stored with Brave",
                 palette = palette,
+                shape = groupedCardShape(3, 4),
                 onClick = { exportLauncher.launch("brave_passwords.csv") }
             )
         }
@@ -918,7 +936,7 @@ private fun PasswordManagerScreen(
 
         Column(
             modifier = Modifier.padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             if (filtered.isEmpty()) {
                 Surface(
@@ -929,16 +947,18 @@ private fun PasswordManagerScreen(
                     Text(
                         text = if (query.isNotBlank()) "No passwords found" else "No saved passwords yet",
                         color = palette.muted,
-                        fontSize = 16.sp,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 22.dp)
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
                     )
                 }
             } else {
-                filtered.forEach { password ->
+                filtered.forEachIndexed { index, password ->
                     SavedPasswordRow(
                         password = password,
                         palette = palette,
-                        onClick = { onOpenPassword(password) }
+                        onClick = { onOpenPassword(password) },
+                        shape = groupedCardShape(index, filtered.size)
                     )
                 }
             }
@@ -955,18 +975,19 @@ private fun AutofillActionCard(
     title: String,
     subtitle: String?,
     palette: AutofillPalette,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    shape: Shape = RoundedCornerShape(16.dp)
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = shape,
         color = palette.card
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onClick)
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
@@ -975,21 +996,20 @@ private fun AutofillActionCard(
                 tint = palette.text,
                 modifier = Modifier.size(24.dp)
             )
-            Spacer(Modifier.width(22.dp))
+            Spacer(Modifier.width(32.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     text = title,
                     color = palette.text,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp
+                    fontSize = 16.sp,
+                    lineHeight = 22.sp
                 )
                 if (!subtitle.isNullOrBlank()) {
                     Text(
                         text = subtitle,
                         color = palette.muted,
-                        fontSize = 15.sp,
-                        lineHeight = 20.sp,
-                        modifier = Modifier.padding(top = 3.dp)
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp
                     )
                 }
             }
@@ -1026,7 +1046,7 @@ private fun AutofillSearchField(
                 value = query,
                 onValueChange = onQueryChange,
                 singleLine = true,
-                textStyle = TextStyle(fontSize = 18.sp, color = palette.text),
+                textStyle = TextStyle(fontSize = 16.sp, color = palette.text),
                 cursorBrush = SolidColor(palette.accent),
                 modifier = Modifier.weight(1f),
                 decorationBox = { inner ->
@@ -1035,7 +1055,7 @@ private fun AutofillSearchField(
                             Text(
                                 text = placeholder,
                                 color = palette.muted,
-                                fontSize = 18.sp
+                                fontSize = 16.sp
                             )
                         }
                         inner()
@@ -1050,19 +1070,20 @@ private fun AutofillSearchField(
 private fun SavedPasswordRow(
     password: SavedPassword,
     palette: AutofillPalette,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    shape: Shape = RoundedCornerShape(16.dp)
 ) {
     val initial = password.site.firstOrNull()?.uppercase() ?: "•"
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = shape,
         color = palette.card
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onClick)
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
@@ -1079,13 +1100,13 @@ private fun SavedPasswordRow(
                     fontWeight = FontWeight.SemiBold
                 )
             }
-            Spacer(Modifier.width(22.dp))
+            Spacer(Modifier.width(32.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     text = password.site,
                     color = palette.text,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp,
+                    fontSize = 16.sp,
+                    lineHeight = 22.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -1093,11 +1114,10 @@ private fun SavedPasswordRow(
                     Text(
                         text = password.username,
                         color = palette.muted,
-                        fontSize = 15.sp,
-                        lineHeight = 20.sp,
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(top = 2.dp)
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
@@ -1176,8 +1196,8 @@ private fun PasswordDetailScreen(
             Text(
                 text = password.site,
                 color = palette.text,
-                fontSize = 20.sp,
-                lineHeight = 26.sp,
+                fontSize = 18.sp,
+                lineHeight = 22.sp,
                 modifier = Modifier.padding(top = 8.dp, bottom = 18.dp)
             )
 
@@ -1245,8 +1265,8 @@ private fun PasswordDetailScreen(
             Text(
                 text = "Make sure the password you are saving matches your password for ${password.site}",
                 color = palette.muted,
-                fontSize = 15.sp,
-                lineHeight = 20.sp
+                fontSize = 14.sp,
+                lineHeight = 18.sp
             )
             Spacer(Modifier.height(20.dp))
             Row(
@@ -1258,7 +1278,7 @@ private fun PasswordDetailScreen(
                     Text(
                         text = "Cancel",
                         color = palette.accent,
-                        fontSize = 18.sp
+                        fontSize = 14.sp
                     )
                 }
                 Spacer(Modifier.width(8.dp))
@@ -1269,9 +1289,9 @@ private fun PasswordDetailScreen(
                         containerColor = palette.accent,
                         contentColor = palette.onAccent
                     ),
-                    contentPadding = PaddingValues(horizontal = 28.dp, vertical = 14.dp)
+                    contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp)
                 ) {
-                    Text("Done", fontSize = 18.sp)
+                    Text("Done", fontSize = 14.sp)
                 }
             }
         }
@@ -1299,7 +1319,7 @@ private fun UnderlinedField(
             onValueChange = onValueChange,
             singleLine = true,
             textStyle = TextStyle(
-                fontSize = 20.sp,
+                fontSize = 18.sp,
                 color = palette.text
             ),
             cursorBrush = SolidColor(palette.accent),
@@ -1372,44 +1392,48 @@ private fun PaymentsScreen(
         onBack = onBack,
         onHelp = onHelp
     ) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(1.dp))
         Column(
             modifier = Modifier.padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             AutofillSwitchCard(
                 title = "Save and fill payment methods",
                 subtitle = "Fills in payment forms with your saved payment methods",
                 checked = saveAndFillPayments,
                 onCheckedChange = onSaveAndFillPaymentsChange,
-                palette = palette
+                palette = palette,
+                shape = groupedCardShape(0, 6)
             )
             AutofillSwitchCard(
                 title = "Verify it's you to autofill payment methods",
                 subtitle = "For added protection, always use your fingerprint, face, or other screen lock when you pay using autofill",
                 checked = verifyPaymentAutofill,
                 onCheckedChange = onVerifyPaymentAutofillChange,
-                palette = palette
+                palette = palette,
+                shape = groupedCardShape(1, 6)
             )
             AutofillSwitchCard(
                 title = "Save security codes",
                 subtitle = "Check out faster when your CVCs are saved",
                 checked = saveSecurityCodes,
                 onCheckedChange = onSaveSecurityCodesChange,
-                palette = palette
+                palette = palette,
+                shape = groupedCardShape(2, 6)
             )
             AutofillTextActionCard(
                 title = "Card benefits",
                 subtitle = "Choose whether you see your card benefits at checkout (bank terms apply)",
                 palette = palette,
+                shape = groupedCardShape(3, 6),
                 onClick = onOpenCardBenefits
             )
             Surface(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = groupedCardShape(4, 6),
                 color = palette.card
             ) {
-                Column(Modifier.padding(18.dp)) {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 20.dp)) {
                     if (cards.isNotEmpty()) {
                         cards.forEach { card ->
                             SavedCardRow(
@@ -1425,21 +1449,21 @@ private fun PaymentsScreen(
                         shape = RoundedCornerShape(14.dp),
                         color = palette.mutedCard
                     ) {
-                        Column(Modifier.padding(24.dp)) {
+                        Column(Modifier.padding(16.dp)) {
                             Text(
                                 text = "Check out faster with autofill",
                                 color = palette.text,
-                                fontSize = 19.sp,
-                                lineHeight = 25.sp
+                                fontSize = 18.sp,
+                                lineHeight = 24.sp
                             )
-                            Spacer(Modifier.height(12.dp))
+                            Spacer(Modifier.height(8.dp))
                             Text(
                                 text = "Save a payment method in your Brave sync chain to autofill it for purchases made in Brave",
                                 color = palette.muted,
-                                fontSize = 16.sp,
-                                lineHeight = 22.sp
+                                fontSize = 14.sp,
+                                lineHeight = 20.sp
                             )
-                            Spacer(Modifier.height(22.dp))
+                            Spacer(Modifier.height(12.dp))
                             Button(
                                 onClick = onAddCard,
                                 modifier = Modifier.align(Alignment.End),
@@ -1448,9 +1472,9 @@ private fun PaymentsScreen(
                                     containerColor = palette.accent,
                                     contentColor = palette.onAccent
                                 ),
-                                contentPadding = PaddingValues(horizontal = 26.dp, vertical = 14.dp)
+                                contentPadding = PaddingValues(horizontal = 24.dp, vertical = 14.dp)
                             ) {
-                                Text("Add payment method", fontSize = 17.sp)
+                                Text("Add payment method", fontSize = 14.sp)
                             }
                         }
                     }
@@ -1460,6 +1484,7 @@ private fun PaymentsScreen(
                 title = "Payment apps",
                 subtitle = null,
                 palette = palette,
+                shape = groupedCardShape(5, 6),
                 onClick = onOpenPaymentApps
             )
         }
@@ -1489,7 +1514,7 @@ private fun SavedCardRow(
             Text(
                 text = cardTitle(card),
                 color = palette.text,
-                fontSize = 17.sp,
+                fontSize = 16.sp,
                 lineHeight = 22.sp
             )
             val subtitle = listOf(card.nickname, card.nameOnCard)
@@ -1501,8 +1526,7 @@ private fun SavedCardRow(
                     text = subtitle,
                     color = palette.muted,
                     fontSize = 14.sp,
-                    lineHeight = 19.sp,
-                    modifier = Modifier.padding(top = 2.dp)
+                    lineHeight = 18.sp
                 )
             }
         }
@@ -1674,7 +1698,7 @@ private fun AddCardScreen(
                     Text(
                         text = "Cancel",
                         color = palette.accent,
-                        fontSize = 17.sp
+                        fontSize = 14.sp
                     )
                 }
                 Spacer(Modifier.width(8.dp))
@@ -1699,9 +1723,9 @@ private fun AddCardScreen(
                         containerColor = palette.accent,
                         contentColor = palette.onAccent
                     ),
-                    contentPadding = PaddingValues(horizontal = 26.dp, vertical = 14.dp)
+                    contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp)
                 ) {
-                    Text("Done", fontSize = 17.sp)
+                    Text("Done", fontSize = 14.sp)
                 }
             }
         }
@@ -1721,7 +1745,7 @@ private fun CardBenefitsScreen(
         onBack = onBack,
         onHelp = onHelp
     ) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(1.dp))
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1729,26 +1753,26 @@ private fun CardBenefitsScreen(
             shape = RoundedCornerShape(16.dp),
             color = palette.card
         ) {
-            Column(Modifier.padding(24.dp)) {
+            Column(Modifier.padding(16.dp)) {
                 Text(
                     text = "Card benefits",
                     color = palette.text,
-                    fontSize = 20.sp,
-                    lineHeight = 26.sp
+                    fontSize = 16.sp,
+                    lineHeight = 22.sp
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(
                     text = "Show available card benefits and rewards at checkout. Issuer terms apply.",
                     color = palette.muted,
-                    fontSize = 16.sp,
-                    lineHeight = 22.sp
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp
                 )
                 Spacer(Modifier.height(22.dp))
                 Text(
                     text = "Learn more about card benefits",
                     color = palette.accent,
-                    fontSize = 16.sp,
-                    lineHeight = 22.sp,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
                     modifier = Modifier.clickable {
                         Toast.makeText(
                             context,
@@ -1789,15 +1813,15 @@ private fun PaymentAppsScreen(
             }
         }
     ) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(1.dp))
         Column(
             modifier = Modifier.padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            apps.forEach { app ->
+            apps.forEachIndexed { index, app ->
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = groupedCardShape(index, apps.size),
                     color = palette.card
                 ) {
                     Row(
@@ -1816,7 +1840,7 @@ private fun PaymentAppsScreen(
                                     ).show()
                                 }
                             }
-                            .padding(horizontal = 20.dp, vertical = 16.dp),
+                            .padding(horizontal = 16.dp, vertical = 16.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         PaymentAppIcon(
@@ -1824,12 +1848,12 @@ private fun PaymentAppsScreen(
                             packageName = app.packageName,
                             palette = palette
                         )
-                        Spacer(Modifier.width(22.dp))
+                        Spacer(Modifier.width(28.dp))
                         Text(
                             text = app.label,
                             color = palette.text,
-                            fontSize = 18.sp,
-                            lineHeight = 24.sp
+                            fontSize = 16.sp,
+                            lineHeight = 22.sp
                         )
                     }
                 }
@@ -1843,8 +1867,9 @@ private fun PaymentAppsScreen(
                     Text(
                         text = "No supported payment apps found on this device",
                         color = palette.muted,
-                        fontSize = 16.sp,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 22.dp)
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
                     )
                 }
             }
@@ -1853,7 +1878,7 @@ private fun PaymentAppsScreen(
         Text(
             text = "On some websites, you can pay with above supported payment apps on your device.",
             color = palette.muted,
-            fontSize = 15.sp,
+            fontSize = 14.sp,
             lineHeight = 20.sp,
             modifier = Modifier.padding(horizontal = 20.dp)
         )
@@ -1917,19 +1942,21 @@ private fun ContactInfoScreen(
         onBack = onBack,
         onHelp = onHelp
     ) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(1.dp))
+        val itemCount = addresses.size + 2
         Column(
             modifier = Modifier.padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             AutofillSwitchCard(
                 title = "Save and fill addresses",
                 subtitle = "Includes information like phone numbers, email addresses, and shipping addresses",
                 checked = saveAndFillAddresses,
                 onCheckedChange = onSaveAndFillAddressesChange,
-                palette = palette
+                palette = palette,
+                shape = groupedCardShape(0, itemCount)
             )
-            addresses.forEach { address ->
+            addresses.forEachIndexed { index, address ->
                 AutofillNavCard(
                     icon = Icons.Default.LocationOn,
                     title = address.name.ifBlank { "Address" },
@@ -1942,6 +1969,7 @@ private fun ContactInfoScreen(
                         .filter { it.isNotBlank() }
                         .joinToString("\n"),
                     palette = palette,
+                    shape = groupedCardShape(index + 1, itemCount),
                     onClick = { onEditAddress(address) },
                     trailing = {
                         IconButton(
@@ -1963,6 +1991,7 @@ private fun ContactInfoScreen(
                 title = "Add address",
                 subtitle = null,
                 palette = palette,
+                shape = groupedCardShape(itemCount - 1, itemCount),
                 onClick = onAddAddress
             )
         }
@@ -2126,7 +2155,7 @@ private fun AddAddressScreen(
                     Text(
                         text = "Cancel",
                         color = palette.accent,
-                        fontSize = 17.sp
+                        fontSize = 14.sp
                     )
                 }
                 Spacer(Modifier.width(8.dp))
@@ -2155,9 +2184,9 @@ private fun AddAddressScreen(
                         containerColor = palette.accent,
                         contentColor = palette.onAccent
                     ),
-                    contentPadding = PaddingValues(horizontal = 26.dp, vertical = 14.dp)
+                    contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp)
                 ) {
-                    Text("Done", fontSize = 17.sp)
+                    Text("Done", fontSize = 14.sp)
                 }
             }
         }
@@ -2182,35 +2211,40 @@ private fun AutofillServicesScreen(
         onBack = onBack,
         onHelp = onHelp
     ) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(1.dp))
         Column(
-            modifier = Modifier.padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.padding(horizontal = 16.dp)
         ) {
-            AutofillRadioCard(
-                title = "Autofill with Brave",
-                subtitle = "Use info saved in your Brave sync chain to autofill passwords, passkeys, addresses, payment methods, and other info",
-                selected = autofillWithBrave,
-                palette = palette,
-                onClick = onSelectBrave
-            )
-            AutofillRadioCard(
-                title = "Autofill using another service",
-                subtitle = "To use another autofill service in Brave, choose your autofill provider in Android settings",
-                selected = !autofillWithBrave,
-                palette = palette,
-                onClick = onSelectOther
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                AutofillRadioCard(
+                    title = "Autofill with Brave",
+                    subtitle = "Use info saved in your Brave sync chain to autofill passwords, passkeys, addresses, payment methods, and other info",
+                    selected = autofillWithBrave,
+                    palette = palette,
+                    shape = groupedCardShape(0, 2),
+                    onClick = onSelectBrave
+                )
+                AutofillRadioCard(
+                    title = "Autofill using another service",
+                    subtitle = "To use another autofill service in Brave, choose your autofill provider in Android settings",
+                    selected = !autofillWithBrave,
+                    palette = palette,
+                    shape = groupedCardShape(1, 2),
+                    onClick = onSelectOther
+                )
+            }
+            Spacer(Modifier.height(12.dp))
             Text(
                 text = "Autofill services are also managed in Android Settings.",
                 color = palette.muted,
-                fontSize = 15.sp,
-                lineHeight = 20.sp,
+                fontSize = 14.sp,
+                lineHeight = 18.sp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onOpenSystemSettings)
-                    .padding(horizontal = 4.dp, vertical = 10.dp)
+                    .padding(vertical = 8.dp)
             )
+            Spacer(Modifier.height(12.dp))
             AutofillSwitchCard(
                 title = "Autofill in private tabs",
                 subtitle = "Saved information can be auto-filled in private tabs",
@@ -2228,18 +2262,19 @@ private fun AutofillRadioCard(
     subtitle: String,
     selected: Boolean,
     palette: AutofillPalette,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    shape: Shape = RoundedCornerShape(16.dp)
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = shape,
         color = palette.card
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onClick)
-                .padding(horizontal = 12.dp, vertical = 14.dp),
+                .padding(horizontal = 8.dp, vertical = 10.dp),
             verticalAlignment = Alignment.Top
         ) {
             RadioButton(
@@ -2250,21 +2285,19 @@ private fun AutofillRadioCard(
                     unselectedColor = palette.muted
                 )
             )
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(8.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     text = title,
                     color = palette.text,
-                    fontSize = 18.sp,
-                    lineHeight = 24.sp,
-                    modifier = Modifier.padding(top = 6.dp)
+                    fontSize = 16.sp,
+                    lineHeight = 22.sp
                 )
                 Text(
                     text = subtitle,
                     color = palette.muted,
-                    fontSize = 15.sp,
-                    lineHeight = 20.sp,
-                    modifier = Modifier.padding(top = 3.dp, bottom = 6.dp)
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp
                 )
             }
         }
