@@ -40,6 +40,9 @@ class ToolbarLayoutController(
     ) {
         lastAddressBarAtBottom = isBottom
 
+        val density = activity.resources.displayMetrics.density
+        val noticeMarginPx = (6 * density).toInt()
+        val noticeHorizontalMarginPx = (12 * density).toInt()
         val constraintSet = ConstraintSet()
         constraintSet.clone(binding.mainRoot)
 
@@ -73,6 +76,13 @@ class ToolbarLayoutController(
             // Anchor findInPageBar to tvNetworkStatus.bottom
             constraintSet.clear(R.id.findInPageBar, ConstraintSet.BOTTOM)
             constraintSet.connect(R.id.findInPageBar, ConstraintSet.TOP, R.id.tvNetworkStatus, ConstraintSet.BOTTOM, 0)
+
+            constraintSet.clear(R.id.downloadNoticeCard, ConstraintSet.TOP)
+            constraintSet.connect(R.id.downloadNoticeCard, ConstraintSet.BOTTOM, R.id.topBar, ConstraintSet.TOP, 0)
+            constraintSet.connect(R.id.downloadNoticeCard, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, noticeHorizontalMarginPx)
+            constraintSet.connect(R.id.downloadNoticeCard, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END, noticeHorizontalMarginPx)
+            constraintSet.setMargin(R.id.downloadNoticeCard, ConstraintSet.TOP, 0)
+            constraintSet.setMargin(R.id.downloadNoticeCard, ConstraintSet.BOTTOM, noticeMarginPx)
         } else {
             // Anchor topBar to bottom of tvNetworkStatus
             constraintSet.clear(R.id.topBar, ConstraintSet.BOTTOM)
@@ -103,6 +113,13 @@ class ToolbarLayoutController(
             // Anchor findInPageBar to topBarDivider.bottom
             constraintSet.clear(R.id.findInPageBar, ConstraintSet.BOTTOM)
             constraintSet.connect(R.id.findInPageBar, ConstraintSet.TOP, R.id.topBarDivider, ConstraintSet.BOTTOM, 0)
+
+            constraintSet.clear(R.id.downloadNoticeCard, ConstraintSet.BOTTOM)
+            constraintSet.connect(R.id.downloadNoticeCard, ConstraintSet.TOP, R.id.topBarDivider, ConstraintSet.BOTTOM, 0)
+            constraintSet.connect(R.id.downloadNoticeCard, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, noticeHorizontalMarginPx)
+            constraintSet.connect(R.id.downloadNoticeCard, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END, noticeHorizontalMarginPx)
+            constraintSet.setMargin(R.id.downloadNoticeCard, ConstraintSet.BOTTOM, 0)
+            constraintSet.setMargin(R.id.downloadNoticeCard, ConstraintSet.TOP, noticeMarginPx)
         }
 
         constraintSet.applyTo(binding.mainRoot)
@@ -115,7 +132,6 @@ class ToolbarLayoutController(
             binding.topBar.layoutParams = lp
         }
 
-        val density = activity.resources.displayMetrics.density
         val baseBottomPaddingPx = (8 * density).toInt()
         val topPaddingPx = (8 * density).toInt()
 
@@ -191,6 +207,8 @@ class ToolbarLayoutController(
         if (hasCustomVideoView) return
 
         isToolbarHidden = true
+        binding.downloadNoticeCard.animate().cancel()
+        binding.downloadNoticeCard.visibility = View.GONE
         if (binding.topBar.height > 0) {
             lastKnownTopBarHeight = binding.topBar.height
         }

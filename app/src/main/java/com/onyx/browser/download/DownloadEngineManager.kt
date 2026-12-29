@@ -22,6 +22,7 @@ import java.util.concurrent.ConcurrentHashMap
 object DownloadEngineManager {
 
     interface DownloadEventListener {
+        fun onStarted(task: DownloadTask?) {}
         fun onProgress(task: DownloadTask) {}
         fun onCompleted(task: DownloadTask) {}
         fun onFailed(task: DownloadTask, error: String) {}
@@ -36,6 +37,10 @@ object DownloadEngineManager {
 
     fun removeEventListener(listener: DownloadEventListener) {
         eventListeners.remove(listener)
+    }
+
+    fun notifyDownloadStarted(task: DownloadTask? = null) {
+        eventListeners.forEach { it.onStarted(task) }
     }
 
     private val managerScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -151,6 +156,8 @@ object DownloadEngineManager {
             startTaskExecution(task)
             Toast.makeText(app, "Download started: $cleanFileName", Toast.LENGTH_SHORT).show()
         }
+
+        notifyDownloadStarted(task)
 
         return assignedId
     }

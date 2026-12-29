@@ -89,7 +89,9 @@ import com.onyx.browser.ui.menu.PageInfoBottomSheet
 import com.onyx.browser.ui.menu.ContextMenuBottomSheet
 import com.onyx.browser.ui.menu.LanguageSelectionDialog
 import com.onyx.browser.ui.tabs.TabSwitcherBottomSheet
+import com.onyx.browser.download.DownloadEngineManager
 import com.onyx.browser.download.DownloadHandler
+import com.onyx.browser.download.DownloadTask
 import com.onyx.browser.web.bridge.FormPostRegistry
 import com.onyx.browser.web.LocalFileLoader
 import com.onyx.browser.web.BrowserWebChromeClient
@@ -194,6 +196,16 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         if (::binding.isInitialized && !binding.swipeRefreshLayout.isRefreshing && !ptrIsInTouchMove) updateSwipeRefreshOffset()
     }
     private val ptrTouchSlop: Int by lazy { android.view.ViewConfiguration.get(this).scaledTouchSlop }
+    private var downloadNoticeHideJob: Job? = null
+    private val downloadEventListener = object : DownloadEngineManager.DownloadEventListener {
+        override fun onStarted(task: DownloadTask?) {
+            runOnUiThread {
+                if (!isFinishing && !isDestroyed) {
+                    showDownloadNotice()
+                }
+            }
+        }
+    }
 
     private fun isInPipMode(): Boolean {
         return isCurrentlyInPip ||
@@ -641,6 +653,70 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         startActivity(Intent(this, DownloadsActivity::class.java))
     }
 
+    private fun showDownloadNotice() {
+        if (!::binding.isInitialized) return
+        if (binding.searchOverlay.visibility == View.VISIBLE) return
+        if (binding.fullscreenCustomViewContainer.visibility == View.VISIBLE) return
+        if (isInPipMode()) return
+        if (isToolbarHidden) showToolbar(animated = true)
+
+        val activeCount = DownloadEngineManager.snapshotsFlow.value.values.count {
+            it.status == DownloadTask.STATUS_RUNNING || it.status == DownloadTask.STATUS_PENDING
+        }.coerceAtLeast(1)
+        binding.tvDownloadNoticeTitle.text = resources.getQuantityString(
+            R.plurals.download_notice_downloading,
+            activeCount,
+            activeCount
+        )
+
+        val card = binding.downloadNoticeCard
+        val offset = 12 * resources.displayMetrics.density
+        card.animate().cancel()
+        card.visibility = View.VISIBLE
+        card.alpha = 0f
+        card.translationY = if (preferences.isAddressBarAtBottom) offset else -offset
+        card.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setDuration(180L)
+            .start()
+
+        downloadNoticeHideJob?.cancel()
+        downloadNoticeHideJob = lifecycleScope.launch {
+            delay(5000L)
+            downloadNoticeHideJob = null
+            hideDownloadNotice(animated = true)
+        }
+    }
+
+    private fun hideDownloadNotice(animated: Boolean = true) {
+        if (!::binding.isInitialized) return
+        downloadNoticeHideJob?.cancel()
+        downloadNoticeHideJob = null
+        val card = binding.downloadNoticeCard
+        if (card.visibility != View.VISIBLE) return
+        card.animate().cancel()
+        if (!animated) {
+            card.visibility = View.GONE
+            card.alpha = 1f
+            card.translationY = 0f
+            return
+        }
+        val offset = 12 * resources.displayMetrics.density
+        card.animate()
+            .alpha(0f)
+            .translationY(if (preferences.isAddressBarAtBottom) offset else -offset)
+            .setDuration(160L)
+            .withEndAction {
+                if (binding.downloadNoticeCard.alpha == 0f) {
+                    binding.downloadNoticeCard.visibility = View.GONE
+                    binding.downloadNoticeCard.alpha = 1f
+                    binding.downloadNoticeCard.translationY = 0f
+                }
+            }
+            .start()
+    }
+
     // QR Scanner Result Launcher
     private val qrScannerLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -713,6 +789,11 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.btnDownloadNoticeDetails.setOnClickListener {
+            hideDownloadNotice(animated = false)
+            openDownloads()
+        }
+        DownloadEngineManager.addEventListener(downloadEventListener)
         // needs the inflated layout (binding) and tabManager: built here, never earlier in onCreate
         tabSwipeController = TabSwipeController(
             bar = binding.topBarBox,
@@ -3614,6 +3695,8 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
 
     override fun onDestroy() {
         super.onDestroy()
+        DownloadEngineManager.removeEventListener(downloadEventListener)
+        downloadNoticeHideJob?.cancel()
         if (::fileChooserCoordinator.isInitialized) {
             fileChooserCoordinator.clearPendingCallbacks()
         }

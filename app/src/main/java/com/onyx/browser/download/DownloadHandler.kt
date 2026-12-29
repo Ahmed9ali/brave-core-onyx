@@ -22,6 +22,7 @@ import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.ui.downloads.DownloadPromptActivity
 import com.onyx.browser.ui.downloads.DownloadPromptBottomSheet
 import com.onyx.browser.ui.downloads.ExternalDownloaderHelper
+import com.onyx.browser.download.DownloadEngineManager
 import com.onyx.browser.download.FileUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -435,6 +436,8 @@ object DownloadHandler {
             return
         }
 
+        DownloadEngineManager.notifyDownloadStarted()
+
         coroutineScope.launch(Dispatchers.IO) {
             try {
                 val commaIndex = dataUri.indexOf(',')
@@ -720,6 +723,7 @@ object DownloadHandler {
         }
 
         val pageUrl = referer.ifBlank { webView.url ?: "" }
+        DownloadEngineManager.notifyDownloadStarted()
         val guessedFileName = guessResolvedFileName(blobUrl, contentDisposition, mimeType, pageUrl)
         val initialFileName = if (!suggestedFileName.isNullOrBlank()) {
             sanitizeFileName(suggestedFileName)
