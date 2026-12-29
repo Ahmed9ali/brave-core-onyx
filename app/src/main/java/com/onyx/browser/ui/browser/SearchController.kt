@@ -497,9 +497,10 @@ class SearchController(
             // 180ms debounce: highly responsive keystroke feel while preventing request storms
             delay(180)
             val isIncog = getActiveTabOrNull()?.isIncognito == true
+            val engine = if (isIncog) preferences.privateSearchEngine else preferences.searchEngine
             val suggestions = suggestionRepository.getSuggestions(
                 query = trimmed,
-                engine = preferences.searchEngine,
+                engine = engine,
                 isIncognito = isIncog,
                 includeBrowserSuggestions = preferences.isShowHistorySuggestions,
                 includeSearchSuggestions = preferences.isSearchSuggestionsEnabled

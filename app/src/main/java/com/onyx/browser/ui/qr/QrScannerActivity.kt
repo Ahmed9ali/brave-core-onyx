@@ -62,14 +62,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.common.InputImage
-import com.onyx.browser.ui.theme.OnyxPrimary
 import com.onyx.browser.ui.theme.OnyxTheme
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -264,12 +262,12 @@ fun QrScannerScreen(
                 onClick = onBackClick,
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.5f))
+                    .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.5f))
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = "Close",
-                    tint = Color.White
+                    tint = MaterialTheme.colorScheme.onSurface
                 )
             }
         }
@@ -293,7 +291,7 @@ fun QrScannerScreen(
             Box(
                 modifier = Modifier
                     .size(240.dp)
-                    .border(BorderStroke(2.dp, Color.White), RoundedCornerShape(16.dp))
+                    .border(BorderStroke(2.dp, MaterialTheme.colorScheme.onSurface), RoundedCornerShape(16.dp))
                     .padding(4.dp)
             ) {
                 // Laser scan line
@@ -302,7 +300,7 @@ fun QrScannerScreen(
                         .fillMaxWidth()
                         .height(2.dp)
                         .offset(y = laserOffset.dp)
-                        .background(OnyxPrimary)
+                        .background(MaterialTheme.colorScheme.primary)
                 )
             }
 
@@ -311,7 +309,7 @@ fun QrScannerScreen(
             Text(
                 text = "Point camera at a QR code",
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.White.copy(alpha = 0.8f)
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
             )
         }
 
@@ -326,8 +324,8 @@ fun QrScannerScreen(
         ) {
             FloatingActionButton(
                 onClick = onToggleTorch,
-                containerColor = if (isTorchOn) OnyxPrimary else Color.Black.copy(alpha = 0.6f),
-                contentColor = Color.White,
+                containerColor = if (isTorchOn) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.scrim.copy(alpha = 0.6f),
+                contentColor = MaterialTheme.colorScheme.onSurface,
                 shape = CircleShape
             ) {
                 Icon(
@@ -338,8 +336,8 @@ fun QrScannerScreen(
 
             FloatingActionButton(
                 onClick = onPickFromGallery,
-                containerColor = Color.Black.copy(alpha = 0.6f),
-                contentColor = Color.White,
+                containerColor = MaterialTheme.colorScheme.scrim.copy(alpha = 0.6f),
+                contentColor = MaterialTheme.colorScheme.onSurface,
                 shape = CircleShape
             ) {
                 Icon(

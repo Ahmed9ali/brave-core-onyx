@@ -456,6 +456,11 @@
             android:theme="@style/Theme.OnyxBrowser" />
 
         <activity
+            android:name=".ui.settings.DeleteBrowsingDataActivity"
+            android:exported="false"
+            android:theme="@style/Theme.OnyxBrowser" />
+
+        <activity
             android:name=".ui.bookmarks.BookmarksActivity"
             android:exported="false"
             android:theme="@style/Theme.OnyxBrowser" />

@@ -11,8 +11,12 @@ import android.webkit.MimeTypeMap
 import android.webkit.WebResourceResponse
 import android.widget.Toast
 import androidx.webkit.WebViewAssetLoader
+import com.onyx.browser.R
 import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.download.FileUtils
+import com.onyx.browser.ui.theme.AccentColorManager
+import com.onyx.browser.ui.theme.nalaColorInt
+import com.onyx.browser.ui.theme.nalaColorRgba
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -397,7 +401,7 @@ object LocalFileLoader {
                                 webView.stopLoading()
                                 webView.loadDataWithBaseURL(documentBaseUrl, previewHtml, "text/html", "UTF-8", rawUriOrPath)
                             } else {
-                                val formattedHtml = formatPlainTextAsHtml(fileName, textContent)
+                                val formattedHtml = formatPlainTextAsHtml(context, fileName, textContent)
                                 webView.stopLoading()
                                 webView.loadDataWithBaseURL(documentBaseUrl, formattedHtml, "text/html", "UTF-8", rawUriOrPath)
                             }
@@ -638,7 +642,13 @@ object LocalFileLoader {
 
         val rawStream = openInputStream(context, uri)
         if (rawStream == null) {
-            val accentHex = try { BrowserPreferences.getInstance(context).accentColorHex } catch (_: Exception) { "#FF5C38" }
+            val accentHex = try { BrowserPreferences.getInstance(context).accentColorHex } catch (_: Exception) { AccentColorManager.getDefaultAccentHex(context) }
+            val dark = isDarkTheme(context)
+            val backgroundHex = cssHex(context, R.color.schemes_background, dark)
+            val foregroundHex = cssHex(context, R.color.schemes_on_surface, dark)
+            val errorHex = cssHex(context, R.color.schemes_error, dark)
+            val mutedHex = cssHex(context, R.color.schemes_on_surface_variant, dark)
+            val codeBackgroundHex = cssHex(context, R.color.schemes_surface_container_high, dark)
             val errorHtml = """
                 <!DOCTYPE html>
                 <html>
@@ -646,10 +656,10 @@ object LocalFileLoader {
                   <meta name="viewport" content="width=device-width, initial-scale=1.0">
                   <title>File Not Found</title>
                   <style>
-                    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #202124; color: #E8EAED; padding: 24px; line-height: 1.6; }
-                    h2 { color: #F28B82; font-size: 20px; font-weight: 500; }
-                    p { font-size: 14px; color: #9AA0A6; }
-                    code { background: #303134; color: $accentHex; padding: 4px 8px; border-radius: 6px; word-break: break-all; font-size: 13px; }
+                    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: $backgroundHex; color: $foregroundHex; padding: 24px; line-height: 1.6; }
+                    h2 { color: $errorHex; font-size: 20px; font-weight: 500; }
+                    p { font-size: 14px; color: $mutedHex; }
+                    code { background: $codeBackgroundHex; color: $accentHex; padding: 4px 8px; border-radius: 6px; word-break: break-all; font-size: 13px; }
                   </style>
                 </head>
                 <body>
@@ -851,11 +861,37 @@ object LocalFileLoader {
         }
 
         return if (template == null) {
-            formatPlainTextAsHtml(fileName, rawMarkdown)
+            formatPlainTextAsHtml(context, fileName, rawMarkdown)
         } else {
             val base64Content = Base64.encodeToString(rawMarkdown.toByteArray(StandardCharsets.UTF_8), Base64.NO_WRAP)
+            val accentHex = try { BrowserPreferences.getInstance(context).accentColorHex } catch (_: Exception) { AccentColorManager.getDefaultAccentHex(context) }
             template.replace("{{MARKDOWN_B64}}", base64Content)
                 .replace("{{FILE_NAME}}", escapeHtml(fileName))
+                .replace("{{ACCENT}}", accentHex)
+                .replace("{{SUCCESS}}", accentHex)
+                .replace("{{LIGHT_BACKGROUND}}", cssHex(context, R.color.schemes_background, false))
+                .replace("{{LIGHT_SURFACE}}", cssHex(context, R.color.schemes_surface, false))
+                .replace("{{LIGHT_SURFACE_VARIANT}}", cssHex(context, R.color.schemes_surface_container_high, false))
+                .replace("{{LIGHT_OUTLINE}}", cssHex(context, R.color.schemes_outline_variant, false))
+                .replace("{{LIGHT_ON_SURFACE}}", cssHex(context, R.color.schemes_on_surface, false))
+                .replace("{{LIGHT_ON_SURFACE_VARIANT}}", cssHex(context, R.color.schemes_on_surface_variant, false))
+                .replace("{{LIGHT_PRIMARY}}", cssHex(context, R.color.schemes_primary, false))
+                .replace("{{LIGHT_PRIMARY_CONTAINER}}", cssHex(context, R.color.schemes_primary_container, false))
+                .replace("{{LIGHT_SURFACE_CONTAINER}}", cssHex(context, R.color.schemes_surface_container_high, false))
+                .replace("{{LIGHT_MARK_BG}}", cssHex(context, R.color.primitive_yellow_95, false))
+                .replace("{{DARK_BACKGROUND}}", cssHex(context, R.color.schemes_background, true))
+                .replace("{{DARK_SURFACE}}", cssHex(context, R.color.schemes_surface, true))
+                .replace("{{DARK_SURFACE_VARIANT}}", cssHex(context, R.color.schemes_surface_container_high, true))
+                .replace("{{DARK_OUTLINE}}", cssHex(context, R.color.schemes_outline_variant, true))
+                .replace("{{DARK_ON_SURFACE}}", cssHex(context, R.color.schemes_on_surface, true))
+                .replace("{{DARK_ON_SURFACE_VARIANT}}", cssHex(context, R.color.schemes_on_surface_variant, true))
+                .replace("{{DARK_PRIMARY}}", cssHex(context, R.color.schemes_primary, true))
+                .replace("{{DARK_PRIMARY_CONTAINER}}", cssHex(context, R.color.schemes_primary_container, true))
+                .replace("{{DARK_SURFACE_CONTAINER}}", cssHex(context, R.color.schemes_surface_container_high, true))
+                .replace("{{DARK_MARK_BG}}", cssHex(context, R.color.primitive_yellow_15, true))
+                .replace("{{LIGHT_SHADOW_08}}", nalaColorRgba(context, R.color.schemes_shadow, 0.08f, false))
+                .replace("{{DARK_SHADOW_30}}", nalaColorRgba(context, R.color.schemes_shadow, 0.30f, true))
+                .replace("{{SHADOW_15}}", nalaColorRgba(context, R.color.schemes_shadow, 0.15f, isDarkTheme(context)))
         }
     }
 
@@ -879,7 +915,11 @@ object LocalFileLoader {
     /**
      * Formats plain text inside a Google Dark / Light themed <pre> document.
      */
-    fun formatPlainTextAsHtml(fileName: String, content: String): String {
+    fun formatPlainTextAsHtml(context: Context, fileName: String, content: String): String {
+        val lightBackground = cssHex(context, R.color.schemes_background, false)
+        val lightForeground = cssHex(context, R.color.schemes_on_surface, false)
+        val darkBackground = cssHex(context, R.color.schemes_background, true)
+        val darkForeground = cssHex(context, R.color.schemes_on_surface, true)
         return """
             <!DOCTYPE html>
             <html>
@@ -894,13 +934,13 @@ object LocalFileLoader {
                   line-height: 1.5;
                   padding: 16px;
                   margin: 0;
-                  background: #202124;
-                  color: #E8EAED;
+                  background: $darkBackground;
+                  color: $darkForeground;
                   word-break: break-all;
                   white-space: pre-wrap;
                 }
                 @media (prefers-color-scheme: light) {
-                  body { background: #F7F7F8; color: #202124; }
+                  body { background: $lightBackground; color: $lightForeground; }
                 }
               </style>
             </head>
@@ -909,11 +949,38 @@ object LocalFileLoader {
         """.trimIndent()
     }
 
+    private fun isDarkTheme(context: Context): Boolean {
+        return try {
+            BrowserPreferences.getInstance(context).isDarkMode()
+        } catch (_: Exception) {
+            (context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES
+        }
+    }
+
+    private fun cssHex(context: Context, colorRes: Int, dark: Boolean): String {
+        return String.format(java.util.Locale.US, "#%06X", 0xFFFFFF and nalaColorInt(context, colorRes, dark))
+    }
+
     /**
      * Displays a clean, styled Material error card inside the WebView.
      */
     fun showErrorPage(webView: BrowserWebView, pathOrUrl: String, errorDescription: String) {
-        val accentHex = try { BrowserPreferences.getInstance(webView.context).accentColorHex } catch (_: Exception) { "#FF5C38" }
+        val ctx = webView.context
+        val accentHex = try { BrowserPreferences.getInstance(ctx).accentColorHex } catch (_: Exception) { AccentColorManager.getDefaultAccentHex(ctx) }
+        val lightBackground = cssHex(ctx, R.color.schemes_background, false)
+        val lightForeground = cssHex(ctx, R.color.schemes_on_surface, false)
+        val lightError = cssHex(ctx, R.color.schemes_error, false)
+        val lightMuted = cssHex(ctx, R.color.schemes_on_surface_variant, false)
+        val lightCodeBackground = cssHex(ctx, R.color.schemes_surface_container_high, false)
+        val lightCardBackground = cssHex(ctx, R.color.schemes_surface, false)
+        val lightCardBorder = cssHex(ctx, R.color.schemes_outline_variant, false)
+        val darkBackground = cssHex(ctx, R.color.schemes_background, true)
+        val darkForeground = cssHex(ctx, R.color.schemes_on_surface, true)
+        val darkError = cssHex(ctx, R.color.schemes_error, true)
+        val darkMuted = cssHex(ctx, R.color.schemes_on_surface_variant, true)
+        val darkCodeBackground = cssHex(ctx, R.color.schemes_surface_container_high, true)
+        val darkCardBackground = cssHex(ctx, R.color.schemes_surface, true)
+        val darkCardBorder = cssHex(ctx, R.color.schemes_outline_variant, true)
         val errorHtml = """
             <!DOCTYPE html>
             <html>
@@ -924,21 +991,23 @@ object LocalFileLoader {
                 :root { color-scheme: light dark; }
                 body {
                   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-                  background: #202124;
-                  color: #E8EAED;
+                  background: $darkBackground;
+                  color: $darkForeground;
                   padding: 24px;
                   line-height: 1.6;
                   margin: 0;
                 }
                 @media (prefers-color-scheme: light) {
-                  body { background: #F7F7F8; color: #202124; }
-                  code { background: #F1F3F4 !important; color: $accentHex !important; }
-                  .card { background: #F8F9FA !important; border-color: #DFE1E5 !important; }
+                  body { background: $lightBackground; color: $lightForeground; }
+                  code { background: $lightCodeBackground !important; color: $accentHex !important; }
+                  .card { background: $lightCardBackground !important; border-color: $lightCardBorder !important; }
+                  h2 { color: $lightError; }
+                  p { color: $lightMuted; }
                 }
-                h2 { color: #F28B82; font-size: 20px; font-weight: 600; margin-top: 0; }
-                p { font-size: 14px; margin: 8px 0; }
+                h2 { color: $darkError; font-size: 20px; font-weight: 600; margin-top: 0; }
+                p { font-size: 14px; margin: 8px 0; color: $darkMuted; }
                 code {
-                  background: #303134;
+                  background: $darkCodeBackground;
                   color: $accentHex;
                   padding: 6px 10px;
                   border-radius: 6px;
@@ -947,8 +1016,8 @@ object LocalFileLoader {
                   display: inline-block;
                 }
                 .card {
-                  background: #303134;
-                  border: 1px solid #3C4043;
+                  background: $darkCardBackground;
+                  border: 1px solid $darkCardBorder;
                   border-radius: 12px;
                   padding: 20px;
                   margin-top: 16px;

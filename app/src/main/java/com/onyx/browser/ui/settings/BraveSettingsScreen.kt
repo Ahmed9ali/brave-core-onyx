@@ -13,11 +13,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -45,22 +44,6 @@ private data class Palette(
     val text: Color,
     val icon: Color,
     val section: Color
-)
-
-private val LightPalette = Palette(
-    background = Color(0xFFFEE2D8),
-    card = Color(0xFFFFF8F6),
-    text = Color(0xFF271812),
-    icon = Color(0xFFA33E00),
-    section = Color(0xFF584239)
-)
-
-private val DarkPalette = Palette(
-    background = Color(0xFF362620),
-    card = Color(0xFF47352E),
-    text = Color(0xFFF9DDD2),
-    icon = Color(0xFFFFB596),
-    section = Color(0xFFDFC0B4)
 )
 
 private data class SettingsItem(
@@ -93,25 +76,15 @@ fun BraveSettingsScreen(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val palette = remember(darkTheme, context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val scheme = if (darkTheme) {
-                dynamicDarkColorScheme(context)
-            } else {
-                dynamicLightColorScheme(context)
-            }
-            Palette(
-                background = scheme.surfaceContainerHigh,
-                card = scheme.surfaceBright,
-                text = scheme.onSurface,
-                icon = scheme.primary,
-                section = scheme.onSurfaceVariant
-            )
-        } else if (darkTheme) {
-            DarkPalette
-        } else {
-            LightPalette
-        }
+    val scheme = MaterialTheme.colorScheme
+    val palette = remember(darkTheme, scheme) {
+        Palette(
+            background = scheme.surfaceContainerHigh,
+            card = scheme.surfaceBright,
+            text = scheme.onSurface,
+            icon = scheme.primary,
+            section = scheme.onSurfaceVariant
+        )
     }
     var query by rememberSaveable { mutableStateOf("") }
 
@@ -348,12 +321,12 @@ private fun SettingsRow(
         if (item.badge) {
             Text(
                 "Update",
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onPrimary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFFB542B))
+                    .background(MaterialTheme.colorScheme.primary)
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             )
         }

@@ -13,11 +13,14 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import com.onyx.browser.R
 import com.onyx.browser.data.local.AppDatabase
 import com.onyx.browser.data.model.HistoryItem
 import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.media.MediaPlaybackBridge
 import com.onyx.browser.nativebridge.AdBlockEngine
+import com.onyx.browser.ui.theme.AccentColorManager
+import com.onyx.browser.ui.theme.nalaColorInt
 import com.onyx.browser.web.adblock.AdBlockDocumentStart
 import com.onyx.browser.web.adblock.AdBlockDomainManager
 import com.onyx.browser.web.adblock.DsdHydrationFix
@@ -1860,10 +1863,9 @@ open class BrowserWebViewClient(
                     cachedErrorPageTemplate = template
                 }
                 val errorJsonB64 = error.toBase64Json()
-                val accentHex = try { BrowserPreferences.getInstance(context).accentColorHex } catch (_: Exception) { "#FF5C38" }
-                val populatedHtml = template.replace("{{ERROR_JSON_B64}}", errorJsonB64)
-                    .replace("#FF5C38", accentHex)
-                    .replace("#DC4B64", accentHex)
+                val accentHex = try { BrowserPreferences.getInstance(context).accentColorHex } catch (_: Exception) { AccentColorManager.getDefaultAccentHex(context) }
+                val populatedHtml = populateErrorPageTemplate(template, accentHex)
+                    .replace("{{ERROR_JSON_B64}}", errorJsonB64)
                 val baseUrl = "https://onyx.browser/"
                 view?.loadDataWithBaseURL(
                     baseUrl,
@@ -1873,10 +1875,24 @@ open class BrowserWebViewClient(
                     if (error.failingUrl.isNotBlank()) error.failingUrl else null
                 )
             } catch (_: Throwable) {
-                val encodedUrl = Uri.encode(error.failingUrl)
-                val encodedErr = Uri.encode(error.errorCodeString)
-                val encodedDesc = Uri.encode(error.description)
-                view?.post { view.loadUrl("${LocalFileLoader.ASSET_BASE_URL}error_page.html?url=$encodedUrl&error=$encodedErr&desc=$encodedDesc") }
+                try {
+                    val fallbackTemplate = context.assets.open("error_page.html").bufferedReader().use { it.readText() }
+                    val accentHex = try { BrowserPreferences.getInstance(context).accentColorHex } catch (_: Exception) { AccentColorManager.getDefaultAccentHex(context) }
+                    val fallbackHtml = populateErrorPageTemplate(fallbackTemplate, accentHex)
+                        .replace("{{ERROR_JSON_B64}}", error.toBase64Json())
+                    view?.loadDataWithBaseURL(
+                        "https://onyx.browser/",
+                        fallbackHtml,
+                        "text/html",
+                        "UTF-8",
+                        if (error.failingUrl.isNotBlank()) error.failingUrl else null
+                    )
+                } catch (_: Throwable) {
+                    val encodedUrl = Uri.encode(error.failingUrl)
+                    val encodedErr = Uri.encode(error.errorCodeString)
+                    val encodedDesc = Uri.encode(error.description)
+                    view?.post { view.loadUrl("${LocalFileLoader.ASSET_BASE_URL}error_page.html?url=$encodedUrl&error=$encodedErr&desc=$encodedDesc") }
+                }
             }
         }
 
@@ -1885,6 +1901,46 @@ open class BrowserWebViewClient(
         } else {
             view?.post(renderAction)
         }
+    }
+
+    private fun errorColorHex(colorRes: Int, dark: Boolean): String {
+        return String.format(java.util.Locale.US, "#%06X", 0xFFFFFF and nalaColorInt(context, colorRes, dark))
+    }
+
+    private fun populateErrorPageTemplate(template: String, accentHex: String): String {
+        val hoverRgb = accentHex.removePrefix("#").take(6).toIntOrNull(16) ?: (0xFFFFFF and nalaColorInt(context, R.color.schemes_primary, false))
+        val hoverBg = String.format(
+            java.util.Locale.US,
+            "rgba(%d, %d, %d, 0.12)",
+            (hoverRgb shr 16) and 0xFF,
+            (hoverRgb shr 8) and 0xFF,
+            hoverRgb and 0xFF
+        )
+        return template
+            .replace("{{ACCENT}}", accentHex)
+            .replace("{{ACCENT_HOVER_BG}}", hoverBg)
+            .replace("{{ACCENT_ACTIVE_LIGHT}}", errorColorHex(R.color.primitive_primary_50, false))
+            .replace("{{ACCENT_ACTIVE_DARK}}", errorColorHex(R.color.primitive_primary_90, true))
+            .replace("{{LIGHT_BACKGROUND}}", errorColorHex(R.color.schemes_background, false))
+            .replace("{{LIGHT_HEADING}}", errorColorHex(R.color.schemes_on_surface, false))
+            .replace("{{LIGHT_TEXT}}", errorColorHex(R.color.schemes_on_surface_variant, false))
+            .replace("{{LIGHT_ERROR_CODE}}", errorColorHex(R.color.schemes_on_surface_variant, false))
+            .replace("{{LIGHT_ON_PRIMARY}}", errorColorHex(R.color.schemes_on_primary, false))
+            .replace("{{LIGHT_OUTLINE_VARIANT}}", errorColorHex(R.color.schemes_outline_variant, false))
+            .replace("{{LIGHT_SURFACE_CONTAINER_HIGH}}", errorColorHex(R.color.schemes_surface_container_high, false))
+            .replace("{{LIGHT_SURFACE}}", errorColorHex(R.color.schemes_surface, false))
+            .replace("{{LIGHT_ERROR}}", errorColorHex(R.color.schemes_error, false))
+            .replace("{{LIGHT_ON_SURFACE_VARIANT}}", errorColorHex(R.color.schemes_on_surface_variant, false))
+            .replace("{{DARK_BACKGROUND}}", errorColorHex(R.color.schemes_background, true))
+            .replace("{{DARK_HEADING}}", errorColorHex(R.color.schemes_on_surface, true))
+            .replace("{{DARK_TEXT}}", errorColorHex(R.color.schemes_on_surface_variant, true))
+            .replace("{{DARK_ERROR_CODE}}", errorColorHex(R.color.schemes_on_surface_variant, true))
+            .replace("{{DARK_ON_PRIMARY}}", errorColorHex(R.color.schemes_on_primary, true))
+            .replace("{{DARK_OUTLINE_VARIANT}}", errorColorHex(R.color.schemes_outline_variant, true))
+            .replace("{{DARK_SURFACE_CONTAINER_HIGH}}", errorColorHex(R.color.schemes_surface_container_high, true))
+            .replace("{{DARK_SURFACE}}", errorColorHex(R.color.schemes_surface, true))
+            .replace("{{DARK_ERROR}}", errorColorHex(R.color.schemes_error, true))
+            .replace("{{DARK_ON_SURFACE_VARIANT}}", errorColorHex(R.color.schemes_on_surface_variant, true))
     }
 
     private fun findFragmentActivity(context: android.content.Context?): androidx.fragment.app.FragmentActivity? {

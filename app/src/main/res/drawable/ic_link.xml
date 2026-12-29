@@ -6,15 +6,15 @@
     android:viewportHeight="24">
     <!-- Lucide link icon - two chain link ovals -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/primitive_neutral_100"
         android:strokeWidth="2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:pathData="M10,13a5,5 0,0,0 7.54,0.54l3,-3a5,5 0,0,0 -7.07,-7.07l-1.72,1.71" />
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/primitive_neutral_100"
         android:strokeWidth="2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"

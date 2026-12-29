@@ -1,5 +1,6 @@
 package com.onyx.browser.automation
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -52,11 +53,11 @@ fun DataGeneratorDialog(
     onDismiss: () -> Unit,
     onGenerated: (Int) -> Unit = {},
 ) {
-    val bg = Color(0xFF2B2B2B)
-    val card = Color(0xFF3A3A3A)
-    val accent = Color(0xFF6D8DF7)
-    val textColor = Color(0xFFEAEAEA)
-    val muted = Color(0xFF9A9A9A)
+    val bg = MaterialTheme.colorScheme.surfaceContainerHigh
+    val card = MaterialTheme.colorScheme.surfaceContainerHighest
+    val accent = MaterialTheme.colorScheme.primary
+    val textColor = MaterialTheme.colorScheme.onSurface
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
 
     var type by remember { mutableStateOf(DataGenerator.typeForGroup(groupName)) }
     var countText by remember { mutableStateOf("10") }
@@ -89,7 +90,7 @@ fun DataGeneratorDialog(
                                 p1 = ""; p2 = ""
                             }
                             .padding(horizontal = 14.dp, vertical = 8.dp),
-                    ) { BasicText(t.label, style = TextStyle(color = if (selected) Color.White else textColor, fontSize = 14.sp)) }
+                    ) { BasicText(t.label, style = TextStyle(color = if (selected) MaterialTheme.colorScheme.onPrimary else textColor, fontSize = 14.sp)) }
                 }
             }
 
@@ -115,7 +116,7 @@ fun DataGeneratorDialog(
                         }
                         .padding(vertical = 12.dp),
                     contentAlignment = Alignment.Center,
-                ) { BasicText("Generate $count", style = TextStyle(color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)) }
+                ) { BasicText("Generate $count", style = TextStyle(color = MaterialTheme.colorScheme.onPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)) }
             }
         }
     }
@@ -171,11 +172,11 @@ fun GenerateGroupDialog(
     onDismiss: () -> Unit,
     onCreated: (String, Int) -> Unit = { _, _ -> },
 ) {
-    val bg = Color(0xFF2B2B2B)
-    val card = Color(0xFF3A3A3A)
-    val accent = Color(0xFF6D8DF7)
-    val textColor = Color(0xFFEAEAEA)
-    val muted = Color(0xFF9A9A9A)
+    val bg = MaterialTheme.colorScheme.surfaceContainerHigh
+    val card = MaterialTheme.colorScheme.surfaceContainerHighest
+    val accent = MaterialTheme.colorScheme.primary
+    val textColor = MaterialTheme.colorScheme.onSurface
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
 
     var name by remember { mutableStateOf("") }
     var pickedType by remember { mutableStateOf<String?>(null) }   // null = follow the group name
@@ -214,7 +215,7 @@ fun GenerateGroupDialog(
                                 p1 = ""; p2 = ""
                             }
                             .padding(horizontal = 14.dp, vertical = 8.dp),
-                    ) { BasicText(t.label, style = TextStyle(color = if (selected) Color.White else textColor, fontSize = 14.sp)) }
+                    ) { BasicText(t.label, style = TextStyle(color = if (selected) MaterialTheme.colorScheme.onPrimary else textColor, fontSize = 14.sp)) }
                 }
             }
 
@@ -243,7 +244,7 @@ fun GenerateGroupDialog(
                         }
                         .padding(vertical = 12.dp),
                     contentAlignment = Alignment.Center,
-                ) { BasicText("Create & generate", style = TextStyle(color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)) }
+                ) { BasicText("Create & generate", style = TextStyle(color = MaterialTheme.colorScheme.onPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)) }
             }
         }
     }

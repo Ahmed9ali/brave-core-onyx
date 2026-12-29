@@ -226,7 +226,7 @@ fun ScriptDetailScreen(
             Spacer(Modifier.height(8.dp))
             DdgCard {
                 if (recurringGroups.isEmpty()) {
-                    Text("No Recurring groups available.", color = Color.Red, fontSize = 13.sp)
+                    Text("No Recurring groups available.", color = AutomationTheme.colors.text.destructive, fontSize = 13.sp)
                 } else {
                     val relevantNames = remember(steps, recurringGroups) { DataGroupSuggester.relevant(steps, recurringGroups) }
                     // the groups the script needs (and any that is ticked) stay in view; the rest sit in a collapsible section

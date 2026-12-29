@@ -134,7 +134,7 @@ abstract class AppDatabase : RoomDatabase() {
                     CREATE TABLE IF NOT EXISTS tab_groups (
                         id TEXT NOT NULL PRIMARY KEY,
                         title TEXT NOT NULL,
-                        colorHex TEXT NOT NULL DEFAULT '#FF5C38',
+                        colorHex TEXT NOT NULL DEFAULT '#CD4400',
                         position INTEGER NOT NULL DEFAULT 0,
                         createdAt INTEGER NOT NULL DEFAULT 0,
                         isCollapsed INTEGER NOT NULL DEFAULT 0

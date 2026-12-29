@@ -70,9 +70,9 @@ fun TabGroupBottomBar(
 
     val isDark = isSystemInDarkTheme()
     val barBgColor = colorResource(R.color.homepage_bg)
-    val pillBgColor = if (isDark) Color(0xFF28282C) else MaterialTheme.colorScheme.surfaceVariant
+    val pillBgColor = MaterialTheme.colorScheme.surfaceVariant
     val accentColor = MaterialTheme.colorScheme.primary
-    val closeIconTint = if (isDark) Color(0xFF161616) else Color.White
+    val closeIconTint = MaterialTheme.colorScheme.onPrimary
 
     Column(
         modifier = Modifier
@@ -149,7 +149,7 @@ fun TabGroupBottomBar(
                                 modifier = Modifier
                                     .size(22.dp)
                                     .clip(CircleShape)
-                                    .background(Color.White),
+                                    .background(colorResource(R.color.primitive_neutral_100)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 if (favicon != null) {
@@ -165,7 +165,7 @@ fun TabGroupBottomBar(
                                     Icon(
                                         painter = painterResource(R.drawable.ic_web),
                                         contentDescription = tab.title,
-                                        tint = Color(0xFF444444),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(14.dp)
                                     )
                                 }

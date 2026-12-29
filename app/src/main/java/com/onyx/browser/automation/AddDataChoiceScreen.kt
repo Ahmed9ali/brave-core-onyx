@@ -5,6 +5,7 @@
 
 package com.onyx.browser.automation
 
+import androidx.compose.material3.MaterialTheme
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -94,7 +95,7 @@ fun AddDataChoiceScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        color = if (type == DataGroupType.DEFAULT) Color(0xFFE0F2FE) else Color(0xFFFCE7F3),
+                        color = if (type == DataGroupType.DEFAULT) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.tertiaryContainer,
                         shape = RoundedCornerShape(12.dp)
                     )
                     .padding(16.dp)
@@ -102,7 +103,7 @@ fun AddDataChoiceScreen(
                 Column {
                     Text(
                         text = if (type == DataGroupType.DEFAULT) "Creating Default Data" else "Creating Recurring Data",
-                        color = if (type == DataGroupType.DEFAULT) Color(0xFF0369A1) else Color(0xFFBE185D),
+                        color = if (type == DataGroupType.DEFAULT) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onTertiaryContainer,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         fontFamily = VarelaRound
@@ -114,7 +115,7 @@ fun AddDataChoiceScreen(
                         } else {
                             "This data is consumed 1-by-1 (e.g., Emails, Phone numbers)."
                         },
-                        color = if (type == DataGroupType.DEFAULT) Color(0xFF0369A1).copy(alpha = 0.8f) else Color(0xFFBE185D).copy(alpha = 0.8f),
+                        color = if (type == DataGroupType.DEFAULT) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f),
                         fontSize = 13.sp,
                         fontFamily = VarelaRound
                     )

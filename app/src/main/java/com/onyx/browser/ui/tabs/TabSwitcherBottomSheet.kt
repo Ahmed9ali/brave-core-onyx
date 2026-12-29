@@ -136,6 +136,7 @@ import androidx.core.view.WindowCompat
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.onyx.browser.R
+import com.onyx.browser.ui.theme.nalaColorInt
 import com.onyx.browser.data.local.AppDatabase
 import com.onyx.browser.data.model.BookmarkItem
 import com.onyx.browser.data.model.TabGroupItem
@@ -154,15 +155,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
-
-private val BraveTabBackground = Color(0xFFFFFFFF)
-private val BraveTabCard = Color(0xFFF0EEEE)
-private val BraveTabSearch = Color(0xFFF2F0F0)
-private val BraveTabGroupCard = Color(0xFFF3F1F1)
-private val BraveTabText = Color(0xFF1C1C1D)
-private val BraveTabSecondary = Color(0xFF47454F)
-private val BraveTabAccent = Color(0xFF434FCF)
-private val BraveTabMenuTint = Color(0xFF47454F)
 
 private fun TabItem.isHomeTab(): Boolean =
     url.isBlank() || url.startsWith("about:blank", ignoreCase = true)
@@ -225,10 +217,8 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             }
             val bgColor = if (isDirectGroupPreviewOnly) {
                 android.graphics.Color.TRANSPARENT
-            } else if (isDark) {
-                0xFF161616.toInt()
             } else {
-                0xFFFFFFFF.toInt()
+                nalaColorInt(context, R.color.schemes_background, isDark)
             }
             setBackgroundDrawable(ColorDrawable(bgColor))
             statusBarColor = if (isDirectGroupPreviewOnly) android.graphics.Color.TRANSPARENT else bgColor
@@ -398,7 +388,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             if (hasEmptyTabs) homeThumbnailProvider?.invoke(isViewingIncognito) else null
         }
         val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
-        val screenBackground = if (isDarkTheme) Color(0xFF161616) else BraveTabBackground
+        val screenBackground = MaterialTheme.colorScheme.background
 
         Box(modifier = Modifier.fillMaxSize().background(screenBackground)) {
             if (!directPreviewOnly) {
@@ -1378,11 +1368,11 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         longClickEnabled: Boolean = true
     ) {
         val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-        val groupColor = parseHexColor(group.colorHex, Color(0xFF8AB4F8))
-        val containerBgColor = if (isDark) Color(0xFF2B2B2F) else BraveTabGroupCard
-        val titleColor = if (isDark) Color(0xFFE8EAED) else BraveTabText
+        val groupColor = parseHexColor(group.colorHex, MaterialTheme.colorScheme.primary)
+        val containerBgColor = MaterialTheme.colorScheme.surfaceContainerHigh
+        val titleColor = MaterialTheme.colorScheme.onSurface
         val outlineColor = groupColor
-        val emptySlotColor = if (isDark) Color(0xFF1A1A1E) else Color.White
+        val emptySlotColor = MaterialTheme.colorScheme.surface
 
         val coroutineScope = rememberCoroutineScope()
         var dragOffsetX by remember(group.id) { mutableFloatStateOf(0f) }
@@ -1643,14 +1633,14 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                                 Box(
                                                     modifier = Modifier
                                                         .fillMaxSize()
-                                                        .background(Color.Black.copy(alpha = 0.55f)),
+                                                        .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.55f)),
                                                     contentAlignment = Alignment.Center
                                                 ) {
                                                     Text(
                                                         text = "+$extraCount",
                                                         style = MaterialTheme.typography.titleSmall,
                                                         fontWeight = FontWeight.Bold,
-                                                        color = Color.White
+                                                        color = colorResource(R.color.primitive_neutral_100)
                                                     )
                                                 }
                                             }
@@ -1721,9 +1711,9 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         dragState.onCommitOrder = { keys -> onReorderTabs(keys.map { it as String }) }
         dragState.onDropOutside = { key -> groupTabs.firstOrNull { it.id == key }?.let(onDragTabOut) }
 
-        val groupColor = parseHexColor(group.colorHex, Color(0xFF8AB4F8))
+        val groupColor = parseHexColor(group.colorHex, MaterialTheme.colorScheme.primary)
         val isDark = isSystemInDarkTheme()
-        val containerColor = if (isDark) Color(0xFF212124) else MaterialTheme.colorScheme.surface
+        val containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
         val navigationBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         val bottomBarHeight = 48.dp + navigationBarBottom
         val scrimBottomInset = if (reserveBottomBar) bottomBarHeight else 0.dp
@@ -1733,7 +1723,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(bottom = scrimBottomInset)
-                    .background(Color.Black.copy(alpha = 0.655f))
+                    .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.655f))
                     .clickable(
                         interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                         indication = null,
@@ -1951,7 +1941,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         onToggleSelectAll: () -> Unit
     ) {
         val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-        val textColor = if (isDark) Color(0xFFE8EAED) else BraveTabText
+        val textColor = MaterialTheme.colorScheme.onSurface
 
         if (isSelectionMode) {
             Row(
@@ -1997,8 +1987,8 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             return
         }
 
-        val pillTrackColor = if (isDark) Color(0xFF2B2B2F) else BraveTabSearch
-        val pillSelectedColor = if (isDark) Color(0xFF3A3A40) else Color.White
+        val pillTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+        val pillSelectedColor = MaterialTheme.colorScheme.surface
 
         Box(
             modifier = Modifier
@@ -2087,7 +2077,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                 .padding(top = 7.dp, end = 8.dp)
                                 .size(5.dp)
                                 .clip(CircleShape)
-                                .background(if (isDark) MaterialTheme.colorScheme.primary else BraveTabAccent)
+                                .background(MaterialTheme.colorScheme.primary)
                         )
                     }
                 }
@@ -2117,8 +2107,8 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         placeholderText: String
     ) {
         val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-        val barColor = if (isDark) Color(0xFF2B2B2F) else BraveTabSearch
-        val textColor = if (isDark) Color(0xFFE8EAED) else BraveTabText
+        val barColor = MaterialTheme.colorScheme.surfaceContainerHighest
+        val textColor = MaterialTheme.colorScheme.onSurface
         val accentColor = MaterialTheme.colorScheme.primary
 
         Surface(
@@ -2205,7 +2195,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         onCloseTab: () -> Unit,
         onDismiss: () -> Unit
     ) {
-        val menuBg = if (isDarkTheme) Color(0xFF2C2C30) else MaterialTheme.colorScheme.surface
+        val menuBg = MaterialTheme.colorScheme.surfaceContainerHigh
         val contentColor = MaterialTheme.colorScheme.onSurface
         val appear = remember { Animatable(0f) }
         val scope = rememberCoroutineScope()
@@ -2234,7 +2224,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.25f))
+                    .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.25f))
                     .clickable(
                         interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                         indication = null,
@@ -2367,9 +2357,9 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         onDeleteGroup: () -> Unit,
         onDismiss: () -> Unit
     ) {
-        val menuBg = if (isDarkTheme) Color(0xFF2C2C30) else Color(0xFFFDF8FA)
+        val menuBg = MaterialTheme.colorScheme.surfaceContainerHigh
         val contentColor = MaterialTheme.colorScheme.onSurface
-        val iconTint = if (isDarkTheme) Color(0xFFE3E2E6) else Color(0xFF47454F)
+        val iconTint = MaterialTheme.colorScheme.onSurfaceVariant
         val appear = remember { Animatable(0f) }
         val scope = rememberCoroutineScope()
         var isClosing by remember { mutableStateOf(false) }
@@ -2567,18 +2557,16 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         isSelected: Boolean = false
     ) {
         val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-        val accentColor = if (isDark) MaterialTheme.colorScheme.primary else BraveTabAccent
+        val accentColor = MaterialTheme.colorScheme.primary
         val groupColor = group?.let { parseHexColor(it.colorHex, accentColor) }
         val highlighted = if (isSelectionMode) isSelected else isActive
         val cardContainerColor = if (highlighted) {
             accentColor
-        } else if (isDark) {
-            Color(0xFF2B2B2F)
         } else {
-            BraveTabCard
+            MaterialTheme.colorScheme.surfaceContainerHigh
         }
-        val titleColor = if (highlighted) Color.White else if (isDark) Color(0xFFE8EAED) else BraveTabText
-        val closeColor = if (highlighted) Color.White else if (isDark) Color(0xFFA1A1A6) else BraveTabText
+        val titleColor = if (highlighted) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+        val closeColor = if (highlighted) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
         val cardBorder = if (highlighted) BorderStroke(2.5.dp, accentColor) else null
 
         val context = LocalContext.current
@@ -2850,14 +2838,14 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                     Icon(
                                         painter = painterResource(R.drawable.ic_check_circle),
                                         contentDescription = "Deselect tab",
-                                        tint = Color.White,
+                                        tint = MaterialTheme.colorScheme.onPrimary,
                                         modifier = Modifier.size(24.dp)
                                     )
                                 } else {
                                     Box(
                                         modifier = Modifier
                                             .size(20.dp)
-                                            .border(2.dp, BraveTabMenuTint, CircleShape)
+                                            .border(2.dp, MaterialTheme.colorScheme.outline, CircleShape)
                                     )
                                 }
                             }
@@ -2897,7 +2885,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                     bottomEnd = 20.dp
                                 )
                             )
-                            .background(Color.White),
+                            .background(MaterialTheme.colorScheme.surface),
                         contentAlignment = Alignment.Center
                     ) {
                         if (isLocked) {
@@ -3103,9 +3091,9 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         onCloseSelectedTabs: () -> Unit
     ) {
         val isDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-        val textColor = if (isDark) Color(0xFFE8EAED) else BraveTabText
-        val fabContainerColor = if (isDark) MaterialTheme.colorScheme.primary else BraveTabAccent
-        val screenBackground = if (isDark) Color(0xFF161616) else BraveTabBackground
+        val textColor = MaterialTheme.colorScheme.onSurface
+        val fabContainerColor = MaterialTheme.colorScheme.primary
+        val screenBackground = MaterialTheme.colorScheme.background
 
         Box(
             modifier = Modifier
@@ -3168,7 +3156,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                     Icon(
                         painter = painterResource(R.drawable.ic_add),
                         contentDescription = if (isViewingGroupsOnly) stringResource(R.string.new_tab_group) else stringResource(R.string.new_tab),
-                        tint = Color.White,
+                        tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(24.dp)
                     )
                 }
@@ -3193,9 +3181,9 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         }
 
         if (overflowMenuExpanded) {
-            val menuContainerColor = if (isDark) Color(0xFF2C2C30) else Color.White
-            val menuTextColor = if (isDark) Color(0xFFE8EAED) else BraveTabText
-            val menuIconTint = if (isDark) Color(0xFFB8B9BF) else BraveTabMenuTint
+            val menuContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+            val menuTextColor = MaterialTheme.colorScheme.onSurface
+            val menuIconTint = MaterialTheme.colorScheme.onSurfaceVariant
             val menuItems = buildList {
                 add(TabSwitcherMenuItem("New tab", R.drawable.ic_add, onNewNormalTabMenuClick))
                 add(TabSwitcherMenuItem("New Private tab", R.drawable.ic_incognito, onNewIncognitoTabMenuClick))
@@ -3807,7 +3795,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                         val flatIndex = rowIndex * 4 + colIndex
                         val swatchColor = parseHexColor(hex, MaterialTheme.colorScheme.primary)
                         val isSelected = selectedColorHex.equals(hex, ignoreCase = true)
-                        val checkTint = if (swatchColor.luminance() > 0.45f) Color(0xFF141414) else Color.White
+                        val checkTint = if (swatchColor.luminance() > 0.45f) colorResource(R.color.primitive_neutral_0) else colorResource(R.color.primitive_neutral_100)
                         val colorLabel = colorNames[hex] ?: "Color ${flatIndex + 1}"
 
                         Box(
@@ -3892,7 +3880,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         onCloseGroup: () -> Unit,
         onDismiss: () -> Unit
     ) {
-        val groupColor = parseHexColor(group.colorHex, Color(0xFF8AB4F8))
+        val groupColor = parseHexColor(group.colorHex, MaterialTheme.colorScheme.primary)
         ModalBottomSheet(
             onDismissRequest = onDismiss,
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -4366,13 +4354,9 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
     }
 
     private fun showClearBrowsingDataDialog() {
-        val fm = try { parentFragmentManager } catch (_: Throwable) { null } ?: return
-        if (fm.isStateSaved || fm.isDestroyed) return
-        val dialog = ClearBrowsingDataDialog(
-            tabManager = tabManager,
-            onDataCleared = {}
-        )
-        dialog.show(fm, ClearBrowsingDataDialog.TAG)
+        val ctx = context ?: return
+        val intent = Intent(ctx, com.onyx.browser.ui.settings.DeleteBrowsingDataActivity::class.java)
+        ctx.startActivity(intent)
     }
 
     private fun confirmCloseAllTabs() {

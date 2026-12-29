@@ -259,6 +259,13 @@ object VaultRepository {
         save()
     }
 
+    fun clearAll() {
+        groups.value = emptyList()
+        val editor = prefs?.edit()?.remove(KEY_GROUPS)
+        prefs?.all?.keys?.filter { it.startsWith("learned:") }?.forEach { editor?.remove(it) }
+        editor?.apply()
+    }
+
     fun renameGroup(oldName: String, newName: String) {
         val trimmed = newName.trim()
         if (trimmed.isBlank()) return

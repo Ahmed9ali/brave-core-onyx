@@ -525,7 +525,7 @@
                 android:textStyle="bold"
                 android:visibility="gone"
                 tools:text="✓ Checksum verified and matches successfully"
-                tools:textColor="#4CAF50"
+                tools:textColor="@color/systemfeedback_success_text"
                 tools:visibility="visible" />
         </LinearLayout>
 

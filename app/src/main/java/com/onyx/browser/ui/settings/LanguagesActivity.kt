@@ -33,6 +33,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,8 +42,6 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -181,47 +180,18 @@ private data class LanguagePalette(
     val divider: Color
 )
 
-private val LanguageLightPalette = LanguagePalette(
-    background = Color(0xFFE8E7EF),
-    card = Color(0xFFFAF8FF),
-    text = Color(0xFF1A1B20),
-    icon = Color(0xFF475D92),
-    section = Color(0xFF44464F),
-    divider = Color(0xFFDCDAE0)
-)
-
-private val LanguageDarkPalette = LanguagePalette(
-    background = Color(0xFF2B2930),
-    card = Color(0xFF3B383E),
-    text = Color(0xFFE6E0E9),
-    icon = Color(0xFFB4C5FF),
-    section = Color(0xFFCAC4D0),
-    divider = Color(0xFF49454F)
-)
-
 @Composable
 private fun rememberLanguagePalette(darkTheme: Boolean): LanguagePalette {
-    val context = LocalContext.current
-    return remember(darkTheme, context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val scheme = if (darkTheme) {
-                dynamicDarkColorScheme(context)
-            } else {
-                dynamicLightColorScheme(context)
-            }
-            LanguagePalette(
-                background = scheme.surfaceContainerHigh,
-                card = scheme.surfaceBright,
-                text = scheme.onSurface,
-                icon = scheme.primary,
-                section = scheme.onSurfaceVariant,
-                divider = scheme.outlineVariant
-            )
-        } else if (darkTheme) {
-            LanguageDarkPalette
-        } else {
-            LanguageLightPalette
-        }
+    val scheme = MaterialTheme.colorScheme
+    return remember(darkTheme, scheme) {
+        LanguagePalette(
+            background = scheme.surfaceContainerHigh,
+            card = scheme.surfaceBright,
+            text = scheme.onSurface,
+            icon = scheme.primary,
+            section = scheme.onSurfaceVariant,
+            divider = scheme.outlineVariant
+        )
     }
 }
 
@@ -430,7 +400,7 @@ private fun TranslateToggleCard(
             checked = isTranslateEnabled,
             onCheckedChange = onTranslateEnabledChange,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
+                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
                 checkedTrackColor = palette.icon,
                 checkedBorderColor = Color.Transparent,
                 uncheckedThumbColor = palette.section,

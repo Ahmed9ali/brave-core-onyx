@@ -2346,9 +2346,16 @@ object AutomationEngine {
         appContext?.assets?.open("automation/automation_dropdown.js")?.bufferedReader()?.use { it.readText() } ?: ""
     } catch (e: Exception) { Log.e(TAG, "automation_dropdown.js missing from assets/automation/"); "" }
 
-    private fun loadRecorder(): String? = try {
-        appContext?.assets?.open("automation/automation_recorder.js")?.bufferedReader()?.use { it.readText() }?.let { dropdownModule() + "\n;\n" + it }
-    } catch (e: Exception) { null }
+    private fun loadRecorder(): String? {
+        return try {
+            val ctx = appContext ?: return null
+            val raw = ctx.assets.open("automation/automation_recorder.js").bufferedReader().use { it.readText() }
+            val prefs = try { com.onyx.browser.data.preferences.BrowserPreferences.getInstance(ctx) } catch (_: Exception) { null }
+            val dark = prefs?.isDarkMode() ?: ((ctx.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES)
+            val accent = try { prefs?.accentColorHex ?: com.onyx.browser.ui.theme.AccentColorManager.getDefaultAccentHex(ctx) } catch (_: Exception) { com.onyx.browser.ui.theme.AccentColorManager.getDefaultAccentHex(ctx) }
+            dropdownModule() + "\n;\n" + com.onyx.browser.ui.theme.populateNalaTemplate(raw, ctx, dark, accent)
+        } catch (e: Exception) { null }
+    }
 
     private fun mountHudOverlayIfNeeded(webView: WebView, retry: Int = 0) {
         val parent = webView.parent as? ViewGroup

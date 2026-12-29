@@ -1,5 +1,6 @@
 package com.onyx.browser.automation
 
+import androidx.compose.material3.MaterialTheme
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -244,7 +245,7 @@ fun GroupDetailScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.6f))
+                    .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.6f))
                     .clickable { showAddDialog = false },
                 contentAlignment = Alignment.Center,
             ) {
@@ -302,7 +303,7 @@ fun GroupDetailScreen(
                             ) {
                                 Text(
                                     text = preset,
-                                    color = if (isSelected) Color.White else AutomationTheme.colors.text.primary,
+                                    color = if (isSelected) MaterialTheme.colorScheme.onPrimary else AutomationTheme.colors.text.primary,
                                     fontFamily = VarelaRound,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.SemiBold,
@@ -367,7 +368,7 @@ fun GroupDetailScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.6f))
+                    .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.6f))
                     .clickable { editingIndex = -1 },
                 contentAlignment = Alignment.Center,
             ) {

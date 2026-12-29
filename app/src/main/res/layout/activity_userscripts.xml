@@ -105,10 +105,10 @@
             android:clickable="true"
             android:focusable="true"
             android:visibility="gone"
-            app:cardBackgroundColor="#1AEF4444"
+            app:cardBackgroundColor="@color/nala_error_alpha_10"
             app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
-            app:strokeColor="#66EF4444"
+            app:strokeColor="@color/nala_error_alpha_40"
             app:strokeWidth="1dp"
             tools:visibility="visible">
 
@@ -126,7 +126,7 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     app:srcCompat="@drawable/ic_code"
-                    app:tint="#EF4444" />
+                    app:tint="@color/schemes_error" />
 
                 <LinearLayout
                     android:layout_width="0dp"

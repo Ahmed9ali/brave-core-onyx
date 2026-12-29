@@ -1,38 +1,36 @@
 <resources>
-    <!-- Dark Theme: Google Dark Theme (matches google.com and Chrome in dark mode, not AMOLED) -->
     <style name="Theme.OnyxBrowser" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimary">@color/schemes_primary</item>
         <item name="colorPrimaryVariant">@color/primary_variant</item>
-        <item name="colorOnPrimary">@color/on_primary</item>
-        <item name="colorSecondary">@color/secondary</item>
-        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorOnPrimary">@color/schemes_on_primary</item>
+        <item name="colorOnPrimaryContainer">@color/schemes_on_primary_container</item>
+        <item name="colorSecondary">@color/schemes_secondary</item>
+        <item name="colorOnSecondary">@color/schemes_on_secondary</item>
+        <item name="colorOnSecondaryContainer">@color/schemes_on_secondary_container</item>
 
-        <!-- Google Dark theme (matches web pages dark mode, e.g. Google Search, YouTube) -->
-        <item name="android:windowBackground">@color/background_dark</item>
-        <item name="colorSurface">@color/surface_dark</item>
-        <item name="colorSurfaceVariant">@color/surface_variant_dark</item>
-        <item name="colorOutline">@color/outline_dark</item>
+        <item name="android:windowBackground">@color/schemes_background</item>
+        <item name="colorSurface">@color/schemes_surface</item>
+        <item name="colorSurfaceVariant">@color/schemes_surface_variant</item>
+        <item name="colorOutline">@color/schemes_outline_variant</item>
 
-        <item name="android:statusBarColor">@color/background_dark</item>
+        <item name="android:statusBarColor">@color/schemes_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:navigationBarColor">@color/background_dark</item>
+        <item name="android:navigationBarColor">@color/schemes_background</item>
         <item name="android:windowLightNavigationBar">false</item>
 
-        <!-- Compatibility attributes for AppCompat & Vector drawables -->
-        <item name="colorControlNormal">@color/text_primary_dark</item>
-        <item name="android:colorControlNormal">@color/text_primary_dark</item>
-        <item name="colorControlHighlight">#26FFFFFF</item>
-        <item name="android:colorControlHighlight">#26FFFFFF</item>
-        <item name="colorOnSurface">@color/text_primary_dark</item>
-        <item name="colorOnSurfaceVariant">@color/text_secondary_dark</item>
-        <item name="android:textColorPrimary">@color/text_primary_dark</item>
-        <item name="android:textColorSecondary">@color/text_secondary_dark</item>
+        <item name="colorControlNormal">@color/schemes_on_surface</item>
+        <item name="android:colorControlNormal">@color/schemes_on_surface</item>
+        <item name="colorControlHighlight">@color/button_background_10</item>
+        <item name="android:colorControlHighlight">@color/button_background_10</item>
+        <item name="colorOnSurface">@color/schemes_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/schemes_on_surface_variant</item>
+        <item name="android:textColorPrimary">@color/schemes_on_surface</item>
+        <item name="android:textColorSecondary">@color/schemes_on_surface_variant</item>
 
-        <!-- Global Typography: A little bold (medium weight 500) for sleek, modern UI readability -->
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="fontFamily">sans-serif-medium</item>
 
-        <item name="colorPrimaryContainer">#26FF5C38</item>
+        <item name="colorPrimaryContainer">@color/schemes_primary_container</item>
         <item name="bottomSheetDialogTheme">@style/Theme.OnyxBrowser.BottomSheetDialog</item>
     </style>
 

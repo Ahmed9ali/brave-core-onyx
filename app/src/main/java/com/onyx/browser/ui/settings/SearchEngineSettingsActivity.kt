@@ -31,6 +31,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -43,8 +44,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -83,14 +82,17 @@ import com.onyx.browser.ui.theme.OnyxTheme
 import com.onyx.browser.ui.widget.SearchWidgetProvider
 import java.util.UUID
 
+private enum class SearchEnginePickerTarget { STANDARD, PRIVATE }
+
 class SearchEngineSettingsActivity : ComponentActivity() {
 
     private lateinit var preferences: BrowserPreferences
-    private var activeEngineId by mutableStateOf("")
+    private var standardEngineId by mutableStateOf("")
+    private var privateEngineId by mutableStateOf("")
     private val customEngines = mutableStateListOf<SearchEngine>()
     private var editingEngine by mutableStateOf<SearchEngine?>(null)
     private var isEditorOpen by mutableStateOf(false)
-    private var showStandardPicker by mutableStateOf(false)
+    private var pickerTarget by mutableStateOf<SearchEnginePickerTarget?>(null)
     private var engineToDelete by mutableStateOf<SearchEngine?>(null)
     private var isShowBrowserSuggestions by mutableStateOf(true)
     private var isShowSearchSuggestions by mutableStateOf(true)
@@ -110,11 +112,11 @@ class SearchEngineSettingsActivity : ComponentActivity() {
             }
 
             OnyxTheme(darkTheme = isDark, isAmoled = false) {
-                BackHandler(enabled = isEditorOpen || showStandardPicker) {
+                BackHandler(enabled = isEditorOpen || pickerTarget != null) {
                     if (isEditorOpen) {
                         isEditorOpen = false
                     } else {
-                        showStandardPicker = false
+                        pickerTarget = null
                     }
                 }
 
@@ -126,9 +128,6 @@ class SearchEngineSettingsActivity : ComponentActivity() {
                         onSave = { newEngine ->
                             if (editingEngine != null) {
                                 preferences.updateCustomSearchEngine(newEngine)
-                                if (activeEngineId == newEngine.id) {
-                                    preferences.searchEngine = newEngine
-                                }
                             } else {
                                 preferences.addCustomSearchEngine(newEngine)
                             }
@@ -137,26 +136,40 @@ class SearchEngineSettingsActivity : ComponentActivity() {
                         }
                     )
 
-                    showStandardPicker -> SearchEnginePickerScreen(
-                        darkTheme = isDark,
-                        activeEngineId = activeEngineId,
-                        engines = SearchEngine.BUILT_IN,
-                        onBack = { showStandardPicker = false },
-                        onEngineSelected = { engine ->
-                            preferences.searchEngine = engine
-                            activeEngineId = engine.id
-                            SearchWidgetProvider.updateAllWidgets(this)
-                            showStandardPicker = false
-                            Toast.makeText(this, "Default search engine set to ${engine.displayName}", Toast.LENGTH_SHORT).show()
-                        }
-                    )
+                    pickerTarget != null -> {
+                        val target = pickerTarget!!
+                        SearchEnginePickerScreen(
+                            darkTheme = isDark,
+                            activeEngineId = if (target == SearchEnginePickerTarget.STANDARD) standardEngineId else privateEngineId,
+                            engines = SearchEngine.BUILT_IN + customEngines,
+                            onBack = { pickerTarget = null },
+                            onEngineSelected = { engine ->
+                                when (target) {
+                                    SearchEnginePickerTarget.STANDARD -> {
+                                        preferences.searchEngine = engine
+                                        standardEngineId = preferences.searchEngine.id
+                                        privateEngineId = preferences.privateSearchEngine.id
+                                        SearchWidgetProvider.updateAllWidgets(this)
+                                        Toast.makeText(this, "Standard search engine set to ${engine.displayName}", Toast.LENGTH_SHORT).show()
+                                    }
+                                    SearchEnginePickerTarget.PRIVATE -> {
+                                        preferences.privateSearchEngine = engine
+                                        privateEngineId = preferences.privateSearchEngine.id
+                                        Toast.makeText(this, "Private search engine set to ${engine.displayName}", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                                pickerTarget = null
+                            }
+                        )
+                    }
 
                     else -> SearchEngineSettingsScreen(
                         darkTheme = isDark,
                         onBackClick = { finish() },
-                        activeEngineId = activeEngineId,
-                        onStandardTabClick = { showStandardPicker = true },
-                        onPrivateTabClick = { showStandardPicker = true },
+                        activeStandardEngineId = standardEngineId,
+                        activePrivateEngineId = privateEngineId,
+                        onStandardTabClick = { pickerTarget = SearchEnginePickerTarget.STANDARD },
+                        onPrivateTabClick = { pickerTarget = SearchEnginePickerTarget.PRIVATE },
                         isShowBrowserSuggestions = isShowBrowserSuggestions,
                         onShowBrowserSuggestionsChange = {
                             isShowBrowserSuggestions = it
@@ -204,7 +217,8 @@ class SearchEngineSettingsActivity : ComponentActivity() {
     }
 
     private fun loadEngines() {
-        activeEngineId = preferences.searchEngine.id
+        standardEngineId = preferences.searchEngine.id
+        privateEngineId = preferences.privateSearchEngine.id
         customEngines.clear()
         customEngines.addAll(preferences.getCustomSearchEngines())
         isShowBrowserSuggestions = preferences.isShowHistorySuggestions
@@ -221,47 +235,18 @@ private data class SearchPalette(
     val error: Color
 )
 
-private val SearchLightPalette = SearchPalette(
-    background = Color(0xFFFEE2D8),
-    card = Color(0xFFFFF8F6),
-    text = Color(0xFF271812),
-    icon = Color(0xFFA33E00),
-    section = Color(0xFF584239),
-    error = Color(0xFFBA1A1A)
-)
-
-private val SearchDarkPalette = SearchPalette(
-    background = Color(0xFF362620),
-    card = Color(0xFF47352E),
-    text = Color(0xFFF9DDD2),
-    icon = Color(0xFFFFB596),
-    section = Color(0xFFDFC0B4),
-    error = Color(0xFFFFB4AB)
-)
-
 @Composable
 private fun rememberSearchPalette(darkTheme: Boolean): SearchPalette {
-    val context = LocalContext.current
-    return remember(darkTheme, context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val scheme = if (darkTheme) {
-                dynamicDarkColorScheme(context)
-            } else {
-                dynamicLightColorScheme(context)
-            }
-            SearchPalette(
-                background = scheme.surfaceContainerHigh,
-                card = scheme.surfaceBright,
-                text = scheme.onSurface,
-                icon = scheme.primary,
-                section = scheme.onSurfaceVariant,
-                error = scheme.error
-            )
-        } else if (darkTheme) {
-            SearchDarkPalette
-        } else {
-            SearchLightPalette
-        }
+    val scheme = MaterialTheme.colorScheme
+    return remember(darkTheme, scheme) {
+        SearchPalette(
+            background = scheme.surfaceContainerHigh,
+            card = scheme.surfaceBright,
+            text = scheme.onSurface,
+            icon = scheme.primary,
+            section = scheme.onSurfaceVariant,
+            error = scheme.error
+        )
     }
 }
 
@@ -281,7 +266,8 @@ private fun ApplySearchSystemBars(palette: SearchPalette, darkTheme: Boolean) {
 @Composable
 fun SearchEngineSettingsScreen(
     onBackClick: () -> Unit,
-    activeEngineId: String,
+    activeStandardEngineId: String,
+    activePrivateEngineId: String,
     onStandardTabClick: () -> Unit,
     onPrivateTabClick: () -> Unit,
     isShowBrowserSuggestions: Boolean,
@@ -296,8 +282,13 @@ fun SearchEngineSettingsScreen(
 ) {
     val palette = rememberSearchPalette(darkTheme)
     ApplySearchSystemBars(palette, darkTheme)
-    val activeEngineName = (SearchEngine.BUILT_IN + customEngines)
-        .firstOrNull { it.id == activeEngineId }
+    val allEngines = SearchEngine.BUILT_IN + customEngines
+    val standardEngineName = allEngines
+        .firstOrNull { it.id == activeStandardEngineId }
+        ?.displayName
+        ?: SearchEngine.BRAVE.displayName
+    val privateEngineName = allEngines
+        .firstOrNull { it.id == activePrivateEngineId }
         ?.displayName
         ?: SearchEngine.BRAVE.displayName
 
@@ -324,7 +315,7 @@ fun SearchEngineSettingsScreen(
             SearchEngineGroup(palette) {
                 SearchClickableTextRow(
                     title = "Standard Tab",
-                    summary = activeEngineName,
+                    summary = standardEngineName,
                     palette = palette,
                     topRadius = 16.dp,
                     bottomRadius = 4.dp,
@@ -332,7 +323,7 @@ fun SearchEngineSettingsScreen(
                 )
                 SearchClickableTextRow(
                     title = "Private Tab",
-                    summary = activeEngineName,
+                    summary = privateEngineName,
                     palette = palette,
                     topRadius = 4.dp,
                     bottomRadius = 4.dp,
@@ -532,22 +523,17 @@ private fun AddEditSearchEngineScreen(
                         lineHeight = 20.sp
                     )
                     Spacer(Modifier.height(12.dp))
-                    Row {
-                        Text(
-                            text = "For example: ",
-                            color = palette.section,
-                            fontSize = 14.sp,
-                            lineHeight = 20.sp
-                        )
-                        Text(
-                            text = "https://youtube.com/search?q=%s",
-                            color = palette.section,
-                            fontSize = 14.sp,
-                            lineHeight = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
+                    Text(
+                        text = buildAnnotatedString {
+                            append("For example: ")
+                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                append("https://youtube.com/search?q=%s")
+                            }
+                        },
+                        color = palette.section,
+                        fontSize = 14.sp,
+                        lineHeight = 20.sp
+                    )
                 }
             }
 
@@ -579,7 +565,7 @@ private fun AddEditSearchEngineScreen(
                 shape = RoundedCornerShape(50),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = palette.icon,
-                    contentColor = Color.White,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                     disabledContainerColor = palette.section.copy(alpha = 0.25f),
                     disabledContentColor = palette.section.copy(alpha = 0.7f)
                 ),
@@ -767,7 +753,7 @@ private fun SearchToggleRow(
             checked = switchState,
             onCheckedChange = onSwitchChange,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
+                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
                 checkedTrackColor = palette.icon,
                 checkedBorderColor = Color.Transparent,
                 uncheckedThumbColor = palette.section,

@@ -15,14 +15,14 @@ data class TabGroupItem(
     var isCollapsed: Boolean = false
 ) {
     companion object {
-        const val DEFAULT_COLOR_ORANGE = "#FF5C38"
-        const val COLOR_BLUE = "#8AB4F8"
-        const val COLOR_GREEN = "#10B981"
-        const val COLOR_VIOLET = "#8B5CF6"
-        const val COLOR_AMBER = "#F59E0B"
-        const val COLOR_PINK = "#EC4899"
-        const val COLOR_CYAN = "#06B6D4"
-        const val COLOR_CRIMSON = "#EF4444"
+        const val DEFAULT_COLOR_ORANGE = "#CD4400"
+        const val COLOR_BLUE = "#434FCF"
+        const val COLOR_GREEN = "#1C713D"
+        const val COLOR_VIOLET = "#4B4D8D"
+        const val COLOR_AMBER = "#745C00"
+        const val COLOR_PINK = "#6C355B"
+        const val COLOR_CYAN = "#0154CC"
+        const val COLOR_CRIMSON = "#B4020E"
 
         val GROUP_COLORS = listOf(
             DEFAULT_COLOR_ORANGE,

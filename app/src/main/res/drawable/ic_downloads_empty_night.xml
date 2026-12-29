@@ -13,15 +13,15 @@
                 android:endX="48.613"
                 android:endY="152.939"
                 android:type="linear">
-                <item android:offset="0" android:color="#002A2ADE" />
-                <item android:offset="1" android:color="#3F2A2ADE" />
+                <item android:offset="0" android:color="@color/nala_primary_alpha_0" />
+                <item android:offset="1" android:color="@color/nala_primary_alpha_25" />
             </gradient>
         </aapt:attr>
     </path>
     <path
         android:pathData="M48,24V58M36,46L48,58L60,46M24,58V64C24,68.4 27.6,72 32,72H64C68.4,72 72,68.4 72,64V58"
-        android:fillColor="#00000000"
-        android:strokeColor="#7C91FF"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/primitive_primary_80"
         android:strokeWidth="1.6"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />

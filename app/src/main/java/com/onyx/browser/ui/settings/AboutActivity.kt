@@ -38,13 +38,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -229,11 +228,7 @@ class AboutActivity : AppCompatActivity() {
                 when (result) {
                     is UpdateCheckResult.Available -> {
                         updateStatusText = "${getString(R.string.update_available)} (${result.updateInfo.tagName})"
-                        if (manual) {
-                            aboutDialog = AboutDialogState.UpdateAvailable(result.updateInfo)
-                        } else {
-                            AppUpdatePromptHelper.showUpdateAvailableDialog(this@AboutActivity, result.updateInfo)
-                        }
+                        aboutDialog = AboutDialogState.UpdateAvailable(result.updateInfo)
                     }
                     is UpdateCheckResult.UpToDate -> {
                         updateStatusText = getString(R.string.app_up_to_date)
@@ -299,47 +294,18 @@ private sealed interface AboutDialogState {
     data class RateLimited(val message: String) : AboutDialogState
 }
 
-private val AboutLightPalette = AboutPalette(
-    background = Color(0xFFE8E7EF),
-    card = Color(0xFFFAF8FF),
-    text = Color(0xFF1A1B20),
-    icon = Color(0xFF475D92),
-    section = Color(0xFF44464F),
-    divider = Color(0xFFDCDAE0)
-)
-
-private val AboutDarkPalette = AboutPalette(
-    background = Color(0xFF2B2930),
-    card = Color(0xFF3B383E),
-    text = Color(0xFFE6E0E9),
-    icon = Color(0xFFB4C5FF),
-    section = Color(0xFFCAC4D0),
-    divider = Color(0xFF49454F)
-)
-
 @Composable
 private fun rememberAboutPalette(darkTheme: Boolean): AboutPalette {
-    val context = LocalContext.current
-    return remember(darkTheme, context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val scheme = if (darkTheme) {
-                dynamicDarkColorScheme(context)
-            } else {
-                dynamicLightColorScheme(context)
-            }
-            AboutPalette(
-                background = scheme.surfaceContainerHigh,
-                card = scheme.surfaceBright,
-                text = scheme.onSurface,
-                icon = scheme.primary,
-                section = scheme.onSurfaceVariant,
-                divider = scheme.outlineVariant
-            )
-        } else if (darkTheme) {
-            AboutDarkPalette
-        } else {
-            AboutLightPalette
-        }
+    val scheme = MaterialTheme.colorScheme
+    return remember(darkTheme, scheme) {
+        AboutPalette(
+            background = scheme.surfaceContainerHigh,
+            card = scheme.surfaceBright,
+            text = scheme.onSurface,
+            icon = scheme.primary,
+            section = scheme.onSurfaceVariant,
+            divider = scheme.outlineVariant
+        )
     }
 }
 
@@ -744,7 +710,7 @@ private fun AboutUpdateAvailableDialog(
                     modifier = Modifier.weight(1f)
                 )
                 AboutDialogButton(
-                    text = stringResource(R.string.download_and_install),
+                    text = stringResource(R.string.download),
                     palette = palette,
                     primary = true,
                     onClick = onDownload,
@@ -795,7 +761,7 @@ private fun AboutDialogButton(
     ) {
         Text(
             text,
-            color = if (primary) Color.White else palette.text,
+            color = if (primary) MaterialTheme.colorScheme.onPrimary else palette.text,
             fontSize = 15.sp,
             fontWeight = FontWeight.Medium,
             maxLines = 1

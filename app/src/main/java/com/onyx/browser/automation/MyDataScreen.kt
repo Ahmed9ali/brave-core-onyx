@@ -1,5 +1,6 @@
 package com.onyx.browser.automation
 
+import androidx.compose.material3.MaterialTheme
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -275,14 +276,14 @@ private fun GroupRow(
                     Box(
                         modifier = Modifier
                             .background(
-                                color = if (group.type == DataGroupType.DEFAULT) Color(0xFFE0F2FE) else Color(0xFFFCE7F3),
+                                color = if (group.type == DataGroupType.DEFAULT) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.tertiaryContainer,
                                 shape = RoundedCornerShape(4.dp)
                             )
                             .padding(horizontal = 6.dp, vertical = 2.dp)
                     ) {
                         Text(
                             text = if (group.type == DataGroupType.DEFAULT) "DEFAULT" else "RECURRING",
-                            color = if (group.type == DataGroupType.DEFAULT) Color(0xFF0369A1) else Color(0xFFBE185D),
+                            color = if (group.type == DataGroupType.DEFAULT) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onTertiaryContainer,
                             fontSize = 9.sp,
                             fontWeight = FontWeight.Bold
                         )

@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -47,7 +48,6 @@ import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.download.DownloadHandler
 import com.onyx.browser.ui.theme.AccentColorManager
 import com.onyx.browser.ui.theme.OnyxTheme
-import com.onyx.browser.ui.theme.SuccessGreenDark
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -449,7 +449,7 @@ class DownloadPromptBottomSheet : BottomSheetDialogFragment() {
                             Icon(
                                 painter = painterResource(R.drawable.ic_shield_lock),
                                 contentDescription = null,
-                                tint = SuccessGreenDark,
+                                tint = colorResource(R.color.systemfeedback_success_text),
                                 modifier = Modifier.size(16.dp)
                             )
 

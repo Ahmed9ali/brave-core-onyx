@@ -30,6 +30,7 @@ import com.onyx.browser.data.local.AppDatabase
 import com.onyx.browser.data.model.ShortcutItem
 import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.databinding.ActivityMainBinding
+import com.onyx.browser.ui.common.SearchEngineIconHelper
 import com.onyx.browser.ui.home.AdjustQuickActionsBottomSheet
 import com.onyx.browser.ui.home.EditShortcutDialog
 import com.onyx.browser.ui.home.ManageShortcutsBottomSheet
@@ -521,17 +522,22 @@ class HomeScreenController(
             home.statsCard.visibility = View.GONE
             home.incognitoHeader.visibility = View.VISIBLE
             home.attributionPill.visibility = View.GONE
-            home.root.setBackgroundColor(0xFF121214.toInt())
-            binding.ivIncognitoIndicator.visibility = View.VISIBLE
+            home.root.setBackgroundColor(ContextCompat.getColor(activity, R.color.primitive_private_window_10))
             binding.etUrl.hint = activity.getString(R.string.search_or_type_url)
             binding.etUrl.imeOptions = binding.etUrl.imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
         } else {
             home.incognitoHeader.visibility = View.GONE
-            binding.ivIncognitoIndicator.visibility = View.GONE
             binding.etUrl.hint = activity.getString(R.string.search_or_type_url)
             binding.etUrl.imeOptions = binding.etUrl.imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING.inv()
             applyNormalHomeChrome()
         }
+        updateHomeSearchEngineIcon(isIncognito)
+    }
+
+    private fun updateHomeSearchEngineIcon(isIncognito: Boolean) {
+        val engine = if (isIncognito) preferences.privateSearchEngine else preferences.searchEngine
+        binding.ivHomeLion.contentDescription = engine.displayName
+        SearchEngineIconHelper.loadSearchEngineIcon(activity, binding.ivHomeLion, engine)
     }
 
     private fun applyNormalHomeChrome() {

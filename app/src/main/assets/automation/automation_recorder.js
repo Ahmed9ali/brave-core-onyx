@@ -1074,8 +1074,8 @@
       el.textContent = msg;
       el.style.cssText =
         "position:fixed;z-index:2147483647;top:0;left:0;visibility:hidden;max-width:80vw;" +
-        "background:" + color + ";color:#fff;font:700 12px -apple-system,BlinkMacSystemFont,sans-serif;" +
-        "padding:5px 10px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none;" +
+        "background:" + color + ";color:{{ON_PRIMARY}};font:700 12px -apple-system,BlinkMacSystemFont,sans-serif;" +
+        "padding:5px 10px;border-radius:8px;box-shadow:0 4px 12px {{SHADOW_35}};pointer-events:none;" +
         "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;";
       host.appendChild(el);
       const w = el.offsetWidth, hgt = el.offsetHeight;
@@ -1128,7 +1128,7 @@
     const b = window.AutomationBridge;
     if (!b || !b.onElementRecorded) return false;
     try { b.onElementRecorded(JSON.stringify(item)); return true; }
-    catch (e) { S.lastBridgeError = String(e && e.message); warn("bridge call failed:", S.lastBridgeError); toast("\u26A0 bridge call failed", "#DC2626"); return false; }
+    catch (e) { S.lastBridgeError = String(e && e.message); warn("bridge call failed:", S.lastBridgeError); toast("\u26A0 bridge call failed", "{{ERROR}}"); return false; }
   }
 
   function pump() {
@@ -1144,7 +1144,7 @@
         if (!S.pending.has(item.seq) || item.__retried) return;
         item.__retried = true;
         log("NO ACK for seq " + item.seq + " (" + (item.kind || "") + " " + (item.displayLabel || "") + "): sending it again");
-        toast("\u26A0 Not saved yet \u2014 retrying", "#DC2626", targetEl);
+        toast("\u26A0 Not saved yet \u2014 retrying", "{{ERROR}}", targetEl);
         resend();
       } catch (_) {}
     }, 2500);
@@ -1153,9 +1153,9 @@
     if (!IS_TOP) {
       // child frame: hand the tap to the top page, which owns the queue Kotlin drains
       try { window.top.postMessage({ __ddgRec: "cap", payload: item }, "*"); }
-      catch (e) { toast("\u26A0 cannot reach top page", "#DC2626", targetEl); return; }
+      catch (e) { toast("\u26A0 cannot reach top page", "{{ERROR}}", targetEl); return; }
       log("sent to top page from frame " + frameKey());
-      toast("Captured \u2014 saving\u2026", "#D97706", targetEl);
+      toast("Captured \u2014 saving\u2026", "{{WARNING}}", targetEl);
       watchAck(item, targetEl, function () { try { window.top.postMessage({ __ddgRec: "cap", payload: item }, "*"); } catch (_) {} });
       return;
     }
@@ -1166,7 +1166,7 @@
     S.outbox.push(item);
     log("queued for native recorder (outbox=" + S.outbox.length + " kind=" + item.kind + ")");
     if (item.kind === "Session") return;   // the dropdown session's own bookkeeping: silent
-    toast("Captured \u2014 saving\u2026", "#D97706", targetEl);
+    toast("Captured \u2014 saving\u2026", "{{WARNING}}", targetEl);
     watchAck(item, targetEl, function () { S.outbox.push(item); });
   }
 
@@ -1522,7 +1522,7 @@
   function ignore(msg, target) {
     S.ignored++;
     log(msg);
-    toast(msg.replace(/^IGNORED \(/, "Skipped ("), "#6B7280", target);
+    toast(msg.replace(/^IGNORED \(/, "Skipped ("), "{{MUTED}}", target);
   }
 
   const lastTap = { t: 0, x: -1, y: -1 };
@@ -1857,7 +1857,7 @@
         highlightedElement = actual;
         highlightedPreviousOutline = actual.style.outline || "";
         const thisHighlight = ++highlightGeneration;
-        actual.style.outline = "3px solid #06b6d4";
+        actual.style.outline = "3px solid {{ACCENT}}";
         setTimeout(function () {
           try {
             if (highlightedElement === actual && highlightGeneration === thisHighlight) {
@@ -2066,8 +2066,8 @@
           const p = S.pending.get(d.localId);
           S.pending.delete(d.localId);
           const label = p ? p.label : "";
-          if (d.ok) { if (!/^pending/.test(String(d.msg || ""))) toast("\u2713 Recorded " + (d.msg || "") + (label ? ": " + label : ""), "#10B981", p && p.el); }
-          else if (!/^same dropdown/.test(String(d.msg || ""))) toast("\u2717 Not recorded: " + d.msg, "#DC2626", p && p.el);
+          if (d.ok) { if (!/^pending/.test(String(d.msg || ""))) toast("\u2713 Recorded " + (d.msg || "") + (label ? ": " + label : ""), "{{SUCCESS}}", p && p.el); }
+          else if (!/^same dropdown/.test(String(d.msg || ""))) toast("\u2717 Not recorded: " + d.msg, "{{ERROR}}", p && p.el);
         } else if (d.__ddgRec === "forget") {
           if (d.fid) { FORGOTTEN.add(String(d.fid)); if (lastTarget) lastTarget = null; relayForget(d.fid); }
         } else if (d.__ddgRec === "ctl") {
@@ -2264,8 +2264,8 @@
         try { p.src.postMessage({ __ddgRec: "ack", localId: p.localId, ok: !!ok, msg: msg }, "*"); } catch (_) {}
         return;
       }
-      if (ok) { if (!/^pending/.test(String(msg || ""))) toast("\u2713 Recorded " + (msg || "") + (label ? ": " + label : ""), "#10B981", p && p.el); }
-      else if (!/^same dropdown/.test(String(msg || ""))) toast("\u2717 Not recorded: " + msg, "#DC2626", p && p.el);
+      if (ok) { if (!/^pending/.test(String(msg || ""))) toast("\u2713 Recorded " + (msg || "") + (label ? ": " + label : ""), "{{SUCCESS}}", p && p.el); }
+      else if (!/^same dropdown/.test(String(msg || ""))) toast("\u2717 Not recorded: " + msg, "{{ERROR}}", p && p.el);
     };
     g.__automationRecorderHealth = function () {
       return JSON.stringify({
@@ -2314,7 +2314,7 @@
       } catch (_) {}
     }
     setInterval(adoptFrames, 700);
-    setTimeout(function () { toast("Recorder " + VERSION + (IS_TOP ? "" : " (frame " + frameKey() + ")") + " ready", "#2563EB", null); }, 400);
+    setTimeout(function () { toast("Recorder " + VERSION + (IS_TOP ? "" : " (frame " + frameKey() + ")") + " ready", "{{INFO}}", null); }, 400);
     if (!IS_TOP) { try { window.top.postMessage({ __ddgRec: "hello" }, "*"); } catch (_) {} }
     log("Recorder " + VERSION + " installed readyState=" + document.readyState + " url=" + location.href);
   } catch (err) {

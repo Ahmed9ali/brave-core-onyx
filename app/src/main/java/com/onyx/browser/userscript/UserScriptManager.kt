@@ -437,7 +437,11 @@ class UserScriptManager private constructor(private val context: Context) {
             "REQUIRE_BLOCK" to requireBlock,
             "CODE" to parsed.code
         )
-        val template = AssetScriptLoader.loadScript(context, WRAPPER_ASSET)
+        val rawTemplate = AssetScriptLoader.loadScript(context, WRAPPER_ASSET)
+        val prefs = try { BrowserPreferences.getInstance(context) } catch (_: Exception) { null }
+        val dark = prefs?.isDarkMode() ?: ((context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES)
+        val accent = try { prefs?.accentColorHex ?: com.onyx.browser.ui.theme.AccentColorManager.getDefaultAccentHex(context) } catch (_: Exception) { com.onyx.browser.ui.theme.AccentColorManager.getDefaultAccentHex(context) }
+        val template = com.onyx.browser.ui.theme.populateNalaTemplate(rawTemplate, context, dark, accent)
         // Single pass so user code containing "{{...}}" is never re-substituted
         return WRAPPER_PLACEHOLDER.replace(template) { m -> replacements[m.groupValues[1]] ?: m.value }
     }

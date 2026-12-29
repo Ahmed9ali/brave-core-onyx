@@ -60,7 +60,7 @@
             android:textColor="?android:attr/textColorSecondary"
             android:textSize="15sp" />
 
-        <!-- Action Buttons: Cancel on Left (#35363A), Clear on Right (#FF5C38) -->
+        <!-- Action Buttons: Cancel on Left (@color/schemes_surface_container_highest), Clear on Right (@color/schemes_primary) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -62,22 +63,6 @@ private data class AddressBarPalette(
     val text: Color,
     val icon: Color,
     val section: Color
-)
-
-private val AddressBarLightPalette = AddressBarPalette(
-    background = Color(0xFFFEE2D8),
-    card = Color(0xFFFFF8F6),
-    text = Color(0xFF271812),
-    icon = Color(0xFFA33E00),
-    section = Color(0xFF584239)
-)
-
-private val AddressBarDarkPalette = AddressBarPalette(
-    background = Color(0xFF362620),
-    card = Color(0xFF47352E),
-    text = Color(0xFFF9DDD2),
-    icon = Color(0xFFFFB596),
-    section = Color(0xFFDFC0B4)
 )
 
 private data class AddressBarRowItem(
@@ -156,7 +141,14 @@ fun AddressBarSettingsScreen(
     isAutoHide: Boolean,
     onAutoHideChange: (Boolean) -> Unit
 ) {
-    val palette = if (darkTheme) AddressBarDarkPalette else AddressBarLightPalette
+    val scheme = MaterialTheme.colorScheme
+    val palette = AddressBarPalette(
+        background = scheme.surfaceContainerHigh,
+        card = scheme.surfaceBright,
+        text = scheme.onSurface,
+        icon = scheme.primary,
+        section = scheme.onSurfaceVariant
+    )
     val context = LocalContext.current
     val view = LocalView.current
 
@@ -404,7 +396,7 @@ private fun AddressBarPositionCard(
                         Icon(
                             imageVector = Icons.Default.Check,
                             contentDescription = "Selected",
-                            tint = Color.White,
+                            tint = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.size(12.dp)
                         )
                     }
@@ -479,10 +471,10 @@ private fun AddressBarSwitchRow(
             checked = item.switchState,
             onCheckedChange = item.onSwitchChange,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
+                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
                 checkedTrackColor = palette.icon,
                 checkedBorderColor = Color.Transparent,
-                uncheckedThumbColor = Color.White,
+                uncheckedThumbColor = MaterialTheme.colorScheme.onPrimary,
                 uncheckedTrackColor = palette.section.copy(alpha = 0.35f),
                 uncheckedBorderColor = Color.Transparent
             )

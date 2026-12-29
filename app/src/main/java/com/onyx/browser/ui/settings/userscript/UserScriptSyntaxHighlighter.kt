@@ -1,8 +1,10 @@
 package com.onyx.browser.ui.settings.userscript
 
-import android.graphics.Color
 import android.text.Editable
+import android.content.Context
 import android.text.style.ForegroundColorSpan
+import com.onyx.browser.R
+import com.onyx.browser.ui.theme.nalaColorInt
 import java.util.regex.Pattern
 
 /**
@@ -56,27 +58,15 @@ object UserScriptSyntaxHighlighter {
         val gmApi: Int
     )
 
-    val darkColors = ThemeColors(
-        metadata = 0xFF4EC9B0.toInt(),  // Cyan / Teal
-        comment = 0xFF6A9955.toInt(),   // Muted Green
-        string = 0xFFCE9178.toInt(),    // Coral / Amber
-        number = 0xFFB5CEA8.toInt(),    // Light Green
-        keyword = 0xFF569CD6.toInt(),   // Keyword Blue
-        constant = 0xFF56B6C2.toInt(),  // Aqua / Constant
-        gmApi = 0xFFC586C0.toInt()      // Purple / Violet GM APIs
+    fun getThemeColors(context: Context, isDark: Boolean): ThemeColors = ThemeColors(
+        metadata = nalaColorInt(context, R.color.syntax_metadata, isDark),
+        comment = nalaColorInt(context, R.color.syntax_comment, isDark),
+        string = nalaColorInt(context, R.color.syntax_string, isDark),
+        number = nalaColorInt(context, R.color.syntax_number, isDark),
+        keyword = nalaColorInt(context, R.color.syntax_keyword, isDark),
+        constant = nalaColorInt(context, R.color.syntax_constant, isDark),
+        gmApi = nalaColorInt(context, R.color.syntax_gm_api, isDark)
     )
-
-    val lightColors = ThemeColors(
-        metadata = 0xFF008080.toInt(),  // Deep Teal
-        comment = 0xFF008000.toInt(),   // Forest Green
-        string = 0xFFA31515.toInt(),    // Crimson / Rust
-        number = 0xFF098658.toInt(),    // Dark Emerald
-        keyword = 0xFF0000FF.toInt(),   // Classic Blue
-        constant = 0xFF0184BC.toInt(),  // Cyan
-        gmApi = 0xFFAF00DB.toInt()      // Purple
-    )
-
-    fun getThemeColors(isDark: Boolean): ThemeColors = if (isDark) darkColors else lightColors
 
     /**
      * Highlights only the specified range within the editable text.

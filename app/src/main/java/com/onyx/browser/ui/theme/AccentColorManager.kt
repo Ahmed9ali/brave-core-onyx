@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
 import androidx.annotation.ColorInt
+import androidx.annotation.ColorRes
 import androidx.annotation.StyleRes
 import com.onyx.browser.R
 import com.onyx.browser.data.preferences.BrowserPreferences
@@ -14,21 +15,21 @@ import kotlin.math.sqrt
 data class AccentPreset(
     val id: String,
     val name: String,
-    val hex: String,
+    @ColorRes val colorRes: Int,
     @StyleRes val overlayResId: Int
 )
 
 object AccentColorManager {
 
     val PRESETS = listOf(
-        AccentPreset(BrowserPreferences.ACCENT_PRESET_ORANGE, "Orange", "#FF5C38", R.style.ThemeOverlay_Onyx_Accent_Orange),
-        AccentPreset(BrowserPreferences.ACCENT_PRESET_CRIMSON, "Crimson", "#DC4B64", R.style.ThemeOverlay_Onyx_Accent_Crimson),
-        AccentPreset(BrowserPreferences.ACCENT_PRESET_AMBER, "Amber", "#F59E0B", R.style.ThemeOverlay_Onyx_Accent_Amber),
-        AccentPreset(BrowserPreferences.ACCENT_PRESET_GREEN, "Green", "#10C888", R.style.ThemeOverlay_Onyx_Accent_Green),
-        AccentPreset(BrowserPreferences.ACCENT_PRESET_CYAN, "Cyan", "#06B6D4", R.style.ThemeOverlay_Onyx_Accent_Cyan),
-        AccentPreset(BrowserPreferences.ACCENT_PRESET_BLUE, "Blue", "#2F80ED", R.style.ThemeOverlay_Onyx_Accent_Blue),
-        AccentPreset(BrowserPreferences.ACCENT_PRESET_VIOLET, "Violet", "#8B5CF6", R.style.ThemeOverlay_Onyx_Accent_Violet),
-        AccentPreset(BrowserPreferences.ACCENT_PRESET_PINK, "Pink", "#EC4899", R.style.ThemeOverlay_Onyx_Accent_Pink)
+        AccentPreset(BrowserPreferences.ACCENT_PRESET_ORANGE, "Orange", R.color.primitive_orange_50, R.style.ThemeOverlay_Onyx_Accent_Orange),
+        AccentPreset(BrowserPreferences.ACCENT_PRESET_CRIMSON, "Crimson", R.color.schemes_error, R.style.ThemeOverlay_Onyx_Accent_Crimson),
+        AccentPreset(BrowserPreferences.ACCENT_PRESET_AMBER, "Amber", R.color.systemfeedback_warning_text, R.style.ThemeOverlay_Onyx_Accent_Amber),
+        AccentPreset(BrowserPreferences.ACCENT_PRESET_GREEN, "Green", R.color.systemfeedback_success_text, R.style.ThemeOverlay_Onyx_Accent_Green),
+        AccentPreset(BrowserPreferences.ACCENT_PRESET_CYAN, "Cyan", R.color.systemfeedback_info_text, R.style.ThemeOverlay_Onyx_Accent_Cyan),
+        AccentPreset(BrowserPreferences.ACCENT_PRESET_BLUE, "Blue", R.color.schemes_primary, R.style.ThemeOverlay_Onyx_Accent_Blue),
+        AccentPreset(BrowserPreferences.ACCENT_PRESET_VIOLET, "Violet", R.color.schemes_secondary, R.style.ThemeOverlay_Onyx_Accent_Violet),
+        AccentPreset(BrowserPreferences.ACCENT_PRESET_PINK, "Pink", R.color.schemes_tertiary, R.style.ThemeOverlay_Onyx_Accent_Pink)
     )
 
     fun applyThemeOverlay(activity: Activity) {
@@ -52,13 +53,14 @@ object AccentColorManager {
         val presetId = prefs.accentColorPreset
         if (presetId != BrowserPreferences.ACCENT_PRESET_CUSTOM) {
             if (presetId.equals(BrowserPreferences.ACCENT_PRESET_SLATE, ignoreCase = true)) {
-                return R.style.ThemeOverlay_Onyx_Accent_Cyan
+                PRESETS.find { it.id == BrowserPreferences.ACCENT_PRESET_CYAN }?.let { return it.overlayResId }
             }
             val preset = PRESETS.find { it.id.equals(presetId, ignoreCase = true) }
             if (preset != null) return preset.overlayResId
         }
-        val customColor = getAccentColor(prefs)
-        return findClosestPreset(customColor).overlayResId
+        val fallback = prefs.appContext.getColor(R.color.schemes_primary)
+        val customColor = parseColorOrFallback(prefs.accentColorHex, fallback)
+        return findClosestPreset(prefs.appContext, customColor).overlayResId
     }
 
     @ColorInt
@@ -75,16 +77,29 @@ object AccentColorManager {
 
     @ColorInt
     fun getAccentColor(prefs: BrowserPreferences): Int {
-        val hex = prefs.accentColorHex
-        return parseColorOrFallback(hex, BrowserPreferences.DEFAULT_ACCENT_HEX)
+        val context = prefs.appContext
+        val presetId = prefs.accentColorPreset
+        if (presetId != BrowserPreferences.ACCENT_PRESET_CUSTOM) {
+            if (presetId.equals(BrowserPreferences.ACCENT_PRESET_SLATE, ignoreCase = true)) {
+                PRESETS.find { it.id == BrowserPreferences.ACCENT_PRESET_CYAN }?.let { return context.getColor(it.colorRes) }
+            }
+            val preset = PRESETS.find { it.id.equals(presetId, ignoreCase = true) }
+            if (preset != null) return context.getColor(preset.colorRes)
+        }
+        return parseColorOrFallback(prefs.accentColorHex, context.getColor(R.color.schemes_primary))
     }
 
-    fun parseColorOrFallback(hex: String, fallback: String = BrowserPreferences.DEFAULT_ACCENT_HEX): Int {
+    fun getDefaultAccentHex(context: Context): String {
+        val color = 0xFFFFFF and context.getColor(R.color.schemes_primary)
+        return "#" + color.toString(16).padStart(6, '0').uppercase()
+    }
+
+    fun parseColorOrFallback(hex: String, @ColorInt fallback: Int): Int {
         return try {
             val formatted = if (hex.startsWith("#")) hex else "#$hex"
             Color.parseColor(formatted)
         } catch (_: Exception) {
-            Color.parseColor(fallback)
+            fallback
         }
     }
 
@@ -103,19 +118,19 @@ object AccentColorManager {
             return prefs.accentColorHex
         }
         val preset = PRESETS.find { it.id.equals(presetId, ignoreCase = true) }
-        return preset?.name ?: prefs.accentColorHex
+        return preset?.name ?: getDefaultAccentHex(prefs.appContext)
     }
 
-    private fun findClosestPreset(@ColorInt color: Int): AccentPreset {
+    private fun findClosestPreset(context: Context, @ColorInt color: Int): AccentPreset {
         var minDistance = Double.MAX_VALUE
-        var closest = PRESETS[0]
+        var closest = PRESETS.first()
 
         val r1 = Color.red(color)
         val g1 = Color.green(color)
         val b1 = Color.blue(color)
 
         for (preset in PRESETS) {
-            val presetColor = Color.parseColor(preset.hex)
+            val presetColor = context.getColor(preset.colorRes)
             val r2 = Color.red(presetColor)
             val g2 = Color.green(presetColor)
             val b2 = Color.blue(presetColor)

@@ -60,6 +60,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -507,29 +508,24 @@ private data class BraveMenuPalette(
     val footerIconDisabled: Color
 )
 
-private val LightBraveMenuPalette = BraveMenuPalette(
-    surface = Color(0xFFFFFFFF),
-    label = Color(0xFF1C1C1D),
-    icon = Color(0xFF47454F),
-    separator = Color(0xFFF0EEEE),
-    footerBgEnabled = Color(0xFFF3F1F1),
-    footerBgDisabled = Color(0xFFE3E3E4),
-    footerIconEnabled = Color(0xFF1C1C1D),
-    footerIconDisabled = Color(0xFF989898)
-)
+@Composable
+private fun rememberBraveMenuPalette(): BraveMenuPalette {
+    val scheme = MaterialTheme.colorScheme
+    return remember(scheme) {
+        BraveMenuPalette(
+            surface = scheme.surfaceContainerHigh,
+            label = scheme.onSurface,
+            icon = scheme.onSurfaceVariant,
+            separator = scheme.outlineVariant,
+            footerBgEnabled = scheme.surfaceContainerHighest,
+            footerBgDisabled = scheme.surfaceVariant,
+            footerIconEnabled = scheme.onSurface,
+            footerIconDisabled = scheme.onSurface.copy(alpha = 0.38f)
+        )
+    }
+}
 
-private val DarkBraveMenuPalette = BraveMenuPalette(
-    surface = Color(0xFF2B2B2F),
-    label = Color(0xFFF2F2F5),
-    icon = Color(0xFFE3E3E7),
-    separator = Color.White.copy(alpha = 0.09f),
-    footerBgEnabled = Color(0xFF3A3A40),
-    footerBgDisabled = Color(0xFF343439),
-    footerIconEnabled = Color(0xFFF2F2F5),
-    footerIconDisabled = Color(0xFF77777D)
-)
-
-private val LocalBraveMenuPalette = staticCompositionLocalOf { LightBraveMenuPalette }
+private val LocalBraveMenuPalette = staticCompositionLocalOf<BraveMenuPalette?> { null }
 
 @Composable
 fun BrowserFloatingMenuLayout(
@@ -583,7 +579,7 @@ fun BrowserFloatingMenuLayout(
     }
     val context = LocalContext.current
     val scrollState = rememberScrollState()
-    val palette = if (isDark) DarkBraveMenuPalette else LightBraveMenuPalette
+    val palette = rememberBraveMenuPalette()
     val showUnavailable: (Int) -> Unit = { messageRes ->
         onDismiss()
         Toast.makeText(context.applicationContext, messageRes, Toast.LENGTH_SHORT).show()
@@ -593,7 +589,7 @@ fun BrowserFloatingMenuLayout(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.4f * menuAlpha.value))
+                .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.4f * menuAlpha.value))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -905,7 +901,7 @@ fun BrowserFloatingMenuLayout(
 
 @Composable
 private fun BraveMenuGroupDivider() {
-    val palette = LocalBraveMenuPalette.current
+    val palette = LocalBraveMenuPalette.current ?: rememberBraveMenuPalette()
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -932,7 +928,7 @@ private fun BraveMenuRow(
     iconTint: Color? = null,
     trailing: (@Composable () -> Unit)? = null
 ) {
-    val palette = LocalBraveMenuPalette.current
+    val palette = LocalBraveMenuPalette.current ?: rememberBraveMenuPalette()
     val resolvedIconTint = iconTint ?: palette.icon
     Row(
         modifier = Modifier
@@ -989,7 +985,7 @@ private fun BraveMenuIconAction(
     testTag: String,
     onClick: () -> Unit
 ) {
-    val palette = LocalBraveMenuPalette.current
+    val palette = LocalBraveMenuPalette.current ?: rememberBraveMenuPalette()
     val background = if (enabled) palette.footerBgEnabled else palette.footerBgDisabled
     val tint = if (enabled) palette.footerIconEnabled else palette.footerIconDisabled
     Box(
@@ -1138,8 +1134,8 @@ private fun AddTabToGroupDialog(
     var newGroupTitle by remember { mutableStateOf("") }
     var selectedColorHex by remember { mutableStateOf(TabGroupItem.DEFAULT_COLOR_ORANGE) }
 
-    val dialogSurface = if (isDark) Color(0xFF2B2B2F) else MaterialTheme.colorScheme.surface
-    val accentOutline = if (isDark) Color.White.copy(alpha = 0.12f) else Color.Black.copy(alpha = 0.10f)
+    val dialogSurface = MaterialTheme.colorScheme.surfaceContainerHigh
+    val accentOutline = MaterialTheme.colorScheme.outlineVariant
 
     Dialog(onDismissRequest = onDismiss) {
         Surface(
@@ -1188,21 +1184,22 @@ private fun AddTabToGroupDialog(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
+                        val fallbackColor = MaterialTheme.colorScheme.primary
                         rows.forEach { rowColors ->
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceEvenly
                             ) {
                                 rowColors.forEach { hex ->
-                                    val swatchColor = remember(hex) {
+                                    val swatchColor = remember(hex, fallbackColor) {
                                         try {
                                             Color(android.graphics.Color.parseColor(hex))
                                         } catch (_: Exception) {
-                                            Color(0xFFFF5C38)
+                                            fallbackColor
                                         }
                                     }
                                     val isSelected = selectedColorHex.equals(hex, ignoreCase = true)
-                                    val checkTint = if (swatchColor.luminance() > 0.55f) Color.Black else Color.White
+                                    val checkTint = if (swatchColor.luminance() > 0.55f) colorResource(R.color.primitive_neutral_0) else colorResource(R.color.primitive_neutral_100)
                                     Box(
                                         modifier = Modifier
                                             .size(40.dp)
@@ -1274,12 +1271,13 @@ private fun AddTabToGroupDialog(
                             .verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
+                        val fallbackGroupColor = MaterialTheme.colorScheme.primary
                         groups.forEach { group ->
-                            val dotColor = remember(group.colorHex) {
+                            val dotColor = remember(group.colorHex, fallbackGroupColor) {
                                 try {
                                     Color(android.graphics.Color.parseColor(group.colorHex))
                                 } catch (_: Exception) {
-                                    Color(0xFFFF5C38)
+                                    fallbackGroupColor
                                 }
                             }
                             val isCurrent = group.id == currentGroupId

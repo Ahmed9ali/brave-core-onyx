@@ -7,42 +7,42 @@
   <title>Error</title>
   <style>
     :root {
-      --background-color: #FFFFFF;
-      --heading-color: #202124;
-      --text-color: #5F6368;
-      --error-code-color: #5F6368;
-      --link-color: #FF5C38;
-      --primary-btn-bg: #FF5C38;
-      --primary-btn-text: #FFFFFF;
-      --primary-btn-active: #E04825;
+      --background-color: {{LIGHT_BACKGROUND}};
+      --heading-color: {{LIGHT_HEADING}};
+      --text-color: {{LIGHT_TEXT}};
+      --error-code-color: {{LIGHT_ERROR_CODE}};
+      --link-color: {{ACCENT}};
+      --primary-btn-bg: {{ACCENT}};
+      --primary-btn-text: {{LIGHT_ON_PRIMARY}};
+      --primary-btn-active: {{ACCENT_ACTIVE_LIGHT}};
       --secondary-btn-bg: transparent;
-      --secondary-btn-text: #FF5C38;
-      --secondary-btn-border: #DADCE0;
-      --secondary-btn-active: #F1F3F4;
-      --card-bg: #F8F9FA;
-      --card-border: #DADCE0;
-      --danger-color: #D93025;
-      --icon-color: #5F6368;
+      --secondary-btn-text: {{ACCENT}};
+      --secondary-btn-border: {{LIGHT_OUTLINE_VARIANT}};
+      --secondary-btn-active: {{LIGHT_SURFACE_CONTAINER_HIGH}};
+      --card-bg: {{LIGHT_SURFACE}};
+      --card-border: {{LIGHT_OUTLINE_VARIANT}};
+      --danger-color: {{LIGHT_ERROR}};
+      --icon-color: {{LIGHT_ON_SURFACE_VARIANT}};
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --background-color: #202124;
-        --heading-color: #E8EAED;
-        --text-color: #9AA0A6;
-        --error-code-color: #9AA0A6;
-        --link-color: #FF5C38;
-        --primary-btn-bg: #FF5C38;
-        --primary-btn-text: #FFFFFF;
-        --primary-btn-active: #E04825;
+        --background-color: {{DARK_BACKGROUND}};
+        --heading-color: {{DARK_HEADING}};
+        --text-color: {{DARK_TEXT}};
+        --error-code-color: {{DARK_ERROR_CODE}};
+        --link-color: {{ACCENT}};
+        --primary-btn-bg: {{ACCENT}};
+        --primary-btn-text: {{DARK_ON_PRIMARY}};
+        --primary-btn-active: {{ACCENT_ACTIVE_DARK}};
         --secondary-btn-bg: transparent;
-        --secondary-btn-text: #FF5C38;
-        --secondary-btn-border: #5F6368;
-        --secondary-btn-active: #303134;
-        --card-bg: #303134;
-        --card-border: #3C4043;
-        --danger-color: #F28B82;
-        --icon-color: #9AA0A6;
+        --secondary-btn-text: {{ACCENT}};
+        --secondary-btn-border: {{DARK_OUTLINE_VARIANT}};
+        --secondary-btn-active: {{DARK_SURFACE_CONTAINER_HIGH}};
+        --card-bg: {{DARK_SURFACE}};
+        --card-border: {{DARK_OUTLINE_VARIANT}};
+        --danger-color: {{DARK_ERROR}};
+        --icon-color: {{DARK_ON_SURFACE_VARIANT}};
       }
     }
 
@@ -194,7 +194,7 @@
     }
 
     .wayback-btn:active {
-      background: rgba(26, 115, 232, 0.12);
+      background: {{ACCENT_HOVER_BG}};
     }
 
     /* Buttons / Nav */

@@ -1,5 +1,6 @@
 package com.onyx.browser.automation
 
+import androidx.compose.material3.MaterialTheme
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -199,7 +200,7 @@ private fun RecordingStepRow(step: RecordedStep) {
         Text("${step.sequenceIndex}. ${step.displayLabel}", color = AutomationTheme.colors.text.primary, fontFamily = VarelaRound, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         if (step.isField && step.fieldType.isNotBlank()) { RecordingChip(step.fieldType, compact = true) {}; Spacer(Modifier.width(6.dp)) }
         else if (step.isField && !step.verified) { RecordingChip("Assign", compact = true) { showPicker = true }; Spacer(Modifier.width(6.dp)) }
-        Text(if (step.verified) "✓" else "✗", color = if (step.verified) Color(0xFF2E7D32) else Color(0xFFD32F2F),
+        Text(if (step.verified) "✓" else "✗", color = if (step.verified) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             fontFamily = VarelaRound, fontSize = 14.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp))
         Text("×", color = AutomationTheme.colors.text.secondary, fontSize = 16.sp, modifier = Modifier.clickable { AutomationEngine.removeRecordedStep(step.id) }.padding(4.dp))
     }
@@ -446,7 +447,7 @@ private fun HudRunSetupPanel() {
             if (selectedGroups.isEmpty() && !needsData) {
                 Text("This script needs no data: it only repeats the choices it remembers.", color = AutomationTheme.colors.text.secondary, fontSize = 13.sp)
             } else if (selectedGroups.isEmpty()) {
-                Text("Data not selected. Edit script to assign data.", color = Color.Red, fontSize = 13.sp)
+                Text("Data not selected. Edit script to assign data.", color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
             } else {
                 Box(modifier = Modifier.fillMaxWidth().background(AutomationTheme.colors.backgrounds.background, RoundedCornerShape(8.dp)).padding(12.dp)) {
                     Text(selectedGroups.joinToString(", "), fontFamily = VarelaRound, fontSize = 14.sp, fontWeight = FontWeight.Medium)
@@ -497,10 +498,10 @@ private fun HudRunSetupPanel() {
         
         if (missingGroups.isNotEmpty()) {
             Spacer(Modifier.height(6.dp))
-            Text("Group(s) ${missingGroups.joinToString(", ")} deleted. Edit script.", color = Color.Red, fontSize = 11.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            Text("Group(s) ${missingGroups.joinToString(", ")} deleted. Edit script.", color = MaterialTheme.colorScheme.error, fontSize = 11.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         } else if (hasNoUnusedData) {
             Spacer(Modifier.height(6.dp))
-            Text("All selected recurring groups are empty or used.", color = Color.Red, fontSize = 11.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            Text("All selected recurring groups are empty or used.", color = MaterialTheme.colorScheme.error, fontSize = 11.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
     }
 }

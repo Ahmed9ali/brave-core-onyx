@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -104,26 +105,16 @@ fun SearchOverlayContent(
     onPageCopy: () -> Unit,
     onPageEdit: () -> Unit,
 ) {
-    val palette = remember(darkTheme, accentColor) {
-        if (darkTheme) {
-            SearchOverlayPalette(
-                background = Color(0xFF121214),
-                card = Color(0xFF1C1C1E),
-                textPrimary = Color(0xFFF2F2F7),
-                textSecondary = Color(0xFFA1A1A6),
-                divider = Color(0xFF121214),
-                accent = accentColor,
-            )
-        } else {
-            SearchOverlayPalette(
-                background = Color(0xFFF3F1F1),
-                card = Color(0xFFFFFFFF),
-                textPrimary = Color(0xFF1C1C1D),
-                textSecondary = Color(0xFF47454F),
-                divider = Color(0xFFF3F1F1),
-                accent = accentColor,
-            )
-        }
+    val scheme = MaterialTheme.colorScheme
+    val palette = remember(scheme) {
+        SearchOverlayPalette(
+            background = scheme.background,
+            card = scheme.surfaceContainerHigh,
+            textPrimary = scheme.onSurface,
+            textSecondary = scheme.onSurfaceVariant,
+            divider = scheme.outlineVariant,
+            accent = scheme.primary,
+        )
     }
 
     val trimmedQuery = state.query.trim()

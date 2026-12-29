@@ -16,6 +16,7 @@
 
 package com.onyx.browser.automation
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -127,7 +128,7 @@ fun PasteDataScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        color = if (type == DataGroupType.DEFAULT) Color(0xFFE0F2FE) else Color(0xFFFCE7F3),
+                        color = if (type == DataGroupType.DEFAULT) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.tertiaryContainer,
                         shape = RoundedCornerShape(12.dp)
                     )
                     .padding(16.dp)
@@ -135,7 +136,7 @@ fun PasteDataScreen(
                 Column {
                     Text(
                         text = if (type == DataGroupType.DEFAULT) "Creating Default Data" else "Creating Recurring Data",
-                        color = if (type == DataGroupType.DEFAULT) Color(0xFF0369A1) else Color(0xFFBE185D),
+                        color = if (type == DataGroupType.DEFAULT) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onTertiaryContainer,
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         fontFamily = VarelaRound
@@ -147,7 +148,7 @@ fun PasteDataScreen(
                         } else {
                             "This data is consumed 1-by-1 (e.g., Emails, Phone numbers)."
                         },
-                        color = if (type == DataGroupType.DEFAULT) Color(0xFF0369A1).copy(alpha = 0.8f) else Color(0xFFBE185D).copy(alpha = 0.8f),
+                        color = if (type == DataGroupType.DEFAULT) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f),
                         fontSize = 13.sp,
                         fontFamily = VarelaRound
                     )
@@ -246,9 +247,9 @@ fun PasteDataScreen(
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = AutomationTheme.colors.brand.accentBlue,
-                    contentColor = Color.White,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
                     disabledContainerColor = AutomationTheme.colors.text.disabled,
-                    disabledContentColor = Color.White,
+                    disabledContentColor = MaterialTheme.colorScheme.onPrimary,
                 ),
                 shape = shape,
             ) {
@@ -258,7 +259,7 @@ fun PasteDataScreen(
                     } else {
                         stringResource(R.string.automation_save)
                     },
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     fontFamily = VarelaRound,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,

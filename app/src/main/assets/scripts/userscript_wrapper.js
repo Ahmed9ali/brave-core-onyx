@@ -318,11 +318,11 @@ function __usRenderMenuButton() {
     if (!__btn) {
       __btn = document.createElement('div');
       __btn.id = '__us_menu_btn';
-      __btn.style.cssText = 'position:fixed;right:14px;bottom:80px;z-index:2147483647;width:38px;height:38px;border-radius:19px;background:rgba(30,30,34,0.88);backdrop-filter:blur(10px);color:#fff;display:flex;align-items:center;justify-content:center;font:16px sans-serif;box-shadow:0 3px 10px rgba(0,0,0,0.45);cursor:pointer;user-select:none;border:1px solid rgba(255,255,255,0.12);';
+      __btn.style.cssText = 'position:fixed;right:14px;bottom:80px;z-index:2147483647;width:38px;height:38px;border-radius:19px;background:{{SURFACE_HIGH}};backdrop-filter:blur(10px);color:{{ON_SURFACE}};display:flex;align-items:center;justify-content:center;font:16px sans-serif;box-shadow:0 3px 10px {{SHADOW_45}};cursor:pointer;user-select:none;border:1px solid {{OUTLINE}};';
       __btn.textContent = '\u2699';
       var __menu = document.createElement('div');
       __menu.id = '__us_menu_list';
-      __menu.style.cssText = 'position:fixed;right:14px;bottom:126px;z-index:2147483647;background:#202024;color:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.55);display:none;min-width:180px;max-width:280px;font:13px sans-serif;overflow:hidden;border:1px solid rgba(255,255,255,0.1);';
+      __menu.style.cssText = 'position:fixed;right:14px;bottom:126px;z-index:2147483647;background:{{SURFACE_HIGH}};color:{{ON_SURFACE}};border-radius:12px;box-shadow:0 4px 16px {{SHADOW_55}};display:none;min-width:180px;max-width:280px;font:13px sans-serif;overflow:hidden;border:1px solid {{OUTLINE}};';
       (document.body || document.documentElement).appendChild(__btn);
       (document.body || document.documentElement).appendChild(__menu);
       __btn.addEventListener('click', function(e) {
@@ -340,7 +340,7 @@ function __usRenderMenuButton() {
         var __cmd = window.__usRuntime.menuCommands[__mid];
         var __item = document.createElement('div');
         __item.textContent = __cmd.caption;
-        __item.style.cssText = 'padding:11px 16px;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:background 0.15s;';
+        __item.style.cssText = 'padding:11px 16px;border-bottom:1px solid {{OUTLINE}};cursor:pointer;transition:background 0.15s;';
         __item.addEventListener('click', function(e) {
           e.stopPropagation();
           __menuEl.style.display = 'none';

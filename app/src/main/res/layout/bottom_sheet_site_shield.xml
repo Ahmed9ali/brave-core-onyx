@@ -134,7 +134,7 @@
                     android:layout_width="16dp"
                     android:layout_height="16dp"
                     app:srcCompat="@drawable/ic_chevron_right"
-                    app:tint="#9AA0A6" />
+                    app:tint="@color/schemes_on_surface_variant" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -234,7 +234,7 @@
                         android:layout_width="16dp"
                         android:layout_height="16dp"
                         app:srcCompat="@drawable/ic_chevron_right"
-                        app:tint="#9AA0A6" />
+                        app:tint="@color/schemes_on_surface_variant" />
                 </LinearLayout>
 
                 <View
@@ -285,7 +285,7 @@
                         android:layout_width="16dp"
                         android:layout_height="16dp"
                         app:srcCompat="@drawable/ic_chevron_right"
-                        app:tint="#9AA0A6" />
+                        app:tint="@color/schemes_on_surface_variant" />
                 </LinearLayout>
 
                 <View
@@ -336,7 +336,7 @@
                         android:layout_width="16dp"
                         android:layout_height="16dp"
                         app:srcCompat="@drawable/ic_chevron_right"
-                        app:tint="#9AA0A6" />
+                        app:tint="@color/schemes_on_surface_variant" />
                 </LinearLayout>
 
                 <View
@@ -387,7 +387,7 @@
                         android:layout_width="16dp"
                         android:layout_height="16dp"
                         app:srcCompat="@drawable/ic_chevron_right"
-                        app:tint="#9AA0A6" />
+                        app:tint="@color/schemes_on_surface_variant" />
                 </LinearLayout>
 
                 <View

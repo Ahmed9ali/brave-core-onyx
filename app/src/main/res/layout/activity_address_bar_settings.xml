@@ -150,7 +150,7 @@
                                         android:layout_height="13dp"
                                         android:layout_gravity="center"
                                         app:srcCompat="@drawable/ic_check"
-                                        app:tint="#FFFFFF" />
+                                        app:tint="@color/primitive_neutral_100" />
                                 </FrameLayout>
                             </FrameLayout>
                         </LinearLayout>
@@ -233,7 +233,7 @@
                                         android:layout_height="13dp"
                                         android:layout_gravity="center"
                                         app:srcCompat="@drawable/ic_check"
-                                        app:tint="#FFFFFF" />
+                                        app:tint="@color/primitive_neutral_100" />
                                 </FrameLayout>
                             </FrameLayout>
                         </LinearLayout>

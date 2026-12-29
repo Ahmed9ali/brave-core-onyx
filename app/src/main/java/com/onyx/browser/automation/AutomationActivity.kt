@@ -16,6 +16,8 @@
 
 package com.onyx.browser.automation
 
+import com.onyx.browser.ui.theme.nalaColorInt
+import com.onyx.browser.R
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color as AndroidColor
@@ -52,17 +54,9 @@ class AutomationActivity : ComponentActivity() {
                 if (!view.isInEditMode) {
                     SideEffect {
                         // Status Bar
-                        window.statusBarColor = if (isLight) {
-                            AndroidColor.parseColor("#FFFFFF")
-                        } else {
-                            AndroidColor.parseColor("#1C1C1E")
-                        }
-                        // Navigation Bar
-                        window.navigationBarColor = if (isLight) {
-                            AndroidColor.parseColor("#F2F2F7")
-                        } else {
-                            AndroidColor.parseColor("#111111")
-                        }
+                        val windowBackground = nalaColorInt(this@AutomationActivity, R.color.schemes_background, !isLight)
+                        window.statusBarColor = windowBackground
+                        window.navigationBarColor = windowBackground
                         // Light/Dark Icons
                         val controller = WindowCompat.getInsetsController(window, view)
                         controller.isAppearanceLightStatusBars = isLight

@@ -19,8 +19,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
@@ -379,22 +377,6 @@ private data class ShieldsPalette(
     val section: Color
 )
 
-private val ShieldsLightPalette = ShieldsPalette(
-    background = Color(0xFFFEE2D8),
-    card = Color(0xFFFFF8F6),
-    text = Color(0xFF271812),
-    icon = Color(0xFFA33E00),
-    section = Color(0xFF584239)
-)
-
-private val ShieldsDarkPalette = ShieldsPalette(
-    background = Color(0xFF362620),
-    card = Color(0xFF47352E),
-    text = Color(0xFFF9DDD2),
-    icon = Color(0xFFFFB596),
-    section = Color(0xFFDFC0B4)
-)
-
 private data class ShieldsItem(
     val title: String,
     val icon: ImageVector,
@@ -457,25 +439,15 @@ fun ShieldsScreen(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val palette = remember(darkTheme, context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val scheme = if (darkTheme) {
-                dynamicDarkColorScheme(context)
-            } else {
-                dynamicLightColorScheme(context)
-            }
-            ShieldsPalette(
-                background = scheme.surfaceContainerHigh,
-                card = scheme.surfaceBright,
-                text = scheme.onSurface,
-                icon = scheme.primary,
-                section = scheme.onSurfaceVariant
-            )
-        } else if (darkTheme) {
-            ShieldsDarkPalette
-        } else {
-            ShieldsLightPalette
-        }
+    val scheme = MaterialTheme.colorScheme
+    val palette = remember(darkTheme, scheme) {
+        ShieldsPalette(
+            background = scheme.surfaceContainerHigh,
+            card = scheme.surfaceBright,
+            text = scheme.onSurface,
+            icon = scheme.primary,
+            section = scheme.onSurfaceVariant
+        )
     }
 
     SideEffect {
@@ -853,7 +825,7 @@ private fun ShieldsRow(
                 checked = switchState,
                 onCheckedChange = item.onSwitchChange,
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = Color.White,
+                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
                     checkedTrackColor = palette.icon,
                     checkedBorderColor = Color.Transparent,
                     uncheckedThumbColor = palette.section,

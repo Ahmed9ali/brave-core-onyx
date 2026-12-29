@@ -120,7 +120,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                     <View
@@ -177,7 +177,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                     <View
@@ -233,7 +233,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                     <View
@@ -289,7 +289,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                     <View
@@ -345,7 +345,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                     <View
@@ -401,7 +401,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                 </LinearLayout>
@@ -480,7 +480,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                     <View
@@ -537,7 +537,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                     <View
@@ -593,7 +593,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                     <View
@@ -650,7 +650,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                 </LinearLayout>
@@ -755,7 +755,7 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             app:srcCompat="@drawable/ic_chevron_right"
-                            app:tint="#9AA0A6" />
+                            app:tint="@color/schemes_on_surface_variant" />
                     </LinearLayout>
 
                 </LinearLayout>

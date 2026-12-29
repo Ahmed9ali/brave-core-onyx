@@ -20,8 +20,8 @@
           android:endX="48.613"
           android:endY="152.939"
           android:type="linear">
-        <item android:offset="0" android:color="#002A2ADE"/>
-        <item android:offset="1" android:color="#3F2A2ADE"/>
+        <item android:offset="0" android:color="@color/nala_primary_alpha_0"/>
+        <item android:offset="1" android:color="@color/nala_primary_alpha_25"/>
       </gradient>
     </aapt:attr>
   </path>
@@ -29,13 +29,13 @@
       android:pathData="M31.274,71.106L31.273,71.107C30.766,71.379 30.159,71.013 30.159,70.444V28.743C30.159,28.33 30.5,27.989 30.913,27.989H61.999C62.412,27.989 62.753,28.33 62.753,28.743V70.444C62.753,71.013 62.147,71.379 61.639,71.107L61.639,71.106L47.573,63.561L47.571,63.56C46.869,63.186 46.043,63.186 45.341,63.56L45.34,63.561L31.274,71.106Z"
       android:strokeLineJoin="round"
       android:strokeWidth="1.6"
-      android:fillColor="#00000000"
-      android:strokeColor="#545FF8"
+      android:fillColor="@android:color/transparent"
+      android:strokeColor="@color/schemes_primary"
       android:strokeLineCap="round"/>
   <path
       android:pathData="M33.867,24H66.641V67.215"
       android:strokeWidth="1.6"
-      android:fillColor="#00000000"
-      android:strokeColor="#545FF8"
+      android:fillColor="@android:color/transparent"
+      android:strokeColor="@color/schemes_primary"
       android:strokeLineCap="round"/>
 </vector>

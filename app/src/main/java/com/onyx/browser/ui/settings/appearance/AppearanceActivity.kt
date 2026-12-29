@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.RadioButton
@@ -33,8 +34,6 @@ import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -67,22 +66,6 @@ private data class Palette(
     val text: Color,
     val icon: Color,
     val section: Color
-)
-
-private val LightPalette = Palette(
-    background = Color(0xFFFEE2D8),
-    card = Color(0xFFFFF8F6),
-    text = Color(0xFF271812),
-    icon = Color(0xFFA33E00),
-    section = Color(0xFF584239)
-)
-
-private val DarkPalette = Palette(
-    background = Color(0xFF362620),
-    card = Color(0xFF47352E),
-    text = Color(0xFFF9DDD2),
-    icon = Color(0xFFFFB596),
-    section = Color(0xFFDFC0B4)
 )
 
 private data class AppearanceItem(
@@ -211,25 +194,15 @@ fun AppearanceScreen(
 ) {
     val context = LocalContext.current
     val view = LocalView.current
-    val palette = remember(darkTheme, context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val scheme = if (darkTheme) {
-                dynamicDarkColorScheme(context)
-            } else {
-                dynamicLightColorScheme(context)
-            }
-            Palette(
-                background = scheme.surfaceContainerHigh,
-                card = scheme.surfaceBright,
-                text = scheme.onSurface,
-                icon = scheme.primary,
-                section = scheme.onSurfaceVariant
-            )
-        } else if (darkTheme) {
-            DarkPalette
-        } else {
-            LightPalette
-        }
+    val scheme = MaterialTheme.colorScheme
+    val palette = remember(darkTheme, scheme) {
+        Palette(
+            background = scheme.surfaceContainerHigh,
+            card = scheme.surfaceBright,
+            text = scheme.onSurface,
+            icon = scheme.primary,
+            section = scheme.onSurfaceVariant
+        )
     }
     var showThemeScreen by rememberSaveable { mutableStateOf(false) }
 
@@ -614,7 +587,7 @@ private fun AppearanceRow(
                 checked = switchState,
                 onCheckedChange = item.onSwitchChange,
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = Color.White,
+                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
                     checkedTrackColor = palette.icon,
                     checkedBorderColor = Color.Transparent,
                     uncheckedThumbColor = palette.section,

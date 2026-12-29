@@ -1,5 +1,6 @@
 package com.onyx.browser.ui.widget
 
+import com.onyx.browser.ui.theme.nalaColorInt
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -65,8 +66,8 @@ class SearchWidgetProvider : AppWidgetProvider() {
 
             // Evaluate system dark/light configuration so icon tint matches launcher theme
             val isSystemDark = (Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-            val iconTint = if (isSystemDark) Color.parseColor("#E8EAED") else Color.parseColor("#5F6368")
-            val textColor = if (isSystemDark) Color.parseColor("#9AA0A6") else Color.parseColor("#5F6368")
+            val iconTint = nalaColorInt(context, R.color.schemes_on_surface, isSystemDark)
+            val textColor = nalaColorInt(context, R.color.schemes_on_surface_variant, isSystemDark)
 
             // Explicitly set text and color for launcher theme synchronization
             views.setTextViewText(R.id.widget_search_text, context.getString(R.string.search_or_type_url))

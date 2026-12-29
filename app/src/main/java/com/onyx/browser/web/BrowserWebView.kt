@@ -94,8 +94,12 @@ class BrowserWebView @JvmOverloads constructor(
     }
 
     private fun loadAutomationRecorderAsset(): String? = try {
-        context.assets.open("automation/automation_dropdown.js").bufferedReader().use { it.readText() } + "\n;\n" +
+        val raw = context.assets.open("automation/automation_dropdown.js").bufferedReader().use { it.readText() } + "\n;\n" +
             context.assets.open("automation/automation_recorder.js").bufferedReader().use { it.readText() }
+        val prefs = try { com.onyx.browser.data.preferences.BrowserPreferences.getInstance(context) } catch (_: Exception) { null }
+        val dark = prefs?.isDarkMode() ?: ((context.resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES)
+        val accent = try { prefs?.accentColorHex ?: com.onyx.browser.ui.theme.AccentColorManager.getDefaultAccentHex(context) } catch (_: Exception) { com.onyx.browser.ui.theme.AccentColorManager.getDefaultAccentHex(context) }
+        com.onyx.browser.ui.theme.populateNalaTemplate(raw, context, dark, accent)
     } catch (_: Exception) {
         null
     }

@@ -936,7 +936,7 @@ class ScriptCodeEditorView @JvmOverloads constructor(
 
         isApplyingSyntaxSpans = true
         try {
-            val colors = UserScriptSyntaxHighlighter.getThemeColors(isDarkTheme)
+            val colors = UserScriptSyntaxHighlighter.getThemeColors(getContext(), isDarkTheme)
             UserScriptSyntaxHighlighter.highlightRange(ed, startOffset, endOffset, colors)
             highlightedStart = startOffset
             highlightedEnd = endOffset
@@ -1709,11 +1709,7 @@ fun UserScriptEditorScreen(
                 val textColor = MaterialTheme.colorScheme.onSurface.toArgb()
                 val hintColor = MaterialTheme.colorScheme.onSurfaceVariant.toArgb()
                 val surfaceColor = MaterialTheme.colorScheme.surface.toArgb()
-                val gutterBgColor = if (isDark) {
-                    android.graphics.Color.parseColor("#121212")
-                } else {
-                    android.graphics.Color.parseColor("#F2F2F4")
-                }
+                val gutterBgColor = MaterialTheme.colorScheme.surfaceContainerHigh.toArgb()
                 val gutterTextColor = MaterialTheme.colorScheme.onSurfaceVariant.toArgb()
                 val accentColor = MaterialTheme.colorScheme.primary.toArgb()
 

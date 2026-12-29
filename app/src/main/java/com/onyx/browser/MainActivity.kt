@@ -3501,8 +3501,17 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         return if (::navigationCoordinator.isInitialized) {
             navigationCoordinator.parseUrlOrExtract(text)
         } else {
-            preferences.searchEngine.buildSearchUrl(text.trim())
+            getActiveSearchEngine().buildSearchUrl(text.trim())
         }
+    }
+
+    fun getActiveSearchEngine(): SearchEngine {
+        val isIncognito = if (::tabManager.isInitialized) {
+            tabManager.activeTab.value?.isIncognito == true
+        } else {
+            false
+        }
+        return if (isIncognito) preferences.privateSearchEngine else preferences.searchEngine
     }
 
     private fun enforceHighRefreshRate() {

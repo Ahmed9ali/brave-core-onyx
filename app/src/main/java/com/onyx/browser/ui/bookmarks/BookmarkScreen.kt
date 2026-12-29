@@ -35,6 +35,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -61,6 +62,7 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -108,59 +110,39 @@ private data class BookmarkPalette(
     val dialogScrim: Color,
 )
 
-private val LightBookmarkPalette = BookmarkPalette(
-    background = Color(0xFFFFFFFF),
-    rowSelected = Color(0xFFF2F2F3),
-    iconBg = Color(0xFFF2F2F3),
-    title = Color(0xFF1C1C1D),
-    description = Color(0xFF464649),
-    folderIcon = Color(0xFFC4C7C5),
-    folderSpecialBg = Color(0xFFDFE4F6),
-    folderSpecialTint = Color(0xFF303A68),
-    accent = Color(0xFF434FCF),
-    iconTint = Color(0xFF47454F),
-    searchBg = Color(0xFFF2F0F0),
-    searchHint = Color(0xFF47454F),
-    popupBg = Color(0xFFF3F1F1),
-    popupDivider = Color(0xFFD5D4D4),
-    rowMenuBg = Color(0xFFFFFFFF),
-    disabledText = Color(0xFFA2A0A0),
-    disabledBg = Color(0xFFE3E3E3),
-    disabledOnBg = Color(0xFFA2A2A2),
-    checkDisabled = Color(0xFFB2AFB3),
-    outline = Color(0xFF79747E),
-    fieldHint = Color(0xFF47454F),
-    dialogBg = Color(0xFFFFFFFF),
-    dialogScrim = Color(0x20000000),
-)
+@Composable
+private fun rememberBookmarkPalette(): BookmarkPalette {
+    val scheme = MaterialTheme.colorScheme
+    return remember(scheme) {
+        BookmarkPalette(
+            background = scheme.background,
+            rowSelected = scheme.surfaceContainerHigh,
+            iconBg = scheme.surfaceVariant,
+            title = scheme.onSurface,
+            description = scheme.onSurfaceVariant,
+            folderIcon = scheme.outline,
+            folderSpecialBg = scheme.primaryContainer,
+            folderSpecialTint = scheme.onPrimaryContainer,
+            accent = scheme.primary,
+            iconTint = scheme.onSurfaceVariant,
+            searchBg = scheme.surfaceContainerHighest,
+            searchHint = scheme.onSurfaceVariant,
+            popupBg = scheme.surfaceContainerHigh,
+            popupDivider = scheme.outlineVariant,
+            rowMenuBg = scheme.surfaceContainerHigh,
+            disabledText = scheme.onSurface.copy(alpha = 0.38f),
+            disabledBg = scheme.surfaceVariant,
+            disabledOnBg = scheme.onSurface.copy(alpha = 0.38f),
+            checkDisabled = scheme.onSurface.copy(alpha = 0.38f),
+            outline = scheme.outline,
+            fieldHint = scheme.onSurfaceVariant,
+            dialogBg = scheme.surfaceContainerHigh,
+            dialogScrim = scheme.scrim.copy(alpha = 0.32f)
+        )
+    }
+}
 
-private val DarkBookmarkPalette = BookmarkPalette(
-    background = Color(0xFF161616),
-    rowSelected = Color(0xFF2C2C2C),
-    iconBg = Color(0xFF252525),
-    title = Color(0xFFE8EAED),
-    description = Color(0xFF9AA0A6),
-    folderIcon = Color(0xFF8A8F98),
-    folderSpecialBg = Color(0xFF24304A),
-    folderSpecialTint = Color(0xFFA8C7FA),
-    accent = Color(0xFFA8C7FA),
-    iconTint = Color(0xFFC9CDD6),
-    searchBg = Color(0xFF252525),
-    searchHint = Color(0xFF9AA0A6),
-    popupBg = Color(0xFF262628),
-    popupDivider = Color(0xFF3A3A3E),
-    rowMenuBg = Color(0xFF262628),
-    disabledText = Color(0xFF6B6F76),
-    disabledBg = Color(0xFF343438),
-    disabledOnBg = Color(0xFF77777D),
-    checkDisabled = Color(0xFF6B6F76),
-    outline = Color(0xFF5F6368),
-    fieldHint = Color(0xFF9AA0A6),
-    dialogBg = Color(0xFF202020),
-    dialogScrim = Color(0x99000000),
-)
-
-private val LocalBookmarkPalette = staticCompositionLocalOf { LightBookmarkPalette }
+private val LocalBookmarkPalette = staticCompositionLocalOf<BookmarkPalette?> { null }
 
 private enum class BookmarkSortOrder {
     MANUAL, NEWEST, OLDEST, LAST_OPENED, ALPHA, REVERSE_ALPHA
@@ -195,7 +177,7 @@ fun BookmarkScreen(
     onExport: () -> Unit,
     onToast: (String) -> Unit,
 ) {
-    val palette = if (isDark) DarkBookmarkPalette else LightBookmarkPalette
+    val palette = rememberBookmarkPalette()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -636,7 +618,7 @@ private fun BookmarkTopBar(
     onDeleteSelected: () -> Unit,
     onMoveSelected: () -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     Column(
         Modifier
             .fillMaxWidth()
@@ -776,7 +758,7 @@ private fun BookmarkBarAction(
     modifier: Modifier = Modifier.size(48.dp),
     enabled: Boolean = true,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     val tint = if (enabled) palette.iconTint else palette.disabledText
     Box(
         modifier = modifier.clickable(enabled = enabled, onClick = onClick),
@@ -797,7 +779,7 @@ private fun BookmarkSearchRow(
     onQueryChange: (String) -> Unit,
     onClose: () -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     Row(
         Modifier
             .fillMaxWidth()
@@ -911,7 +893,7 @@ private fun BookmarkRow(
     onLongClick: () -> Unit,
     onMoreClick: (Int, Int) -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     val rowCorner = if (isVisual) 16.dp else 8.dp
     val iconSize = if (isVisual) 80.dp else 48.dp
     val iconCorner = if (isVisual) 16.dp else 24.dp
@@ -1057,14 +1039,26 @@ private fun BookmarkSiteIcon(
     url: String,
     size: androidx.compose.ui.unit.Dp,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     val res = brandIconFor(url)
     val shape = RoundedCornerShape(size * 0.28f)
+    val tileColors = listOf(
+        colorResource(R.color.primitive_primary_40),
+        colorResource(R.color.primitive_orange_50),
+        colorResource(R.color.primitive_green_40),
+        colorResource(R.color.primitive_tertiary_35),
+        colorResource(R.color.primitive_yellow_40),
+        colorResource(R.color.primitive_blue_40),
+        colorResource(R.color.primitive_red_40),
+        colorResource(R.color.primitive_secondary_40)
+    )
+    val seed = url.ifEmpty { title }
+    val tileColor = tileColors[Math.floorMod(seed.hashCode(), tileColors.size)]
     Box(
         modifier = Modifier
             .size(size)
             .clip(shape)
-            .background(if (res == null) fallbackTileColor(url.ifEmpty { title }) else Color(0x33FFFFFF)),
+            .background(if (res == null) tileColor else colorResource(R.color.primitive_neutral_100).copy(alpha = 0.2f)),
         contentAlignment = Alignment.Center,
     ) {
         if (res != null) {
@@ -1080,7 +1074,7 @@ private fun BookmarkSiteIcon(
                 ?: '?'
             Text(
                 text = letter.toString(),
-                color = Color.White,
+                color = colorResource(R.color.primitive_neutral_100),
                 fontSize = (size.value * 0.42f).sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
@@ -1091,7 +1085,7 @@ private fun BookmarkSiteIcon(
 
 @Composable
 private fun BookmarkEmptyState(isReadingList: Boolean) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     val title = if (isReadingList) {
         "You’ll find your reading list here"
     } else {
@@ -1153,7 +1147,7 @@ private fun BookmarkFilterPopup(
     onSort: (BookmarkSortOrder) -> Unit,
     onView: (BookmarkViewMode) -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     val topOffset = 1
     val provider = remember(anchorTop) {
         object : PopupPositionProvider {
@@ -1215,7 +1209,7 @@ private fun BookmarkFilterPopup(
 
 @Composable
 private fun FilterRow(label: String, enabled: Boolean, checked: Boolean, onClick: () -> Unit) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     Row(
         Modifier
             .fillMaxWidth()
@@ -1252,7 +1246,7 @@ private fun BookmarkMorePopup(
     onImport: () -> Unit,
     onExport: () -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     val provider = remember(anchorTop, anchorRight) {
         object : PopupPositionProvider {
             override fun calculatePosition(
@@ -1302,7 +1296,7 @@ private fun BookmarkRowMenuPopup(
     onOpenInNewTab: () -> Unit,
     onOpenIncognito: () -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     val provider = remember(anchorTop, anchorRight) {
         object : PopupPositionProvider {
             override fun calculatePosition(
@@ -1350,7 +1344,7 @@ private fun BookmarkRowMenuPopup(
 
 @Composable
 private fun RowMenuRow(label: String, enabled: Boolean, onClick: () -> Unit) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     Row(
         Modifier
             .fillMaxWidth()
@@ -1375,7 +1369,7 @@ private fun BookmarkCreateFolderDialog(
     onDismiss: () -> Unit,
     onSave: (String) -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     var title by remember { mutableStateOf("") }
     Dialog(
         onDismissRequest = onDismiss,
@@ -1501,7 +1495,7 @@ private fun BookmarkPillButton(
     width: androidx.compose.ui.unit.Dp,
     onClick: () -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     Box(
         Modifier
             .width(width)
@@ -1519,7 +1513,7 @@ private fun BookmarkPillButton(
         ) {
             Text(
                 label,
-                color = if (enabled) Color.White else palette.disabledOnBg,
+                color = if (enabled) MaterialTheme.colorScheme.onPrimary else palette.disabledOnBg,
                 fontSize = 16.sp,
                 lineHeight = 21.sp,
                 fontWeight = FontWeight.Medium,
@@ -1541,7 +1535,7 @@ private fun BookmarkEditScreen(
     onMove: (id: Long, folderId: Long) -> Unit,
     onToast: (String) -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     val isNew = bookmark == null
     val isFolder = bookmark?.isFolder == true
     var titleText by remember(bookmark?.id) { mutableStateOf(bookmark?.title.orEmpty()) }
@@ -1755,7 +1749,7 @@ private fun BookmarkMoveScreen(
     onDismiss: () -> Unit,
     onMove: (Long) -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     var selectedId by remember { mutableStateOf<Long?>(null) }
     val rootFolders = allBookmarks
         .filter { it.isFolder && it.parentId == 0L && it.id !in excludedIds }
@@ -1869,7 +1863,7 @@ private fun MoveFolderRow(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    val palette = LocalBookmarkPalette.current
+    val palette = LocalBookmarkPalette.current ?: rememberBookmarkPalette()
     Row(
         Modifier
             .fillMaxWidth()
@@ -1974,14 +1968,4 @@ private fun urlHost(url: String): String {
         .substringAfterLast('@')
         .substringBefore(':')
         .lowercase()
-}
-
-private val tilePalette: List<Long> = listOf(
-    0xFF545FF8, 0xFFFB542B, 0xFF26B47F, 0xFF9B59B6,
-    0xFFE67E22, 0xFF1ABC9C, 0xFFE74C3C, 0xFF3498DB,
-)
-
-private fun fallbackTileColor(seed: String): Color {
-    val color = tilePalette[(seed.hashCode() and 0x7fffffff) % tilePalette.size]
-    return Color(color)
 }

@@ -70,6 +70,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
@@ -947,7 +948,7 @@ fun DownloadsScreen(
     val isSelectionMode = selectedIds.isNotEmpty()
     val context = androidx.compose.ui.platform.LocalContext.current
     val view = LocalView.current
-    val background = if (darkTheme) MaterialTheme.colorScheme.surface else Color(0xFFFAF8FF)
+    val background = MaterialTheme.colorScheme.background
 
     SideEffect {
         val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
@@ -1070,7 +1071,7 @@ fun DownloadsScreen(
             HorizontalDivider(
                 modifier = Modifier.fillMaxWidth(),
                 thickness = 1.dp,
-                color = if (darkTheme) Color(0xFF3D3D45) else Color(0xFFE2E2E9)
+                color = MaterialTheme.colorScheme.outlineVariant
             )
 
             if (downloads.isEmpty()) {
@@ -1134,7 +1135,7 @@ fun DownloadsScreen(
 
 @Composable
 private fun DownloadEmptyState(darkTheme: Boolean) {
-    val textColor = if (darkTheme) Color(0xFFE8EAED) else Color(0xFF44464F)
+    val textColor = MaterialTheme.colorScheme.onSurfaceVariant
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -1189,9 +1190,9 @@ private fun DownloadsSearchTopBar(
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
-    val fieldColor = if (darkTheme) Color(0xFF333439) else Color(0xFFF2F0F0)
-    val textColor = if (darkTheme) Color(0xFFE8EAED) else Color(0xFF47454F)
-    val hintColor = if (darkTheme) Color(0xFF9AA0A6) else Color(0xFF47454F)
+    val fieldColor = MaterialTheme.colorScheme.surfaceContainerHighest
+    val textColor = MaterialTheme.colorScheme.onSurface
+    val hintColor = MaterialTheme.colorScheme.onSurfaceVariant
 
     LaunchedEffect(Unit) {
         focusRequester.requestFocus()
@@ -1913,7 +1914,7 @@ fun DownloadDetailsSheet(
                 DetailPropertyRow(
                     label = "File Status",
                     value = if (fileExists) "Available on storage" else "File deleted or moved",
-                    valueColor = if (fileExists) Color(0xFF2E7D32) else MaterialTheme.colorScheme.error
+                    valueColor = if (fileExists) colorResource(R.color.systemfeedback_success_text) else MaterialTheme.colorScheme.error
                 )
 
                 DetailPropertyRow(
@@ -1987,13 +1988,13 @@ fun DownloadDetailsSheet(
                                 .fillMaxWidth()
                                 .padding(top = 8.dp),
                             shape = RoundedCornerShape(8.dp),
-                            color = if (isMatch) Color(0xFFE8F5E9) else MaterialTheme.colorScheme.errorContainer
+                            color = if (isMatch) colorResource(R.color.systemfeedback_success_background) else MaterialTheme.colorScheme.errorContainer
                         ) {
                             Text(
                                 text = if (isMatch) "✓ Checksum MATCHES successfully" else "✗ Checksum MISMATCH — hash does not match",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
-                                color = if (isMatch) Color(0xFF2E7D32) else MaterialTheme.colorScheme.onErrorContainer,
+                                color = if (isMatch) colorResource(R.color.systemfeedback_success_text) else MaterialTheme.colorScheme.onErrorContainer,
                                 modifier = Modifier.padding(12.dp)
                             )
                         }

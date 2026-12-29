@@ -14,6 +14,12 @@ class SearchPreferences(private val browserPrefs: BrowserPreferences) {
             browserPrefs.searchEngine = value
         }
 
+    var privateSearchEngine: SearchEngine
+        get() = browserPrefs.privateSearchEngine
+        set(value) {
+            browserPrefs.privateSearchEngine = value
+        }
+
     var isSearchSuggestionsEnabled: Boolean
         get() = browserPrefs.isSearchSuggestionsEnabled
         set(value) {

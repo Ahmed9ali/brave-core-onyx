@@ -6,8 +6,8 @@
     android:viewportHeight="24">
     <!-- Crescent Moon (Lucide outline) -->
     <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/primitive_neutral_100"
         android:strokeWidth="2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"

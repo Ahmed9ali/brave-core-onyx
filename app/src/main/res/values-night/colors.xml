@@ -1,91 +1,178 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Onyx Primary & Accents (Dark Mode: Orange #FF5C38) -->
-    <color name="primary">#FF5C38</color>
-    <color name="primary_variant">#E04A27</color>
-    <color name="on_primary">#FFFFFF</color>
-    <color name="secondary">#FF5C38</color>
-    <color name="on_secondary">#FFFFFF</color>
 
-    <!-- Search Widget Colors (Dark Theme - Chrome / Pixel Stadium Pill) -->
-    <color name="widget_background">#303134</color>
-    <color name="widget_stroke">#3C4043</color>
-    <color name="widget_text">#9AA0A6</color>
-    <color name="widget_icon">#E8EAED</color>
-    <color name="widget_container_bg">#303134</color>
-    <color name="widget_container_stroke">#3C4043</color>
-    <color name="widget_surface_bg">#303134</color>
-    <color name="widget_surface_stroke">#3C4043</color>
-    <color name="widget_badge_bg">#303134</color>
-    <color name="widget_badge_stroke">#3C4043</color>
-    <color name="widget_ripple">#33FFFFFF</color>
+    <!-- ================================================================ -->
+    <!-- Layer 2: Material 3 schemes_* (dark overrides)                   -->
+    <!-- ================================================================ -->
 
-    <!-- Tab Switcher (Dark Theme: Quetta-inspired Theme) -->
-    <color name="tab_switcher_bg">#131314</color>
-    <color name="tab_switcher_accent">#FF5C38</color>
-    <color name="tab_pill_container_bg">#202022</color>
-    <color name="tab_pill_stroke">#2E3033</color>
-    <color name="tab_card_bg">#1D1E20</color>
-    <color name="tab_card_stroke">#2C2D30</color>
-    <color name="tab_card_header_bg">#252628</color>
-    <color name="tab_text_primary">#E8EAED</color>
-    <!-- Homepage & Box-Type Colors matching Quetta reference design (#1C1C1E & #333439) -->
-    <color name="homepage_bg">#1C1C1E</color>
-    <color name="top_bar_box_color">#333439</color>
-    <color name="top_bar_box_stroke">#45474F</color>
-    <color name="shortcut_tile_bg">#333439</color>
-    <color name="popup_menu_stroke">#2E3033</color>
+    <color name="schemes_surface_tint">@color/primitive_primary_80</color>
+    <color name="schemes_primary">@color/primitive_primary_80</color>
+    <color name="schemes_on_primary">#20197f</color>
+    <color name="schemes_primary_container">@color/primitive_primary_30</color>
+    <color name="schemes_on_primary_container">@color/primitive_primary_90</color>
 
-    <!-- Dialog Prompts & Action Button Colors -->
-    <color name="dialog_clear_data_bg">#282A2D</color>
-    <color name="dialog_close_all_tabs_bg">#282A2D</color>
-    <color name="dialog_search_engine_bg">#282A2D</color>
-    <color name="btn_cancel_bg">#35363A</color>
-    <color name="btn_clear_bg">#FF5C38</color>
-    <color name="btn_apply_text">#1C1C1E</color>
-    <color name="google_blue">#8AB4F8</color>
-    <color name="green_success">#81C995</color>
-    <color name="red_danger">#F28B82</color>
-    <color name="warning_banner_bg">#20F28B82</color>
-    <color name="warning_banner_stroke">#40F28B82</color>
-    <color name="warning_banner_title">#F28B82</color>
+    <color name="schemes_secondary">@color/primitive_secondary_80</color>
+    <color name="schemes_on_secondary">@color/primitive_secondary_20</color>
+    <color name="schemes_secondary_container">@color/primitive_secondary_30</color>
+    <color name="schemes_on_secondary_container">@color/primitive_secondary_90</color>
 
-    <!-- Settings Screen (#161616 matte charcoal canvas & #202020 card containers) -->
-    <color name="settings_canvas_bg">#161616</color>
-    <color name="settings_card_bg">#202020</color>
-    <color name="settings_card_stroke">#2C2C2C</color>
-    <!-- Settings text colors — dark mode -->
-    <color name="settings_title_text">#FFFFFFFF</color>
-    <color name="settings_subtitle_text">#9AA0A6</color>
-    <color name="address_bar_tile_selected_bg">#2C2D30</color>
-    <color name="address_bar_tile_unselected_bg">#1D1E20</color>
-    <color name="address_bar_tile_unselected_stroke">#28292C</color>
+    <color name="schemes_tertiary">@color/primitive_tertiary_80</color>
+    <color name="schemes_on_tertiary">@color/primitive_tertiary_20</color>
+    <color name="schemes_tertiary_container">@color/primitive_tertiary_30</color>
+    <color name="schemes_on_tertiary_container">@color/primitive_tertiary_90</color>
 
-    <!-- History Screen Colors — Dark mode -->
-    <color name="history_icon_placeholder_bg">#2C2D30</color>
-    <color name="history_icon_placeholder_tint">#E8EAED</color>
-    <color name="home_card_bg">#66000000</color>
-    <color name="home_shortcut_circle_bg">#EEEDF4</color>
-    <color name="home_stat_orange">#FF7654</color>
-    <color name="home_stat_blue">#96A5F1</color>
-    <color name="home_stat_blue_unit">#BCC6F3</color>
-    <color name="home_icon_tint">#C2C4CF</color>
-    <color name="home_add_icon_tint">#47454F</color>
-    <color name="home_letter_color">#202124</color>
-    <color name="home_attribution_bg">#33000000</color>
-    <color name="home_top_bar_bg">#1C1C1E</color>
-    <color name="home_search_bar_bg">#333439</color>
-    <color name="home_search_text">#E8EAED</color>
-    <color name="home_search_hint">#9AA0A6</color>
-    <color name="home_wallpaper_start">#070B1A</color>
-    <color name="home_wallpaper_center">#10204A</color>
-    <color name="home_wallpaper_end">#0B1226</color>
-    <color name="bottom_nav_bg">#1C1C1E</color>
-    <color name="search_page_bg">#121214</color>
-    <color name="search_page_field_bg">#1C1C1E</color>
-    <color name="search_page_card_bg">#1C1C1E</color>
-    <color name="search_page_text_primary">#F2F2F7</color>
-    <color name="search_page_text_secondary">#A1A1A6</color>
-    <color name="search_page_divider">#2C2C2E</color>
+    <color name="schemes_error">@color/primitive_red_80</color>
+    <color name="schemes_on_error">@color/primitive_red_20</color>
+    <color name="schemes_error_container">@color/primitive_red_30</color>
+    <color name="schemes_on_error_container">@color/primitive_red_90</color>
+
+    <color name="schemes_background">@color/primitive_neutral_4</color>
+    <color name="schemes_on_background">@color/primitive_neutral_90</color>
+    <color name="schemes_surface">@color/primitive_neutral_4</color>
+    <color name="schemes_on_surface">@color/primitive_neutral_90</color>
+
+    <color name="schemes_surface_variant">@color/primitive_neutral_30</color>
+    <color name="schemes_on_surface_variant">@color/primitive_neutral_80</color>
+    <color name="schemes_outline">@color/primitive_neutral_60</color>
+    <color name="schemes_outline_variant">@color/primitive_neutral_30</color>
+    <color name="schemes_shadow">@color/primitive_neutral_0</color>
+    <color name="schemes_scrim">@color/primitive_neutral_0</color>
+
+    <color name="schemes_inverse_surface">@color/primitive_neutral_90</color>
+    <color name="schemes_inverse_on_surface">@color/primitive_neutral_20</color>
+    <color name="schemes_inverse_primary">@color/primitive_primary_40</color>
+
+    <color name="schemes_surface_dim">@color/primitive_neutral_6</color>
+    <color name="schemes_surface_bright">@color/primitive_neutral_25</color>
+    <color name="schemes_surface_container_lowest">@color/primitive_neutral_4</color>
+    <color name="schemes_surface_container_low">@color/primitive_neutral_5</color>
+    <color name="schemes_surface_container">@color/primitive_neutral_12</color>
+    <color name="schemes_surface_container_high">@color/primitive_neutral_17</color>
+    <color name="schemes_surface_container_highest">@color/primitive_neutral_22</color>
+
+    <!-- ================================================================ -->
+    <!-- Layer 3: Leo semantics (dark overrides)                          -->
+    <!-- ================================================================ -->
+
+    <color name="text_primary">@color/schemes_on_surface</color>
+    <color name="text_secondary">@color/schemes_on_surface_variant</color>
+    <color name="text_tertiary">@color/primitive_neutral_60</color>
+    <color name="text_interactive">@color/schemes_primary</color>
+    <color name="text_disabled">#80E4E4E5</color>
+
+    <color name="icon_default">@color/schemes_on_surface_variant</color>
+    <color name="icon_secondary">@color/primitive_neutral_40</color>
+    <color name="icon_interactive">@color/schemes_primary</color>
+    <color name="icon_disabled">#80C9C9CA</color>
+
+    <color name="divider_faint">@color/primitive_neutral_20</color>
+    <color name="divider_subtle">@color/primitive_neutral_20</color>
+    <color name="divider_strong">@color/primitive_neutral_30</color>
+    <color name="divider_interactive">@color/primitive_primary_30</color>
+
+    <color name="container_background">@color/primitive_neutral_10</color>
+    <color name="container_highlight">@color/primitive_neutral_15</color>
+    <color name="container_interactive">@color/primitive_primary_15</color>
+    <color name="container_disabled">@color/primitive_neutral_15</color>
+
+    <color name="page_background">@color/primitive_neutral_5</color>
+
+    <color name="button_background">@color/schemes_primary</color>
+    <color name="button_disabled">#33E4E4E5</color>
+    <color name="button_background_10">#19BCC6F3</color>
+
+    <color name="systemfeedback_info_text">@color/primitive_blue_70</color>
+    <color name="systemfeedback_info_background">@color/primitive_blue_15</color>
+    <color name="systemfeedback_success_text">@color/primitive_green_70</color>
+    <color name="systemfeedback_success_background">@color/primitive_green_15</color>
+    <color name="systemfeedback_warning_text">@color/primitive_yellow_70</color>
+    <color name="systemfeedback_warning_background">@color/primitive_yellow_15</color>
+    <color name="systemfeedback_error_text">@color/primitive_red_70</color>
+    <color name="systemfeedback_error_background">@color/primitive_red_15</color>
+
+    <color name="material_primary_20">@color/primitive_primary_20</color>
+
+    <!-- ================================================================ -->
+    <!-- Brave-specific tokens (brave_colors.xml night)                   -->
+    <!-- ================================================================ -->
+
+    <color name="brave_theme_color">#fb542b</color>
+    <color name="brave_link">#a0a5eb</color>
+    <color name="menu_icon_color">#f0f2ff</color>
+    <color name="url_text_primary">#e3e3e8</color>
+
+    <color name="toolbar_background_color_for_ntp">#1f1f1f</color>
+    <color name="location_bar_background_color_for_ntp">#383839</color>
+
+    <color name="brave_stats_ads_color">#ff7654</color>
+    <color name="brave_stats_data_saved_color">@color/primitive_primary_70</color>
+    <color name="brave_stats_data_saved_value_text_color">@color/primitive_primary_80</color>
+    <color name="brave_stats_title_color">#84889c</color>
+    <color name="brave_stats_text_color">#f0f2ff</color>
+    <color name="brave_state_time_count_color">#f0f2ff</color>
+    <color name="brave_stats_bg_color">#1e2029</color>
+    <color name="brave_stats_bg_color_20_alpha">#33F0F2FF</color>
+    <color name="brave_stats_close_button_color">#f0f2ff</color>
+    <color name="brave_stats_radio_group_bg">#17171f</color>
+    <color name="brave_stats_radio_button_active">#3b3e4f</color>
+    <color name="brave_blue_tint_color">#737ade</color>
+
+    <color name="bookmark_menu_bg_color">#2e3039</color>
+    <color name="bookmark_menu_text_color">#c2c4cf</color>
+
+    <color name="quick_action_search_and_bookmark_widget_bookmark_bg_color">#ffffff</color>
+    <color name="quick_action_search_and_bookmark_widget_text_color">#ced0db</color>
+    <color name="quick_action_search_and_bookmark_widget_tint">#f0f2ff</color>
+
+    <color name="shield_toggle_button_tint">#f0f2ff</color>
+    <color name="shield_text_color">#f0f2ff</color>
+    <color name="qr_button_color">@color/primitive_neutral_20</color>
+
+    <color name="news_settings_item_highlight">@color/material_primary_20</color>
+    <color name="open_yt_dialog_bg">@color/primitive_neutral_0</color>
+    <color name="news_settings_title_color">#f0f2ff</color>
+    <color name="news_settings_subtitle_color">#c2c4cf</color>
+
+    <color name="brave_sync_bg_secondary_color">#212529</color>
+    <color name="brave_sync_border_color">@color/primitive_neutral_20</color>
+    <color name="brave_set_default_dialog_text_color">#ffffff</color>
+
+    <color name="primary_20">#271e93</color>
+
+    <!-- ================================================================ -->
+    <!-- Legacy aliases mapped onto Nala semantic tokens (dark)           -->
+    <!-- ================================================================ -->
+    <color name="incognito_purple">@color/primitive_tertiary_80</color>
+    <color name="green_success">@color/primitive_green_70</color>
+    <color name="google_blue">@color/primitive_blue_70</color>
+    <color name="home_stat_orange">@color/primitive_orange_70</color>
+    <color name="home_stat_blue">@color/primitive_primary_80</color>
+    <color name="home_stat_blue_unit">@color/primitive_primary_90</color>
+    <color name="home_wallpaper_start">@color/primitive_primary_10</color>
+    <color name="home_wallpaper_center">@color/primitive_primary_15</color>
+    <color name="home_wallpaper_end">@color/primitive_primary_20</color>
+    <color name="primary_variant">@color/primitive_primary_60</color>
+    <color name="primary_variant_dark">@color/primitive_primary_70</color>
+
+    <color name="syntax_metadata">@color/primitive_blue_70</color>
+    <color name="syntax_comment">@color/primitive_green_70</color>
+    <color name="syntax_string">@color/primitive_orange_70</color>
+    <color name="syntax_number">@color/primitive_green_80</color>
+    <color name="syntax_keyword">@color/primitive_primary_80</color>
+    <color name="syntax_constant">@color/primitive_secondary_80</color>
+    <color name="syntax_gm_api">@color/primitive_tertiary_80</color>
+
+    <!-- Alpha tokens derived from Nala semantic colors -->
+    <color name="nala_scrim_alpha_30">#4D000000</color>
+    <color name="nala_scrim_alpha_35">#59000000</color>
+    <color name="nala_scrim_alpha_40">#66000000</color>
+    <color name="nala_scrim_alpha_50">#80000000</color>
+    <color name="nala_scrim_alpha_90">#E6000000</color>
+    <color name="nala_on_primary_alpha_5">#0DFFFFFF</color>
+    <color name="nala_on_primary_alpha_20">#33FFFFFF</color>
+    <color name="nala_on_primary_alpha_25">#40FFFFFF</color>
+    <color name="nala_primary_alpha_0">#00BCC6F3</color>
+    <color name="nala_primary_alpha_25">#3FBCC6F3</color>
+    <color name="nala_error_alpha_10">#1AFCB4AA</color>
+    <color name="nala_error_alpha_40">#66FCB4AA</color>
 </resources>
-

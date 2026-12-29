@@ -97,8 +97,7 @@ class WebErrorBridge(
             val q = query?.trim() ?: ""
             if (q.isNotEmpty()) {
                 (activity as? MainActivity)?.let { mainAct ->
-                    val prefs = com.onyx.browser.data.preferences.BrowserPreferences.getInstance(mainAct)
-                    val url = prefs.searchEngine.buildSearchUrl(q)
+                    val url = mainAct.getActiveSearchEngine().buildSearchUrl(q)
                     mainAct.performSearchOrLoad(url)
                 }
             }

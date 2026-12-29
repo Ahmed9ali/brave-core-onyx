@@ -3,6 +3,7 @@ package com.onyx.browser.data.preferences
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatDelegate
+import com.onyx.browser.R
 import com.onyx.browser.data.model.SearchEngine
 import com.onyx.browser.data.model.QuickActionItem
 import com.onyx.browser.data.model.ShortcutItem
@@ -28,6 +29,12 @@ enum class SitePermissionState {
 }
 
 class BrowserPreferences private constructor(private val context: Context) {
+
+    val appContext: Context
+        get() = context
+
+    private val defaultAccentHex: String
+        get() = "#" + (0xFFFFFF and context.getColor(R.color.schemes_primary)).toString(16).padStart(6, '0').uppercase()
 
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -199,6 +206,16 @@ class BrowserPreferences private constructor(private val context: Context) {
             prefs.edit().putString(KEY_SEARCH_ENGINE, value.id).apply()
         }
 
+    var privateSearchEngine: SearchEngine
+        get() {
+            val id = prefs.getString(KEY_PRIVATE_SEARCH_ENGINE, null)
+            if (id.isNullOrBlank()) return searchEngine
+            return SearchEngine.fromId(id, getCustomSearchEngines())
+        }
+        set(value) {
+            prefs.edit().putString(KEY_PRIVATE_SEARCH_ENGINE, value.id).apply()
+        }
+
     var clearDataTimeRangeIndex: Int
         get() = prefs.getInt(KEY_CLEAR_DATA_TIME_RANGE, 2).coerceIn(0, 5)
         set(value) {
@@ -218,15 +235,39 @@ class BrowserPreferences private constructor(private val context: Context) {
         }
 
     var clearDataCookies: Boolean
-        get() = prefs.getBoolean(KEY_CLEAR_DATA_COOKIES, false)
+        get() = prefs.getBoolean(KEY_CLEAR_DATA_COOKIES, true)
         set(value) {
             prefs.edit().putBoolean(KEY_CLEAR_DATA_COOKIES, value).apply()
         }
 
     var clearDataCache: Boolean
-        get() = prefs.getBoolean(KEY_CLEAR_DATA_CACHE, false)
+        get() = prefs.getBoolean(KEY_CLEAR_DATA_CACHE, true)
         set(value) {
             prefs.edit().putBoolean(KEY_CLEAR_DATA_CACHE, value).apply()
+        }
+
+    var clearDataPasswords: Boolean
+        get() = prefs.getBoolean(KEY_CLEAR_DATA_PASSWORDS, false)
+        set(value) {
+            prefs.edit().putBoolean(KEY_CLEAR_DATA_PASSWORDS, value).apply()
+        }
+
+    var clearDataAutofill: Boolean
+        get() = prefs.getBoolean(KEY_CLEAR_DATA_AUTOFILL, false)
+        set(value) {
+            prefs.edit().putBoolean(KEY_CLEAR_DATA_AUTOFILL, value).apply()
+        }
+
+    var clearDataSiteSettings: Boolean
+        get() = prefs.getBoolean(KEY_CLEAR_DATA_SITE_SETTINGS, false)
+        set(value) {
+            prefs.edit().putBoolean(KEY_CLEAR_DATA_SITE_SETTINGS, value).apply()
+        }
+
+    var clearDataAutomation: Boolean
+        get() = prefs.getBoolean(KEY_CLEAR_DATA_AUTOMATION, false)
+        set(value) {
+            prefs.edit().putBoolean(KEY_CLEAR_DATA_AUTOMATION, value).apply()
         }
 
     var themeMode: Int
@@ -236,13 +277,13 @@ class BrowserPreferences private constructor(private val context: Context) {
         }
 
     var accentColorPreset: String
-        get() = prefs.getString(KEY_ACCENT_COLOR_PRESET, ACCENT_PRESET_ORANGE) ?: ACCENT_PRESET_ORANGE
+        get() = prefs.getString(KEY_ACCENT_COLOR_PRESET, ACCENT_PRESET_BLUE) ?: ACCENT_PRESET_BLUE
         set(value) {
             prefs.edit().putString(KEY_ACCENT_COLOR_PRESET, value).apply()
         }
 
     var accentColorHex: String
-        get() = prefs.getString(KEY_ACCENT_COLOR_HEX, DEFAULT_ACCENT_HEX) ?: DEFAULT_ACCENT_HEX
+        get() = prefs.getString(KEY_ACCENT_COLOR_HEX, null) ?: defaultAccentHex
         set(value) {
             val formatted = if (value.startsWith("#")) value.uppercase() else "#${value.uppercase()}"
             prefs.edit().putString(KEY_ACCENT_COLOR_HEX, formatted).apply()
@@ -2664,6 +2705,9 @@ class BrowserPreferences private constructor(private val context: Context) {
             if (prefs.getString(KEY_SEARCH_ENGINE, "") == id) {
                 searchEngine = SearchEngine.BRAVE
             }
+            if (prefs.getString(KEY_PRIVATE_SEARCH_ENGINE, "") == id) {
+                privateSearchEngine = SearchEngine.BRAVE
+            }
         }
     }
 
@@ -2859,7 +2903,6 @@ class BrowserPreferences private constructor(private val context: Context) {
         const val THEME_LIGHT = 2
         const val THEME_DYNAMIC = 0 // Legacy alias to THEME_SYSTEM
 
-        const val DEFAULT_ACCENT_HEX = "#FF5C38"
         const val KEY_ACCENT_COLOR_PRESET = "pref_accent_color_preset"
         const val KEY_ACCENT_COLOR_HEX = "pref_accent_color_hex"
 
@@ -2889,6 +2932,7 @@ class BrowserPreferences private constructor(private val context: Context) {
         const val COOKIE_BLOCK_ALL = 2
 
         const val KEY_SEARCH_ENGINE = "pref_search_engine"
+        const val KEY_PRIVATE_SEARCH_ENGINE = "pref_private_search_engine"
         const val KEY_THEME_MODE = "pref_theme_mode"
         const val APP_PROMO_LIST_ID = "mobile_app_promo"
         const val KEY_CLEAR_DATA_TIME_RANGE = "pref_clear_data_time_range"
@@ -2896,6 +2940,10 @@ class BrowserPreferences private constructor(private val context: Context) {
         const val KEY_CLEAR_DATA_TABS = "pref_clear_data_tabs"
         const val KEY_CLEAR_DATA_COOKIES = "pref_clear_data_cookies"
         const val KEY_CLEAR_DATA_CACHE = "pref_clear_data_cache"
+        const val KEY_CLEAR_DATA_PASSWORDS = "pref_clear_data_passwords"
+        const val KEY_CLEAR_DATA_AUTOFILL = "pref_clear_data_autofill"
+        const val KEY_CLEAR_DATA_SITE_SETTINGS = "pref_clear_data_site_settings"
+        const val KEY_CLEAR_DATA_AUTOMATION = "pref_clear_data_automation"
         const val KEY_ADBLOCK_ENABLED = "pref_adblock_enabled"
         const val KEY_BLOCKING_LEVEL = "pref_blocking_level"
         const val KEY_AGGRESSIVE_DOMAINS = "pref_aggressive_domains"

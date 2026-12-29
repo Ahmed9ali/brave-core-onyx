@@ -100,6 +100,11 @@ object AutomationScriptRepository {
         save()
     }
 
+    fun clearAll() {
+        scripts.value = emptyList()
+        prefs?.edit()?.remove(KEY_SCRIPTS)?.apply()
+    }
+
     fun getScript(id: String): AutomationScript? =
         scripts.value.firstOrNull { it.id == id }
 

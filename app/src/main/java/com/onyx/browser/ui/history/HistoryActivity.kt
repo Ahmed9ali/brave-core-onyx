@@ -27,12 +27,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -66,9 +60,8 @@ import androidx.lifecycle.ViewModelProvider
 import com.onyx.browser.R
 import com.onyx.browser.data.model.HistoryItem
 import com.onyx.browser.data.preferences.BrowserPreferences
-import com.onyx.browser.ui.browser.TabCoordinator
 import com.onyx.browser.ui.home.rememberFavicon
-import com.onyx.browser.ui.tabs.ClearBrowsingDataDialog
+import com.onyx.browser.ui.settings.DeleteBrowsingDataActivity
 import com.onyx.browser.ui.theme.AccentColorManager
 import com.onyx.browser.ui.theme.OnyxTheme
 import com.onyx.browser.ui.viewmodel.HistoryViewModel
@@ -122,23 +115,11 @@ class HistoryActivity : AppCompatActivity() {
                         viewModel.deleteHistoryItems(items)
                     },
                     onClearBrowsingDataClick = {
-                        openClearBrowsingDataDialog()
+                        startActivity(Intent(this@HistoryActivity, DeleteBrowsingDataActivity::class.java))
                     }
                 )
             }
         }
-    }
-
-    private fun openClearBrowsingDataDialog() {
-        if (isFinishing || isDestroyed || supportFragmentManager.isStateSaved || supportFragmentManager.isDestroyed) {
-            return
-        }
-        val tm = TabCoordinator.activeInstance
-        val dialog = ClearBrowsingDataDialog(
-            tabManager = tm,
-            onDataCleared = {}
-        )
-        dialog.show(supportFragmentManager, ClearBrowsingDataDialog.TAG)
     }
 }
 
@@ -207,7 +188,7 @@ fun HistoryScreen(
                     navigationIcon = {
                         IconButton(onClick = { selectedIds = emptySet() }) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                painter = painterResource(R.drawable.brave_settings_arrow_left),
                                 contentDescription = "Cancel selection",
                                 tint = MaterialTheme.colorScheme.onBackground
                             )
@@ -222,7 +203,7 @@ fun HistoryScreen(
                             }
                         ) {
                             Icon(
-                                painter = painterResource(R.drawable.ic_delete),
+                                painter = painterResource(R.drawable.ic_bm_delete),
                                 contentDescription = stringResource(
                                     R.string.history_remove_selected,
                                     selectedIds.size
@@ -253,20 +234,18 @@ fun HistoryScreen(
                             fontWeight = FontWeight.Normal
                         )
                     },
-                    navigationIcon = {
-                        IconButton(onClick = onBackClick) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.back),
-                                tint = MaterialTheme.colorScheme.onBackground
-                            )
-                        }
-                    },
                     actions = {
                         IconButton(onClick = { isSearchActive = true }) {
                             Icon(
-                                imageVector = Icons.Default.Search,
+                                painter = painterResource(R.drawable.brave_settings_search),
                                 contentDescription = stringResource(R.string.search),
+                                tint = MaterialTheme.colorScheme.onBackground
+                            )
+                        }
+                        IconButton(onClick = onBackClick) {
+                            Icon(
+                                painter = painterResource(R.drawable.brave_settings_close),
+                                contentDescription = stringResource(R.string.close),
                                 tint = MaterialTheme.colorScheme.onBackground
                             )
                         }
@@ -297,7 +276,7 @@ fun HistoryScreen(
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(
-                            imageVector = Icons.Default.History,
+                            painter = painterResource(R.drawable.ic_menu_history),
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
                             modifier = Modifier.size(64.dp)
@@ -459,7 +438,7 @@ private fun HistoryItemRow(
         ) {
             if (isSelected) {
                 Icon(
-                    imageVector = Icons.Default.Check,
+                    painter = painterResource(R.drawable.ic_bm_check),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.size(22.dp)
@@ -475,14 +454,14 @@ private fun HistoryItemRow(
                 )
             } else if (isLocal) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_file),
+                    painter = painterResource(R.drawable.ic_leo_file),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp)
                 )
             } else {
                 Icon(
-                    painter = painterResource(R.drawable.ic_web),
+                    painter = painterResource(R.drawable.ic_leo_globe),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp)
@@ -520,7 +499,7 @@ private fun HistoryItemRow(
                 modifier = Modifier.size(44.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    painter = painterResource(R.drawable.brave_settings_close),
                     contentDescription = stringResource(R.string.delete),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(20.dp)

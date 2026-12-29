@@ -24,8 +24,8 @@
         android:id="@+id/tvNetworkStatus"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="#EA4335"
-        android:textColor="#FFFFFF"
+        android:background="@color/schemes_error"
+        android:textColor="@color/primitive_neutral_100"
         android:textSize="13sp"
         android:textStyle="bold"
         android:gravity="center"
@@ -34,7 +34,7 @@
         android:visibility="gone"
         tools:visibility="visible"
         tools:text="No Internet Connection"
-        tools:background="#EA4335"
+        tools:background="@color/schemes_error"
         app:layout_constraintTop_toBottomOf="@id/statusBarSpace"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -111,17 +111,6 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingStart="8dp">
-
-                <!-- Incognito Badge Indicator -->
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/ivIncognitoIndicator"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_marginEnd="4dp"
-                    android:contentDescription="@string/incognito_mode"
-                    android:visibility="gone"
-                    app:srcCompat="@drawable/ic_incognito"
-                    app:tint="?attr/colorControlNormal" />
 
                 <!-- Site Controls Icon (replaces SSL lock; styled like BraveReplica) -->
                 <androidx.appcompat.widget.AppCompatImageView
@@ -297,7 +286,7 @@
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Hidden Divider (Seamless #1C1C1E color for whole page) -->
+    <!-- Hidden Divider (Seamless @color/schemes_surface_container_high color for whole page) -->
     <View
         android:id="@+id/topBarDivider"
         android:layout_width="0dp"
@@ -753,7 +742,7 @@
         android:id="@+id/fullscreenCustomViewContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#000000"
+        android:background="@color/primitive_neutral_0"
         android:elevation="100dp"
         android:visibility="gone">
 
@@ -766,7 +755,7 @@
             android:layout_marginTop="24dp"
             android:layout_marginEnd="24dp"
             android:background="@drawable/bg_search_bar"
-            android:backgroundTint="#80000000"
+            android:backgroundTint="@color/nala_scrim_alpha_50"
             android:elevation="10dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -785,14 +774,14 @@
                 android:contentDescription="@string/picture_in_picture"
                 android:padding="8dp"
                 app:srcCompat="@drawable/ic_picture_in_picture"
-                app:tint="#FFFFFF" />
+                app:tint="@color/primitive_neutral_100" />
 
             <View
                 android:layout_width="1dp"
                 android:layout_height="20dp"
                 android:layout_marginStart="4dp"
                 android:layout_marginEnd="4dp"
-                android:background="#40FFFFFF" />
+                android:background="@color/nala_on_primary_alpha_25" />
 
             <!-- Close Fullscreen Button -->
             <androidx.appcompat.widget.AppCompatImageButton
@@ -803,7 +792,7 @@
                 android:contentDescription="@string/close"
                 android:padding="8dp"
                 app:srcCompat="@drawable/ic_close"
-                app:tint="#FFFFFF" />
+                app:tint="@color/primitive_neutral_100" />
         </LinearLayout>
     </FrameLayout>
 

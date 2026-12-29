@@ -1,5 +1,6 @@
 package com.onyx.browser.automation
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -89,14 +90,14 @@ fun AutomationRunningScreen(
 
         if (AutomationEngine.hudState == AutomationState.WAITING_DATA_EXHAUSTED) {
             Card(
-                colors = CardDefaults.cardColors(containerColor = Color.Red.copy(alpha = 0.1f)),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         text = "Data Exhausted",
-                        color = Color.Red,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                     )

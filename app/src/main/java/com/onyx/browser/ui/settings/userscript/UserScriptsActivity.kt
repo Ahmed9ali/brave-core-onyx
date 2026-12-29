@@ -688,17 +688,6 @@ fun UserScriptsScreen(
     }
 }
 
-private val SCRIPT_BADGE_COLORS = listOf(
-    Color(0xFF5B50E6), // Purple / Indigo (matches reference A.png)
-    Color(0xFF2563EB), // Blue
-    Color(0xFF059669), // Emerald
-    Color(0xFFD97706), // Amber
-    Color(0xFFDC2626), // Red
-    Color(0xFF7C3AED), // Violet
-    Color(0xFF0891B2), // Cyan
-    Color(0xFFDB2777)  // Pink
-)
-
 private fun resolveUserScriptIconUrl(icon: String, sourceUrl: String?): String {
     val value = icon.trim()
     if (value.isEmpty()) return ""
@@ -763,8 +752,19 @@ private fun UserScriptItemRow(
         } else {
             val initial = item.metadata.name.trim().firstOrNull()?.uppercaseChar()?.toString()
             if (!initial.isNullOrBlank() && initial.all { it.isLetterOrDigit() }) {
-                val colorIndex = Math.abs(item.metadata.name.hashCode()) % SCRIPT_BADGE_COLORS.size
-                val badgeColor = SCRIPT_BADGE_COLORS[colorIndex]
+                val scheme = MaterialTheme.colorScheme
+                val badgePalette = listOf(
+                    scheme.primary to scheme.onPrimary,
+                    scheme.secondary to scheme.onSecondary,
+                    scheme.tertiary to scheme.onTertiary,
+                    scheme.error to scheme.onError,
+                    scheme.primaryContainer to scheme.onPrimaryContainer,
+                    scheme.secondaryContainer to scheme.onSecondaryContainer,
+                    scheme.tertiaryContainer to scheme.onTertiaryContainer,
+                    scheme.errorContainer to scheme.onErrorContainer
+                )
+                val colorIndex = Math.abs(item.metadata.name.hashCode()) % badgePalette.size
+                val (badgeColor, badgeTextColor) = badgePalette[colorIndex]
                 Box(
                     modifier = Modifier
                         .size(42.dp)
@@ -774,7 +774,7 @@ private fun UserScriptItemRow(
                 ) {
                     Text(
                         text = initial,
-                        color = Color.White,
+                        color = badgeTextColor,
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp
                     )

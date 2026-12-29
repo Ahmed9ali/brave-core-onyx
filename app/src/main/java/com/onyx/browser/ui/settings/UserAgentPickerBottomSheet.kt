@@ -1,5 +1,6 @@
 package com.onyx.browser.ui.settings
 
+import com.onyx.browser.ui.theme.nalaColorInt
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.res.ColorStateList
@@ -65,11 +66,7 @@ class UserAgentPickerBottomSheet @JvmOverloads constructor(
         super.onStart()
         dialog?.window?.let { window ->
             val isDark = preferences.isDarkMode()
-            val canvasColor = if (isDark) {
-                0xFF161616.toInt()
-            } else {
-                0xFFF1F3F4.toInt()
-            }
+            val canvasColor = nalaColorInt(requireContext(), R.color.schemes_background, isDark)
             window.navigationBarColor = canvasColor
             val controller = androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
             controller.isAppearanceLightNavigationBars = !isDark

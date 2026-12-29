@@ -26,6 +26,9 @@ class NavigationCoordinator(
     private val activity: MainActivity,
     private val preferences: BrowserPreferences
 ) {
+    private val activeSearchEngine
+        get() = activity.getActiveSearchEngine()
+
     fun isLikelyUrl(input: String): Boolean {
         return SearchSuggestionRepository.isLikelyDomainOrUrl(input)
     }
@@ -107,10 +110,10 @@ class NavigationCoordinator(
                     if (matchedEngine != null && queryAfterKeyword.isNotEmpty()) {
                         matchedEngine.buildSearchUrl(queryAfterKeyword)
                     } else {
-                        preferences.searchEngine.buildSearchUrl(trimmed)
+                        activeSearchEngine.buildSearchUrl(trimmed)
                     }
                 } else {
-                    preferences.searchEngine.buildSearchUrl(trimmed)
+                    activeSearchEngine.buildSearchUrl(trimmed)
                 }
             }
         }
@@ -146,7 +149,7 @@ class NavigationCoordinator(
                 val query = intent.getStringExtra(SearchManager.QUERY)
                     ?: intent.getStringExtra("query")
                 if (!query.isNullOrBlank()) {
-                    return preferences.searchEngine.buildSearchUrl(query.trim())
+                    return activeSearchEngine.buildSearchUrl(query.trim())
                 }
             }
         }
@@ -156,7 +159,7 @@ class NavigationCoordinator(
     fun parseUrlOrExtract(text: String): String {
         val trimmed = text.trim()
         if (LocalFileLoader.isSensitiveOrRestrictedPath(activity, trimmed)) {
-            return preferences.searchEngine.buildSearchUrl(trimmed)
+            return activeSearchEngine.buildSearchUrl(trimmed)
         }
         if (LocalFileLoader.isLocalFile(activity, trimmed) ||
             trimmed.startsWith("http://", ignoreCase = true) ||
@@ -175,7 +178,7 @@ class NavigationCoordinator(
         if (isLikelyUrl(trimmed)) {
             return "https://$trimmed"
         }
-        return preferences.searchEngine.buildSearchUrl(trimmed)
+        return activeSearchEngine.buildSearchUrl(trimmed)
     }
 
     fun pinWebpageToHomeScreen(activeTab: TabItem?, favicon: Bitmap?) {

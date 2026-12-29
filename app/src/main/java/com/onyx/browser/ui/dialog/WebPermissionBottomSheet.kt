@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -158,7 +159,7 @@ class WebPermissionBottomSheet @JvmOverloads constructor(
                         Icon(
                             painter = painterResource(R.drawable.ic_lock),
                             contentDescription = if (isHttps) "Secure connection" else "Not secure",
-                            tint = if (isHttps) Color(0xFF34A853) else MaterialTheme.colorScheme.error,
+                            tint = if (isHttps) colorResource(R.color.systemfeedback_success_text) else MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))

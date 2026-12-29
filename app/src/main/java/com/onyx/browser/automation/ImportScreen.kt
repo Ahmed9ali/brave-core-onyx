@@ -5,6 +5,7 @@
 
 package com.onyx.browser.automation
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -137,15 +138,15 @@ fun ImportScreen(
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = AutomationTheme.colors.brand.accentBlue,
-                        contentColor = Color.White,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
                         disabledContainerColor = AutomationTheme.colors.text.disabled,
-                        disabledContentColor = Color.White,
+                        disabledContentColor = MaterialTheme.colorScheme.onPrimary,
                     ),
                     shape = RoundedCornerShape(12.dp),
                 ) {
                     Text(
                         text = stringResource(R.string.automation_analyze),
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onPrimary,
                         fontWeight = FontWeight.Medium,
                         modifier = Modifier.padding(vertical = 8.dp),
                     )
@@ -244,15 +245,15 @@ fun ImportScreen(
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = AutomationTheme.colors.brand.accentBlue,
-                            contentColor = Color.White,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
                             disabledContainerColor = AutomationTheme.colors.text.disabled,
-                            disabledContentColor = Color.White,
+                            disabledContentColor = MaterialTheme.colorScheme.onPrimary,
                         ),
                         shape = RoundedCornerShape(12.dp),
                     ) {
                         Text(
                             text = stringResource(R.string.automation_import_save),
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onPrimary,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier.padding(vertical = 8.dp),
                         )

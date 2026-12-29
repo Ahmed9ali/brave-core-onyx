@@ -1,7 +1,7 @@
 package com.onyx.browser.ui.settings.site
 
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.clickable
@@ -58,7 +58,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
-import androidx.lifecycle.lifecycleScope
 import com.onyx.browser.R
 import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.data.preferences.SitePermissionState
@@ -67,10 +66,8 @@ import com.onyx.browser.ui.components.CardContainer
 import com.onyx.browser.ui.components.PreferenceItem
 import com.onyx.browser.ui.components.RadioPreference
 import com.onyx.browser.ui.components.AppTopBar
+import com.onyx.browser.ui.settings.DeleteBrowsingDataActivity
 import com.onyx.browser.ui.theme.OnyxTheme
-import com.onyx.browser.web.SiteDataManager
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 
 class SiteSettingsActivity : AppCompatActivity() {
 
@@ -94,7 +91,6 @@ class SiteSettingsActivity : AppCompatActivity() {
 
     // Active Category Sheet State
     private var activeCategorySheet by mutableStateOf<String?>(null)
-    private var showClearAllDataDialog by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -117,7 +113,9 @@ class SiteSettingsActivity : AppCompatActivity() {
                     onAllSitesClick = {
                         AllSitesBottomSheet { loadStatuses() }.show(supportFragmentManager, AllSitesBottomSheet.TAG)
                     },
-                    onClearAllDataClick = { showClearAllDataDialog = true },
+                    onClearAllDataClick = {
+                        startActivity(Intent(this@SiteSettingsActivity, DeleteBrowsingDataActivity::class.java))
+                    },
 
                     cameraStatus = cameraStatus,
                     onCameraClick = { activeCategorySheet = "Camera" },
@@ -149,27 +147,6 @@ class SiteSettingsActivity : AppCompatActivity() {
                     protectedContentStatus = protectedContentStatus,
                     onProtectedContentClick = { activeCategorySheet = "ProtectedContent" }
                 )
-
-                if (showClearAllDataDialog) {
-                    val configuredCount = prefs.getAllConfiguredDomains().size
-                    val message = if (configuredCount == 0) {
-                        "Clear all cookies and browsing data stored on this device?"
-                    } else {
-                        "Clear all cookies and browsing data for $configuredCount sites on this device? All site permission exceptions will also be reset."
-                    }
-
-                    AppAlertDialog(
-                        title = "Clear Site Data",
-                        text = { Text(message) },
-                        confirmButtonText = "Clear Data",
-                        isDestructive = true,
-                        onConfirm = {
-                            clearAllStoredSiteData()
-                            showClearAllDataDialog = false
-                        },
-                        onDismissRequest = { showClearAllDataDialog = false }
-                    )
-                }
 
                 if (activeCategorySheet != null) {
                     val category = activeCategorySheet!!
@@ -251,39 +228,6 @@ class SiteSettingsActivity : AppCompatActivity() {
             "AutoDownloads" -> prefs.isAutoDownloadsBlockedGlobal = (optionIndex == 1)
             "ProtectedContent" -> prefs.isProtectedContentEnabledGlobal = (optionIndex == 0)
         }
-    }
-
-    private fun clearAllStoredSiteData() {
-        val domains = prefs.getAllConfiguredDomains()
-        val ctx = applicationContext
-
-        for (domain in domains) {
-            prefs.resetSitePermissions(domain)
-            prefs.setDomainWhitelisted(domain, false)
-        }
-
-        prefs.desktopDomains = emptySet()
-        prefs.mobileDomains = emptySet()
-        prefs.autoShredDomains = emptySet()
-        prefs.autoKeepDomains = emptySet()
-        prefs.clearAllCustomBlockedRules()
-
-        lifecycleScope.launch(Dispatchers.IO) {
-            try {
-                com.onyx.browser.data.filter.FilterListManager.recompileFilters(ctx)
-            } catch (_: Exception) {}
-        }
-
-        android.webkit.WebStorage.getInstance().deleteAllData()
-        android.webkit.CookieManager.getInstance().removeAllCookies(null)
-        android.webkit.CookieManager.getInstance().flush()
-
-        for (domain in domains) {
-            SiteDataManager.clearSiteData(ctx, domain)
-        }
-
-        Toast.makeText(this, "Cleared all cookies and site data", Toast.LENGTH_SHORT).show()
-        loadStatuses()
     }
 }
 

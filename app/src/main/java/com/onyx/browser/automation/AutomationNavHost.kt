@@ -1,5 +1,6 @@
 package com.onyx.browser.automation
 
+import androidx.compose.material3.MaterialTheme
 import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.BackHandler
@@ -284,23 +285,23 @@ fun DdgPrimaryButton(
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = AutomationTheme.colors.brand.accentBlue,
-            contentColor = Color.White,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
             disabledContainerColor = AutomationTheme.colors.text.disabled.copy(alpha = 0.35f),
-            disabledContentColor = Color.White.copy(alpha = 0.7f),
+            disabledContentColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.7f),
         ),
     ) {
         if (iconRes != null) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = Color.White,
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(18.dp),
             )
             Spacer(Modifier.width(8.dp))
         }
         Text(
             text = text,
-            color = Color.White,
+            color = MaterialTheme.colorScheme.onPrimary,
             fontFamily = VarelaRound,
             fontSize = 15.sp,
             fontWeight = FontWeight.SemiBold,
@@ -467,7 +468,7 @@ fun DdgSwitchRow(
                 checked = checked,
                 onCheckedChange = null,
                 colors = SwitchDefaults.colors(
-                    checkedThumbColor = Color.White,
+                    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
                     checkedTrackColor = AutomationTheme.colors.brand.accentBlue,
                     uncheckedThumbColor = AutomationTheme.colors.text.secondary,
                     uncheckedTrackColor = AutomationTheme.colors.backgrounds.background,

@@ -313,7 +313,7 @@
                             android:layout_width="18dp"
                             android:layout_height="18dp"
                             app:srcCompat="@drawable/ic_shield_lock"
-                            app:tint="#34A853" />
+                            app:tint="@color/systemfeedback_success_text" />
 
                         <TextView
                             android:layout_width="0dp"

@@ -1,7 +1,12 @@
 package com.onyx.browser.ui.menu
 
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Looper
 import android.webkit.WebView
+import com.onyx.browser.R
+import com.onyx.browser.data.preferences.BrowserPreferences
+import com.onyx.browser.ui.theme.nalaColorInt
 
 object ElementPickerManager {
 
@@ -42,10 +47,10 @@ object ElementPickerManager {
     bar.style.cssText =
         'position: fixed !important; bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important; left: 50% !important; ' +
         'transform: translateX(-50%) !important; z-index: 2147483647 !important; ' +
-        'background: #202124 !important; color: #FFFFFF !important; ' +
+        'background: {{SURFACE_HIGH}} !important; color: {{ON_SURFACE}} !important; ' +
         'padding: 8px 14px !important; border-radius: 28px !important; ' +
-        'border: 1px solid #3C4043 !important; ' +
-        'box-shadow: 0 4px 24px rgba(0,0,0,0.65) !important; ' +
+        'border: 1px solid {{OUTLINE_VARIANT}} !important; ' +
+        'box-shadow: 0 4px 24px {{SHADOW_65}} !important; ' +
         'display: flex !important; align-items: center !important; gap: 8px !important; ' +
         'font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif !important; ' +
         'font-size: 13px !important; white-space: nowrap !important; max-width: 95vw !important; ' +
@@ -78,7 +83,7 @@ object ElementPickerManager {
     infoSpan.textContent = 'Tap elements to block';
     infoSpan.style.cssText =
         'overflow: hidden; text-overflow: ellipsis; max-width: 120px; flex-shrink: 1; ' +
-        'font-weight: 500; color: #E8EAED; user-select: none; -webkit-user-select: none;';
+        'font-weight: 500; color: {{ON_SURFACE}}; user-select: none; -webkit-user-select: none;';
     bar.appendChild(infoSpan);
 
     function makeBtn(label, bg, color, border) {
@@ -119,10 +124,10 @@ object ElementPickerManager {
         btn.addEventListener('pointerup', trigger, true);
     }
 
-    var cancelBtn  = makeBtn('Cancel', 'transparent', '#E8EAED', '1px solid #5F6368');
-    var widerBtn   = makeBtn('▲ Wider', '#3C4043', '#E8EAED', 'none');
-    var previewBtn = makeBtn('👁 Preview', '#3C4043', '#E8EAED', 'none');
-    var blockBtn   = makeBtn('Block', '#5F6368', '#9AA0A6', 'none');
+    var cancelBtn  = makeBtn('Cancel', 'transparent', '{{ON_SURFACE}}', '1px solid {{OUTLINE}}');
+    var widerBtn   = makeBtn('▲ Wider', '{{SURFACE_HIGHEST}}', '{{ON_SURFACE}}', 'none');
+    var previewBtn = makeBtn('👁 Preview', '{{SURFACE_HIGHEST}}', '{{ON_SURFACE}}', 'none');
+    var blockBtn   = makeBtn('Block', '{{SURFACE_VARIANT}}', '{{ON_SURFACE_VARIANT}}', 'none');
 
     blockBtn.disabled = true;
     blockBtn.style.cursor = 'not-allowed';
@@ -351,8 +356,8 @@ object ElementPickerManager {
             infoSpan.textContent = 'Tap elements to block';
             blockBtn.textContent = 'Block';
             blockBtn.disabled = true;
-            blockBtn.style.background = '#5F6368';
-            blockBtn.style.color = '#9AA0A6';
+            blockBtn.style.background = '{{SURFACE_VARIANT}}';
+            blockBtn.style.color = '{{ON_SURFACE_VARIANT}}';
             blockBtn.style.cursor = 'not-allowed';
 
             widerBtn.disabled = true;
@@ -363,8 +368,8 @@ object ElementPickerManager {
             infoSpan.textContent = count === 1 ? '1 element selected' : count + ' elements selected';
             blockBtn.textContent = 'Block (' + count + ')';
             blockBtn.disabled = false;
-            blockBtn.style.background = '#EA4335';
-            blockBtn.style.color = '#FFFFFF';
+            blockBtn.style.background = '{{ERROR}}';
+            blockBtn.style.color = '{{ON_ERROR}}';
             blockBtn.style.cursor = 'pointer';
 
             var focusedItem = (focusedIndex >= 0 && focusedIndex < count) ? selectedItems[focusedIndex] : selectedItems[count - 1];
@@ -410,8 +415,8 @@ object ElementPickerManager {
         overlay.className = '__onyx_picker_box';
         overlay.style.cssText =
             'position: fixed !important; pointer-events: none !important; ' +
-            'z-index: 2147483640 !important; border: 2px solid #EA4335 !important; ' +
-            'background: rgba(234,67,53,0.20) !important; border-radius: 4px !important; ' +
+            'z-index: 2147483640 !important; border: 2px solid {{ERROR}} !important; ' +
+            'background: {{ERROR_20}} !important; border-radius: 4px !important; ' +
             'box-sizing: border-box !important; transition: all 0.05s ease-out !important;';
 
         var badge = document.createElement('div');
@@ -419,11 +424,11 @@ object ElementPickerManager {
         badge.textContent = (selectedItems.length + 1);
         badge.style.cssText =
             'position: absolute !important; top: -11px !important; left: -11px !important; ' +
-            'background: #EA4335 !important; color: #FFFFFF !important; font-size: 11px !important; ' +
+            'background: {{ERROR}} !important; color: {{ON_ERROR}} !important; font-size: 11px !important; ' +
             'font-weight: 700 !important; font-family: sans-serif !important; ' +
             'width: 20px !important; height: 20px !important; line-height: 20px !important; ' +
             'text-align: center !important; border-radius: 50% !important; ' +
-            'box-shadow: 0 2px 5px rgba(0,0,0,0.5) !important; pointer-events: none !important;';
+            'box-shadow: 0 2px 5px {{SHADOW_50}} !important; pointer-events: none !important;';
         overlay.appendChild(badge);
         overlayRoot.appendChild(overlay);
 
@@ -470,8 +475,8 @@ object ElementPickerManager {
 
         if (isPreviewActive) {
             previewBtn.textContent = '↩ Restore';
-            previewBtn.style.background = '#1A73E8';
-            previewBtn.style.color = '#FFFFFF';
+            previewBtn.style.background = '{{PRIMARY}}';
+            previewBtn.style.color = '{{ON_PRIMARY}}';
             overlayRoot.style.display = 'none';
 
             var selectors = selectedItems.map(function(item) { return item.selector; }).filter(Boolean);
@@ -483,8 +488,8 @@ object ElementPickerManager {
             }
         } else {
             previewBtn.textContent = '👁 Preview';
-            previewBtn.style.background = '#3C4043';
-            previewBtn.style.color = '#E8EAED';
+            previewBtn.style.background = '{{SURFACE_HIGHEST}}';
+            previewBtn.style.color = '{{ON_SURFACE}}';
             overlayRoot.style.display = 'block';
             updateOverlayPositions();
         }
@@ -626,12 +631,49 @@ object ElementPickerManager {
 })();
 """
 
+    private fun isDarkTheme(context: Context): Boolean {
+        return try {
+            BrowserPreferences.getInstance(context).isDarkMode()
+        } catch (_: Exception) {
+            (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        }
+    }
+
+    private fun nalaHex(context: Context, colorRes: Int, dark: Boolean): String {
+        return String.format(java.util.Locale.US, "#%06X", 0xFFFFFF and nalaColorInt(context, colorRes, dark))
+    }
+
+    private fun nalaHexAlpha(context: Context, colorRes: Int, dark: Boolean, alpha: Float): String {
+        val rgb = nalaColorInt(context, colorRes, dark) and 0xFFFFFF
+        return String.format(java.util.Locale.US, "#%02X%06X", (alpha * 255f).toInt().coerceIn(0, 255), rgb)
+    }
+
+    private fun buildPickerScript(context: Context): String {
+        val dark = isDarkTheme(context)
+        return PICKER_SCRIPT
+            .replace("{{SURFACE_HIGH}}", nalaHex(context, R.color.schemes_surface_container_high, dark))
+            .replace("{{SURFACE_HIGHEST}}", nalaHex(context, R.color.schemes_surface_container_highest, dark))
+            .replace("{{SURFACE_VARIANT}}", nalaHex(context, R.color.schemes_surface_variant, dark))
+            .replace("{{ON_SURFACE}}", nalaHex(context, R.color.schemes_on_surface, dark))
+            .replace("{{ON_SURFACE_VARIANT}}", nalaHex(context, R.color.schemes_on_surface_variant, dark))
+            .replace("{{OUTLINE}}", nalaHex(context, R.color.schemes_outline, dark))
+            .replace("{{OUTLINE_VARIANT}}", nalaHex(context, R.color.schemes_outline_variant, dark))
+            .replace("{{ERROR}}", nalaHex(context, R.color.schemes_error, dark))
+            .replace("{{ON_ERROR}}", nalaHex(context, R.color.schemes_on_error, dark))
+            .replace("{{ERROR_20}}", nalaHexAlpha(context, R.color.schemes_error, dark, 0.20f))
+            .replace("{{PRIMARY}}", nalaHex(context, R.color.schemes_primary, dark))
+            .replace("{{ON_PRIMARY}}", nalaHex(context, R.color.schemes_on_primary, dark))
+            .replace("{{SHADOW_65}}", nalaHexAlpha(context, R.color.schemes_scrim, dark, 0.65f))
+            .replace("{{SHADOW_50}}", nalaHexAlpha(context, R.color.schemes_scrim, dark, 0.50f))
+    }
+
     fun startPicker(webView: WebView) {
         isPickerActive = true
+        val script = buildPickerScript(webView.context)
         if (Looper.myLooper() == Looper.getMainLooper()) {
-            webView.evaluateJavascript(PICKER_SCRIPT, null)
+            webView.evaluateJavascript(script, null)
         } else {
-            webView.post { webView.evaluateJavascript(PICKER_SCRIPT, null) }
+            webView.post { webView.evaluateJavascript(script, null) }
         }
     }
 
