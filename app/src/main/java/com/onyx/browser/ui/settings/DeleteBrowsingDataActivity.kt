@@ -79,6 +79,7 @@ import androidx.core.view.WindowCompat
 import com.onyx.browser.R
 import com.onyx.browser.automation.AutomationScriptRepository
 import com.onyx.browser.automation.VaultRepository
+import com.onyx.browser.autofill.AutofillVault
 import com.onyx.browser.data.filter.FilterListManager
 import com.onyx.browser.data.local.AppDatabase
 import com.onyx.browser.data.preferences.BrowserPreferences
@@ -679,6 +680,7 @@ private suspend fun performClearData(
     if (clearPasswords) {
         try {
             WebViewDatabase.getInstance(context).clearHttpAuthUsernamePassword()
+            AutofillVault.getInstance(context).clearPasswords()
         } catch (_: Exception) {
         }
     }
@@ -686,6 +688,9 @@ private suspend fun performClearData(
     if (clearAutofill) {
         try {
             WebViewDatabase.getInstance(context).clearFormData()
+            val vault = AutofillVault.getInstance(context)
+            vault.clearPayments()
+            vault.clearAddresses()
         } catch (_: Exception) {
         }
     }
