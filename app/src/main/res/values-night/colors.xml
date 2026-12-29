@@ -90,8 +90,6 @@
     <color name="systemfeedback_error_text">@color/primitive_red_70</color>
     <color name="systemfeedback_error_background">@color/primitive_red_15</color>
 
-    <color name="material_primary_20">@color/primitive_primary_20</color>
-
     <!-- ================================================================ -->
     <!-- Brave-specific tokens (brave_colors.xml night)                   -->
     <!-- ================================================================ -->
@@ -128,7 +126,7 @@
     <color name="shield_text_color">#f0f2ff</color>
     <color name="qr_button_color">@color/primitive_neutral_20</color>
 
-    <color name="news_settings_item_highlight">@color/material_primary_20</color>
+    <color name="news_settings_item_highlight">@color/primitive_primary_20</color>
     <color name="open_yt_dialog_bg">@color/primitive_neutral_0</color>
     <color name="news_settings_title_color">#f0f2ff</color>
     <color name="news_settings_subtitle_color">#c2c4cf</color>
