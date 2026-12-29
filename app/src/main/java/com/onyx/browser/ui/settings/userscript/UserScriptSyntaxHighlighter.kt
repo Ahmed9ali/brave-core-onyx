@@ -58,14 +58,17 @@ object UserScriptSyntaxHighlighter {
         val gmApi: Int
     )
 
-    fun getThemeColors(context: Context, isDark: Boolean): ThemeColors = ThemeColors(
-        metadata = nalaColorInt(context, R.color.syntax_metadata, isDark),
-        comment = nalaColorInt(context, R.color.syntax_comment, isDark),
-        string = nalaColorInt(context, R.color.syntax_string, isDark),
-        number = nalaColorInt(context, R.color.syntax_number, isDark),
-        keyword = nalaColorInt(context, R.color.syntax_keyword, isDark),
-        constant = nalaColorInt(context, R.color.syntax_constant, isDark),
-        gmApi = nalaColorInt(context, R.color.syntax_gm_api, isDark)
+    fun getThemeColors(context: Context, isDark: Boolean): ThemeColors =
+        getThemeColors { colorRes -> nalaColorInt(context, colorRes, isDark) }
+
+    fun getThemeColors(colorResolver: (Int) -> Int): ThemeColors = ThemeColors(
+        metadata = colorResolver(R.color.syntax_metadata),
+        comment = colorResolver(R.color.syntax_comment),
+        string = colorResolver(R.color.syntax_string),
+        number = colorResolver(R.color.syntax_number),
+        keyword = colorResolver(R.color.syntax_keyword),
+        constant = colorResolver(R.color.syntax_constant),
+        gmApi = colorResolver(R.color.syntax_gm_api)
     )
 
     /**
