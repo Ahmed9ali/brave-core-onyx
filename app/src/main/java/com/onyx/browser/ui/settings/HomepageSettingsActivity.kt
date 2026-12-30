@@ -41,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -209,22 +210,23 @@ fun HomepageSettingsScreen(
                 Modifier
                     .fillMaxWidth()
                     .padding(start = 16.dp, end = 16.dp, top = 4.dp)
-                    .heightIn(min = 60.dp)
+                    .heightIn(min = 56.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .background(palette.card)
                     .clickable { onHomepageEnabledChange(!homepageEnabled) }
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = if (homepageEnabled) "On" else "Off",
                     color = palette.text,
-                    fontSize = 18.sp,
+                    fontSize = 16.sp,
                     modifier = Modifier.weight(1f)
                 )
                 Switch(
                     checked = homepageEnabled,
                     onCheckedChange = onHomepageEnabledChange,
+                    modifier = Modifier.scale(0.8f),
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = scheme.onPrimary,
                         checkedTrackColor = palette.icon,
@@ -239,8 +241,8 @@ fun HomepageSettingsScreen(
             Text(
                 text = "Open this page",
                 color = if (homepageEnabled) palette.section else palette.section.copy(alpha = 0.5f),
-                fontSize = 18.sp,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 8.dp)
+                fontSize = 16.sp,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 22.dp, bottom = 11.dp)
             )
 
             HomepageRadioRow(
@@ -268,14 +270,14 @@ fun HomepageSettingsScreen(
                     .clickable(enabled = homepageEnabled) {
                         onHomepageTypeChange(BrowserPreferences.HOMEPAGE_TYPE_CUSTOM)
                     }
-                    .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+                    .padding(start = 16.dp, end = 16.dp, top = 15.dp, bottom = 15.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 RadioButton(
                     selected = homepageType == BrowserPreferences.HOMEPAGE_TYPE_CUSTOM,
                     onClick = null,
                     enabled = homepageEnabled,
-                    modifier = Modifier.size(48.dp),
+                    modifier = Modifier.size(32.dp),
                     colors = RadioButtonDefaults.colors(
                         selectedColor = if (homepageEnabled) palette.icon else disabledRadio,
                         unselectedColor = if (homepageEnabled) palette.section else disabledRadio,
@@ -283,7 +285,7 @@ fun HomepageSettingsScreen(
                         disabledUnselectedColor = disabledRadio
                     )
                 )
-                Spacer(Modifier.width(4.dp))
+                Spacer(Modifier.width(20.dp))
                 Column(
                     Modifier.weight(1f)
                 ) {
@@ -294,8 +296,8 @@ fun HomepageSettingsScreen(
                         singleLine = true,
                         textStyle = TextStyle(
                             color = if (homepageEnabled) palette.text else disabledText,
-                            fontSize = 18.sp,
-                            lineHeight = 24.sp
+                            fontSize = 16.sp,
+                            lineHeight = 22.sp
                         ),
                         cursorBrush = SolidColor(if (homepageEnabled) palette.icon else disabledRadio),
                         modifier = Modifier
@@ -313,8 +315,8 @@ fun HomepageSettingsScreen(
                                     Text(
                                         text = "Enter custom web address",
                                         color = if (homepageEnabled) palette.section else disabledText,
-                                        fontSize = 18.sp,
-                                        lineHeight = 24.sp
+                                        fontSize = 16.sp,
+                                        lineHeight = 22.sp
                                     )
                                 }
                                 innerTextField()
@@ -351,14 +353,14 @@ private fun HomepageRadioRow(
         Modifier
             .fillMaxWidth()
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         RadioButton(
             selected = selected,
             onClick = null,
             enabled = enabled,
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier.size(32.dp),
             colors = RadioButtonDefaults.colors(
                 selectedColor = radioSelectedColor,
                 unselectedColor = radioUnselectedColor,
@@ -366,12 +368,12 @@ private fun HomepageRadioRow(
                 disabledUnselectedColor = radioUnselectedColor
             )
         )
-        Spacer(Modifier.width(4.dp))
+        Spacer(Modifier.width(16.dp))
         Text(
             text = title,
             color = textColor,
-            fontSize = 18.sp,
-            lineHeight = 24.sp,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)

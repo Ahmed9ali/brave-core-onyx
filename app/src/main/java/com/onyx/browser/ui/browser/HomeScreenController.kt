@@ -576,6 +576,20 @@ class HomeScreenController(
         currentWallpaperIndex = nextIndex
     }
 
+    fun applyHomePreview(tabId: String?, isIncognito: Boolean): Int {
+        val previousWallpaperIndex = currentWallpaperIndex
+        if (!isIncognito) {
+            onHomeTabShown(tabId)
+        }
+        updateIncognitoUI(isIncognito)
+        return previousWallpaperIndex
+    }
+
+    fun restoreHomePreview(previousWallpaperIndex: Int, isIncognito: Boolean) {
+        currentWallpaperIndex = previousWallpaperIndex
+        updateIncognitoUI(isIncognito)
+    }
+
     private fun applyNormalHomeChrome() {
         val home = binding.homeLayout
         home.statsCard.visibility =

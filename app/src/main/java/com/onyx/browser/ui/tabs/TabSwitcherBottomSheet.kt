@@ -79,7 +79,6 @@ import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.DashboardCustomize
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.FolderOff
-import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.LibraryAdd
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
@@ -119,6 +118,7 @@ import androidx.compose.ui.semantics.semantics
 import com.onyx.browser.ui.home.rememberFavicon
 import com.onyx.browser.web.LocalFileLoader
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
@@ -174,7 +174,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
     private val onSearchRequested: (() -> Unit)? = null,
     private val initialOpenedGroupId: String? = null,
     private val isDirectGroupPreviewOnly: Boolean = false,
-    private val homeThumbnailProvider: ((Boolean) -> Bitmap?)? = null
+    private val homeThumbnailProvider: ((String?, Boolean) -> Bitmap?)? = null
 ) : DialogFragment() {
 
     private val tabManager: TabCoordinator by lazy {
@@ -370,6 +370,13 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             selectedTabIds.clear()
         }
 
+        LaunchedEffect(isViewingIncognito, incognitoTabs.isEmpty()) {
+            if (isViewingIncognito && incognitoTabs.isEmpty()) {
+                isViewingIncognito = false
+                isViewingGroupsOnly = false
+            }
+        }
+
         // Close group preview if the opened group was deleted or user switched modes
         LaunchedEffect(currentGroups, isViewingIncognito) {
             if (openedGroupId != null && currentGroups.none { it.id == openedGroupId }) {
@@ -383,9 +390,10 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
 
         val groupMap = remember(currentGroups) { currentGroups.associateBy { it.id } }
         val openedGroup = openedGroupId?.let { groupMap[it] }
-        val hasEmptyTabs = remember(currentTabs) { currentTabs.any { it.isHomeTab() } }
-        val homeThumbnail = remember(rev, isViewingIncognito, hasEmptyTabs, currentTabs) {
-            if (hasEmptyTabs) homeThumbnailProvider?.invoke(isViewingIncognito) else null
+        val homeThumbnails = remember(rev, isViewingIncognito, currentTabs) {
+            currentTabs.filter { it.isHomeTab() }.associate { tab ->
+                tab.id to homeThumbnailProvider?.invoke(tab.id, isViewingIncognito)
+            }
         }
         val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
         val screenBackground = MaterialTheme.colorScheme.background
@@ -683,13 +691,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             searchQuery = tabSearchQuery,
                             archivedCount = if (isViewingIncognito) 0 else archivedTabs.size,
                             onOpenArchived = { showArchivedSheet = true },
-                            onClearSearch = { tabSearchQuery = "" },
-                            onCreateGroupClick = {
-                                editingGroup = null
-                                initialTabForNewGroup = null
-                                preselectedTabIdsForNewGroup = emptyList()
-                                showGroupEditDialog = true
-                            }
+                            onClearSearch = { tabSearchQuery = "" }
                         )
                     } else {
                         val displayKeys = if (dragEnabled && dragState.useLocalOrder) dragState.order.toList() else gridKeys
@@ -730,7 +732,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                             groupTabs = groupTabs,
                                             isGroupActive = isGroupActive,
                                             snapshotRevision = rev,
-                                            homeThumbnail = homeThumbnail,
+                                            homeThumbnails = homeThumbnails,
                                             onGroupClick = {
                                                 if (!isSelectionMode) {
                                                     openedGroupId = group.id
@@ -776,10 +778,10 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                         val isLocked = tab.isIncognito && prefs.isBiometricIncognitoEnabled && !tabManager.isIncognitoUnlocked
                                         val isActive = tab.id == activeTab?.id
                                         val isSelectedInBatch = isSelectionMode && tab.id in selectedTabIds
-                                        val snapshot = remember(tab.id, isLocked, rev, homeThumbnail) {
+                                        val snapshot = remember(tab.id, isLocked, rev, homeThumbnails[tab.id]) {
                                             when {
                                                 isLocked -> null
-                                                tab.isHomeTab() -> homeThumbnail
+                                                tab.isHomeTab() -> homeThumbnails[tab.id]
                                                 else -> tabManager.getSnapshot(tab.id)
                                             }
                                         }
@@ -851,7 +853,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                     activeTabId = activeTab?.id,
                     spanCount = spanCount,
                     snapshotRevision = rev,
-                    homeThumbnail = homeThumbnail,
+                    homeThumbnails = homeThumbnails,
                     reserveBottomBar = !directPreviewOnly,
                     onBack = {
                         if (directPreviewOnly) {
@@ -1358,7 +1360,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         groupTabs: List<TabItem>,
         isGroupActive: Boolean,
         snapshotRevision: Int,
-        homeThumbnail: Bitmap? = null,
+        homeThumbnails: Map<String, Bitmap?> = emptyMap(),
         onGroupClick: () -> Unit,
         onGroupColorClick: () -> Unit = {},
         onGroupOptionsClick: () -> Unit,
@@ -1598,8 +1600,8 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         if (slotTab != null) {
-                                            val miniSnapshot = remember(slotTab.id, snapshotRevision, homeThumbnail) {
-                                                if (slotTab.isHomeTab()) homeThumbnail else tabManager.getSnapshot(slotTab.id)
+                                            val miniSnapshot = remember(slotTab.id, snapshotRevision, homeThumbnails[slotTab.id]) {
+                                                if (slotTab.isHomeTab()) homeThumbnails[slotTab.id] else tabManager.getSnapshot(slotTab.id)
                                             }
                                             if (miniSnapshot != null) {
                                                 Image(
@@ -1665,7 +1667,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         activeTabId: String?,
         spanCount: Int,
         snapshotRevision: Int,
-        homeThumbnail: Bitmap? = null,
+        homeThumbnails: Map<String, Bitmap?> = emptyMap(),
         reserveBottomBar: Boolean = true,
         onBack: () -> Unit,
         onEditGroupClick: () -> Unit,
@@ -1879,8 +1881,8 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                                                 .then(if (dragState.draggingKey == key) Modifier else Modifier.animateItem())
                                                 .tabDragVisual(key, dragState)
                                             val isActive = tab.id == activeTabId
-                                            val snapshot = remember(tab.id, snapshotRevision, homeThumbnail) {
-                                                if (tab.isHomeTab()) homeThumbnail else tabManager.getSnapshot(tab.id)
+                                            val snapshot = remember(tab.id, snapshotRevision, homeThumbnails[tab.id]) {
+                                                if (tab.isHomeTab()) homeThumbnails[tab.id] else tabManager.getSnapshot(tab.id)
                                             }
                                             TabCard(
                                                 modifier = itemModifier,
@@ -2023,18 +2025,51 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                             .border(2.dp, textColor, RoundedCornerShape(6.dp)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = if (normalCount > 99) "99+" else normalCount.toString(),
-                            color = textColor,
-                            fontSize = if (normalCount > 99) 8.sp else 12.sp,
-                            lineHeight = 14.sp,
-                            fontWeight = FontWeight.Medium,
-                            maxLines = 1
-                        )
+                        if (normalCount > 0) {
+                            Text(
+                                text = if (normalCount > 99) "99+" else normalCount.toString(),
+                                color = textColor,
+                                fontSize = if (normalCount > 99) 8.sp else 12.sp,
+                                lineHeight = 14.sp,
+                                fontWeight = FontWeight.Medium,
+                                maxLines = 1
+                            )
+                        }
                     }
                 }
 
-                // 2. Tab Groups Segment
+                // 2. Incognito Tabs Segment (centered; hidden when no incognito tabs exist)
+                if (incognitoCount > 0 || isViewingIncognito) {
+                    val incognitoSelected = isViewingIncognito
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(if (incognitoSelected) pillSelectedColor else Color.Transparent)
+                            .testTag("tab_switcher_incognito_segment")
+                            .clickable(onClick = onSelectIncognito),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_incognito),
+                            contentDescription = stringResource(R.string.incognito_mode),
+                            tint = textColor,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        if (incognitoCount > 0 && !incognitoSelected) {
+                            Box(
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .padding(top = 7.dp, end = 8.dp)
+                                    .size(5.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.primary)
+                            )
+                        }
+                    }
+                }
+
+                // 3. Tab Groups Segment
                 val groupsSelected = isViewingGroupsOnly && !isViewingIncognito
                 Box(
                     modifier = Modifier
@@ -2051,35 +2086,6 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                         tint = textColor,
                         modifier = Modifier.size(24.dp)
                     )
-                }
-
-                // 3. Incognito Tabs Segment
-                val incognitoSelected = isViewingIncognito
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (incognitoSelected) pillSelectedColor else Color.Transparent)
-                        .testTag("tab_switcher_incognito_segment")
-                        .clickable(onClick = onSelectIncognito),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_incognito),
-                        contentDescription = stringResource(R.string.incognito_mode),
-                        tint = textColor,
-                        modifier = Modifier.size(24.dp)
-                    )
-                    if (incognitoCount > 0 && !incognitoSelected) {
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .padding(top = 7.dp, end = 8.dp)
-                                .size(5.dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.primary)
-                        )
-                    }
                 }
             }
 
@@ -2951,8 +2957,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
         searchQuery: String = "",
         archivedCount: Int = 0,
         onOpenArchived: () -> Unit = {},
-        onClearSearch: () -> Unit = {},
-        onCreateGroupClick: () -> Unit = {}
+        onClearSearch: () -> Unit = {}
     ) {
         val isSearching = searchQuery.isNotBlank()
         Column(
@@ -2969,21 +2974,22 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                     modifier = Modifier.size(56.dp)
                 )
-            } else if (isViewingGroupsOnly) {
+            } else if (isViewingIncognito) {
                 Icon(
-                    imageVector = Icons.Outlined.GridView,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                    modifier = Modifier.size(56.dp)
-                )
-            } else {
-                Icon(
-                    painter = painterResource(
-                        if (isViewingIncognito) R.drawable.ic_incognito else R.drawable.ic_app_emblem
-                    ),
+                    painter = painterResource(R.drawable.ic_incognito),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
                     modifier = Modifier.size(64.dp)
+                )
+            } else {
+                Image(
+                    painter = painterResource(
+                        if (isViewingGroupsOnly) R.drawable.ic_empty_tab_groups_illustration
+                        else R.drawable.ic_empty_tabs_illustration
+                    ),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(130.dp)
                 )
             }
 
@@ -2992,13 +2998,14 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             Text(
                 text = when {
                     isSearching -> "No matching tabs"
-                    isViewingGroupsOnly -> "No tab groups yet"
+                    isViewingGroupsOnly -> "You'll find your tab groups here"
                     isViewingIncognito -> stringResource(R.string.incognito_tabs)
-                    else -> "No tabs open"
+                    else -> "You'll find your tabs here"
                 },
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -3006,12 +3013,13 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
             Text(
                 text = when {
                     isSearching -> "Try a different title or website address"
-                    isViewingGroupsOnly -> "Drag one tab onto another or tap + to create a group"
+                    isViewingGroupsOnly -> "Create groups to organize your tabs"
                     isViewingIncognito -> stringResource(R.string.incognito_privacy_desc)
-                    else -> "Tap + to open a new tab"
+                    else -> "Open tabs to visit different pages at the same time"
                 },
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
             )
 
             if (isSearching) {
@@ -3019,21 +3027,7 @@ class TabSwitcherBottomSheet @JvmOverloads constructor(
                 OutlinedButton(onClick = onClearSearch) {
                     Text("Clear search")
                 }
-            } else if (isViewingGroupsOnly) {
-                Spacer(modifier = Modifier.height(18.dp))
-                Button(
-                    onClick = onCreateGroupClick,
-                    shape = RoundedCornerShape(16.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("Create tab group")
-                }
-            } else if (!isViewingIncognito && archivedCount > 0) {
+            } else if (!isViewingGroupsOnly && !isViewingIncognito && archivedCount > 0) {
                 Spacer(modifier = Modifier.height(18.dp))
                 Surface(
                     shape = RoundedCornerShape(16.dp),

@@ -1298,7 +1298,7 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
                 onSearchRequested = {
                     searchController.enterSearchMode()
                 },
-                homeThumbnailProvider = { isIncognito -> captureHomeThumbnail(isIncognito) }
+                homeThumbnailProvider = { tabId, isIncognito -> captureHomeThumbnail(tabId, isIncognito) }
             )
 
             if (activeTabId != null && activeWebView != null) {
@@ -1352,7 +1352,7 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
                                 },
                                 initialOpenedGroupId = group.id,
                                 isDirectGroupPreviewOnly = true,
-                                homeThumbnailProvider = { isIncognito -> captureHomeThumbnail(isIncognito) }
+                                homeThumbnailProvider = { tabId, isIncognito -> captureHomeThumbnail(tabId, isIncognito) }
                             )
 
                             if (activeTabId != null && activeWebView != null) {
@@ -1624,12 +1624,13 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         }
     }
 
-    fun captureHomeThumbnail(isIncognito: Boolean): Bitmap? {
+    fun captureHomeThumbnail(tabId: String?, isIncognito: Boolean): Bitmap? {
         if (!::binding.isInitialized || isFinishing || isDestroyed) return null
         val activeIsIncognito = tabManager.activeTab.value?.isIncognito == true
-        val switchedAppearance = ::homeScreenController.isInitialized && activeIsIncognito != isIncognito
-        if (switchedAppearance) {
-            homeScreenController.updateIncognitoUI(isIncognito)
+        val previousWallpaperIndex = if (::homeScreenController.isInitialized) {
+            homeScreenController.applyHomePreview(tabId, isIncognito)
+        } else {
+            null
         }
         try {
             val root = binding.homeLayout.root
@@ -1641,7 +1642,7 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
                 ?: parent?.height?.takeIf { it > 0 }
                 ?: binding.contentContainer.height
             if (width <= 0 || height <= 0) return null
-            if (switchedAppearance || root.width != width || root.height != height) {
+            if (root.width != width || root.height != height) {
                 root.measure(
                     View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY)
@@ -1661,8 +1662,8 @@ class MainActivity : AppCompatActivity(), TabActionCallback {
         } catch (_: Throwable) {
             return null
         } finally {
-            if (switchedAppearance) {
-                homeScreenController.updateIncognitoUI(activeIsIncognito)
+            if (previousWallpaperIndex != null && ::homeScreenController.isInitialized) {
+                homeScreenController.restoreHomePreview(previousWallpaperIndex, activeIsIncognito)
             }
         }
     }

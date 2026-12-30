@@ -180,4 +180,14 @@
     <color name="nala_primary_alpha_25">#3FBCC6F3</color>
     <color name="nala_error_alpha_10">#1AFCB4AA</color>
     <color name="nala_error_alpha_40">#66FCB4AA</color>
+
+    <!-- Empty state illustrations (dark) -->
+    <color name="empty_state_asset_bg_color">#212848</color>
+    <color name="empty_state_asset_outline_color_primary">#BCC6F3</color>
+    <color name="empty_state_asset_outline_color_secondary">#909093</color>
+
+    <color name="empty_state_asset_bg_color_tab_group">#303A68</color>
+    <color name="empty_state_asset_bg_color_tab_container">#212848</color>
+    <color name="empty_state_asset_bg_color_tab_outline">#BCC6F3</color>
+    <color name="empty_state_asset_bg_color_empty_tab_fill">#303A68</color>
 </resources>

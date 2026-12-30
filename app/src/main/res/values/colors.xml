@@ -406,4 +406,14 @@
     <color name="nala_primary_alpha_25">#3F434FCF</color>
     <color name="nala_error_alpha_10">#1A9E0009</color>
     <color name="nala_error_alpha_40">#669E0009</color>
+
+    <!-- Empty state illustrations (light) -->
+    <color name="empty_state_asset_bg_color">#DFE4F6</color>
+    <color name="empty_state_asset_outline_color_primary">#7686EC</color>
+    <color name="empty_state_asset_outline_color_secondary">#797784</color>
+
+    <color name="empty_state_asset_bg_color_tab_group">#BCC6F3</color>
+    <color name="empty_state_asset_bg_color_tab_container">#DFE4F6</color>
+    <color name="empty_state_asset_bg_color_tab_outline">#434FCF</color>
+    <color name="empty_state_asset_bg_color_empty_tab_fill">#DFE4F6</color>
 </resources>
