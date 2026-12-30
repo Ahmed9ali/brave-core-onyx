@@ -11,33 +11,63 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.PictureInPictureAlt
-import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
+import com.onyx.browser.R
 import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.media.MediaPlaybackBridge
 import com.onyx.browser.media.MediaPlaybackService
-import com.onyx.browser.ui.components.AppTopBar
-import com.onyx.browser.ui.components.CardContainer
-import com.onyx.browser.ui.components.ExpressiveSectionHeader
-import com.onyx.browser.ui.components.SwitchPreference
 import com.onyx.browser.ui.theme.OnyxTheme
+
+private data class MediaPalette(
+    val background: Color,
+    val card: Color,
+    val text: Color,
+    val icon: Color,
+    val accent: Color,
+    val section: Color
+)
 
 class VideoSettingsActivity : ComponentActivity() {
 
@@ -64,6 +94,7 @@ class VideoSettingsActivity : ComponentActivity() {
 
             OnyxTheme(darkTheme = isDark, isAmoled = false) {
                 VideoSettingsScreen(
+                    darkTheme = isDark,
                     onBackClick = { finish() },
                     isBackgroundPlay = isBackgroundPlayEnabled,
                     onBackgroundPlayChange = { enabled ->
@@ -168,52 +199,208 @@ class VideoSettingsActivity : ComponentActivity() {
 
 @Composable
 fun VideoSettingsScreen(
+    darkTheme: Boolean,
     onBackClick: () -> Unit,
     isBackgroundPlay: Boolean,
     onBackgroundPlayChange: (Boolean) -> Unit,
     isPip: Boolean,
     onPipChange: (Boolean) -> Unit
 ) {
-    val scrollState = rememberScrollState()
+    val view = LocalView.current
+    val scheme = MaterialTheme.colorScheme
+    val palette = remember(darkTheme, scheme) {
+        MediaPalette(
+            background = scheme.surfaceContainerHigh,
+            card = scheme.surfaceBright,
+            text = scheme.onSurface,
+            icon = scheme.onSurface,
+            accent = scheme.primary,
+            section = scheme.onSurfaceVariant
+        )
+    }
 
-    Scaffold(
-        topBar = {
-            AppTopBar(
-                title = "Video & Media Playback",
-                subtitle = "Background audio & floating PiP window",
-                onBackClick = onBackClick
-            )
-        },
-        containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
+    SideEffect {
+        val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
+        window.statusBarColor = palette.background.toArgb()
+        window.navigationBarColor = palette.background.toArgb()
+        val controller = WindowCompat.getInsetsController(window, view)
+        controller.isAppearanceLightStatusBars = !darkTheme
+        controller.isAppearanceLightNavigationBars = !darkTheme
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(palette.background)
+            .statusBarsPadding()
+    ) {
+        MediaTopBar(
+            palette = palette,
+            onBackClick = onBackClick
+        )
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(scrollState)
-                .padding(bottom = 32.dp)
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
         ) {
-            ExpressiveSectionHeader(
-                title = "Playback Mode",
-                icon = Icons.Default.PlayCircle
-            )
-            CardContainer {
-                SwitchPreference(
-                    title = "Background Audio / Video Playback",
-                    subtitle = "Continue playing media when minimizing the app or locking the screen",
-                    icon = Icons.Default.Headphones,
+            MediaSectionHeader(title = "Playback", palette = palette)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                MediaSwitchRow(
+                    title = "Background playback",
+                    summary = "Continue playing media when minimizing the app or locking the screen",
+                    iconRes = R.drawable.ic_headphones,
                     checked = isBackgroundPlay,
-                    onCheckedChange = onBackgroundPlayChange
+                    onCheckedChange = onBackgroundPlayChange,
+                    palette = palette,
+                    topRadius = 16.dp,
+                    bottomRadius = 4.dp
                 )
-
-                SwitchPreference(
-                    title = "Picture-in-Picture (PiP)",
-                    subtitle = "Automatically pop out video into a floating window when navigating home",
-                    icon = Icons.Default.PictureInPictureAlt,
+                MediaSwitchRow(
+                    title = "Picture-in-Picture",
+                    summary = "Automatically pop out video into a floating window when navigating home",
+                    iconRes = R.drawable.ic_picture_in_picture,
                     checked = isPip,
-                    onCheckedChange = onPipChange
+                    onCheckedChange = onPipChange,
+                    palette = palette,
+                    topRadius = 4.dp,
+                    bottomRadius = 16.dp
                 )
             }
+            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.navigationBarsPadding())
         }
+    }
+}
+
+@Composable
+private fun MediaTopBar(
+    palette: MediaPalette,
+    onBackClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(56.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(onClick = onBackClick, modifier = Modifier.size(56.dp)) {
+            Icon(
+                painter = painterResource(R.drawable.brave_settings_arrow_left),
+                contentDescription = "Navigate up",
+                modifier = Modifier.size(24.dp),
+                tint = palette.text
+            )
+        }
+        Text(
+            text = "Media",
+            color = palette.text,
+            fontSize = 22.sp,
+            maxLines = 1,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 4.dp)
+        )
+        IconButton(onClick = onBackClick, modifier = Modifier.size(48.dp)) {
+            Icon(
+                painter = painterResource(R.drawable.brave_settings_close),
+                contentDescription = "Close settings",
+                modifier = Modifier.size(24.dp),
+                tint = palette.text
+            )
+        }
+    }
+}
+
+@Composable
+private fun MediaSectionHeader(
+    title: String,
+    palette: MediaPalette
+) {
+    Spacer(modifier = Modifier.height(18.dp))
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(35.dp)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Text(
+            text = title,
+            color = palette.section,
+            fontSize = 14.sp,
+            lineHeight = 19.sp
+        )
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+}
+
+@Composable
+private fun MediaSwitchRow(
+    title: String,
+    summary: String,
+    iconRes: Int,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    palette: MediaPalette,
+    topRadius: Dp,
+    bottomRadius: Dp
+) {
+    val shape = RoundedCornerShape(
+        topStart = topRadius,
+        topEnd = topRadius,
+        bottomEnd = bottomRadius,
+        bottomStart = bottomRadius
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(shape)
+            .background(palette.card)
+            .clickable { onCheckedChange(!checked) }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = null,
+            modifier = Modifier.size(24.dp),
+            tint = palette.icon
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                color = palette.text,
+                fontSize = 16.sp,
+                lineHeight = 22.sp
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = summary,
+                color = palette.section,
+                fontSize = 14.sp,
+                lineHeight = 19.sp
+            )
+        }
+        Spacer(modifier = Modifier.width(12.dp))
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                checkedTrackColor = palette.accent,
+                checkedBorderColor = Color.Transparent,
+                uncheckedThumbColor = palette.section,
+                uncheckedTrackColor = palette.card,
+                uncheckedBorderColor = palette.section.copy(alpha = 0.7f)
+            )
+        )
     }
 }

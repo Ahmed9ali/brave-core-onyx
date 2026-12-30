@@ -42,6 +42,7 @@ class SettingsActivity : AppCompatActivity() {
                     onAppearanceClick = { SettingsNavigator.navigate(this, SettingsDestination.APPEARANCE) },
                     onNewTabPageClick = { SettingsNavigator.navigate(this, SettingsDestination.NEW_TAB_PAGE) },
                     onHomepageClick = { SettingsNavigator.navigate(this, SettingsDestination.HOMEPAGE) },
+                    onHomeScreenWidgetClick = { SettingsNavigator.navigate(this, SettingsDestination.HOME_SCREEN_WIDGET) },
                     onAutofillClick = { SettingsNavigator.navigate(this, SettingsDestination.AUTOFILL) },
                     onVideoOptionsClick = { SettingsNavigator.navigate(this, SettingsDestination.VIDEO_PLAYBACK) },
                     onDownloadSettingsClick = { SettingsNavigator.navigate(this, SettingsDestination.DOWNLOADS) },

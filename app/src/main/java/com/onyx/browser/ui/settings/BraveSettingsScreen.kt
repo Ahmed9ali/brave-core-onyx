@@ -63,6 +63,7 @@ fun BraveSettingsScreen(
     onAppearanceClick: () -> Unit,
     onNewTabPageClick: () -> Unit = {},
     onHomepageClick: () -> Unit = {},
+    onHomeScreenWidgetClick: () -> Unit = {},
     onAutofillClick: () -> Unit,
     onVideoOptionsClick: () -> Unit,
     onDownloadSettingsClick: () -> Unit,
@@ -118,7 +119,7 @@ fun BraveSettingsScreen(
         "General" to listOf(
             SettingsItem("Search engines", R.drawable.brave_settings_search, onSearchEngineClick),
             SettingsItem("Homepage", R.drawable.brave_settings_home, onHomepageClick, summary = if (homepageEnabled) "On" else "Off"),
-            SettingsItem("Home screen widget", R.drawable.brave_settings_widget, soon("home_screen_widget", "Home screen widget")),
+            SettingsItem("Home screen widget", R.drawable.brave_settings_widget, onHomeScreenWidgetClick),
             SettingsItem("Sync", R.drawable.brave_settings_sync, soon("brave_sync_layout", "Sync")),
             SettingsItem("Privacy Report", R.drawable.brave_settings_privacy_report, soon("privacy_report", "Privacy Report"), summary = "Off"),
             SettingsItem("Notifications", R.drawable.brave_settings_notifications, soon("notifications", "Notifications")),

@@ -2,63 +2,82 @@ package com.onyx.browser.ui.settings
 
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddToHomeScreen
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.Fingerprint
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.Tab
-import androidx.compose.material.icons.filled.TouchApp
-import androidx.compose.material.icons.filled.Widgets
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.fragment.app.FragmentActivity
+import com.onyx.browser.R
 import com.onyx.browser.data.preferences.BrowserPreferences
 import com.onyx.browser.ui.common.BiometricAuthHelper
-import com.onyx.browser.ui.components.AppTopBar
-import com.onyx.browser.ui.components.CardContainer
-import com.onyx.browser.ui.components.ExpressiveSectionHeader
-import com.onyx.browser.ui.components.PreferenceItem
-import com.onyx.browser.ui.components.RadioPreference
-import com.onyx.browser.ui.components.SwitchPreference
-import com.onyx.browser.ui.components.groupPositionFor
 import com.onyx.browser.ui.theme.OnyxTheme
-import com.onyx.browser.ui.widget.SearchWidgetManager
-import com.onyx.browser.ui.widget.SearchWidgetProvider
+
+private data class AccessibilityPalette(
+    val background: Color,
+    val card: Color,
+    val text: Color,
+    val icon: Color,
+    val accent: Color,
+    val section: Color
+)
 
 class AccessibilitySettingsActivity : FragmentActivity() {
 
     private lateinit var preferences: BrowserPreferences
 
-    private var isAddToHomeScreenEnabled by mutableStateOf(false)
     private var isScrollToTopEnabled by mutableStateOf(false)
     private var isPullToRefreshEnabled by mutableStateOf(false)
     private var isBiometricIncognitoEnabled by mutableStateOf(false)
     private var tabAutoArchiveHours by mutableIntStateOf(BrowserPreferences.TAB_ARCHIVE_7_DAYS)
-    private var showTabArchivePicker by mutableStateOf(false)
+    private var showTabArchiveScreen by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,40 +94,44 @@ class AccessibilitySettingsActivity : FragmentActivity() {
             }
 
             OnyxTheme(darkTheme = isDark, isAmoled = false) {
-                AccessibilitySettingsScreen(
-                    onBackClick = { finish() },
-                    isAddToHomeScreen = isAddToHomeScreenEnabled,
-                    onAddToHomeScreenChange = { enabled ->
-                        isAddToHomeScreenEnabled = enabled
-                        preferences.isAddToHomeScreenEnabled = enabled
-                    },
-                    isScrollToTop = isScrollToTopEnabled,
-                    onScrollToTopChange = { enabled ->
-                        isScrollToTopEnabled = enabled
-                        preferences.isScrollToTopEnabled = enabled
-                    },
-                    isPullToRefresh = isPullToRefreshEnabled,
-                    onPullToRefreshChange = { enabled ->
-                        isPullToRefreshEnabled = enabled
-                        preferences.isPullToRefreshEnabled = enabled
-                    },
-                    isBiometric = isBiometricIncognitoEnabled,
-                    onBiometricRowClick = { handleBiometricToggle() },
-                    onPinWidgetClick = { SearchWidgetManager.requestPinSearchWidget(this) },
-                    tabAutoArchiveLabel = preferences.getTabAutoArchiveDisplayLabel(),
-                    onTabAutoArchiveClick = { showTabArchivePicker = true }
-                )
+                val palette = rememberAccessibilityPalette()
 
-                if (showTabArchivePicker) {
-                    TabAutoArchivePickerSheet(
+                BackHandler(enabled = showTabArchiveScreen) {
+                    showTabArchiveScreen = false
+                }
+
+                if (showTabArchiveScreen) {
+                    TabAutoArchiveScreen(
                         selectedHours = tabAutoArchiveHours,
+                        palette = palette,
+                        onBackClick = { showTabArchiveScreen = false },
+                        onCloseClick = { finish() },
                         onSelect = { hours ->
                             tabAutoArchiveHours = hours
                             preferences.tabAutoArchiveHours = hours
                             com.onyx.browser.ui.browser.TabCoordinator.activeInstance?.autoArchiveIdleTabs()
-                            showTabArchivePicker = false
+                            showTabArchiveScreen = false
+                        }
+                    )
+                } else {
+                    AccessibilitySettingsScreen(
+                        darkTheme = isDark,
+                        palette = palette,
+                        onBackClick = { finish() },
+                        isScrollToTop = isScrollToTopEnabled,
+                        onScrollToTopChange = { enabled ->
+                            isScrollToTopEnabled = enabled
+                            preferences.isScrollToTopEnabled = enabled
                         },
-                        onDismiss = { showTabArchivePicker = false }
+                        isPullToRefresh = isPullToRefreshEnabled,
+                        onPullToRefreshChange = { enabled ->
+                            isPullToRefreshEnabled = enabled
+                            preferences.isPullToRefreshEnabled = enabled
+                        },
+                        isBiometric = isBiometricIncognitoEnabled,
+                        onBiometricRowClick = { handleBiometricToggle() },
+                        tabAutoArchiveLabel = preferences.getTabAutoArchiveDisplayLabel(),
+                        onTabAutoArchiveClick = { showTabArchiveScreen = true }
                     )
                 }
             }
@@ -118,11 +141,9 @@ class AccessibilitySettingsActivity : FragmentActivity() {
     override fun onResume() {
         super.onResume()
         loadPreferencesState()
-        SearchWidgetProvider.updateAllWidgets(this)
     }
 
     private fun loadPreferencesState() {
-        isAddToHomeScreenEnabled = preferences.isAddToHomeScreenEnabled
         isScrollToTopEnabled = preferences.isScrollToTopEnabled
         isPullToRefreshEnabled = preferences.isPullToRefreshEnabled
         isBiometricIncognitoEnabled = preferences.isBiometricIncognitoEnabled
@@ -188,120 +209,369 @@ class AccessibilitySettingsActivity : FragmentActivity() {
 }
 
 @Composable
-fun AccessibilitySettingsScreen(
+private fun rememberAccessibilityPalette(): AccessibilityPalette {
+    val scheme = MaterialTheme.colorScheme
+    return remember(scheme) {
+        AccessibilityPalette(
+            background = scheme.surfaceContainerHigh,
+            card = scheme.surfaceBright,
+            text = scheme.onSurface,
+            icon = scheme.onSurface,
+            accent = scheme.primary,
+            section = scheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun AccessibilitySettingsScreen(
+    darkTheme: Boolean,
+    palette: AccessibilityPalette,
     onBackClick: () -> Unit,
-    isAddToHomeScreen: Boolean,
-    onAddToHomeScreenChange: (Boolean) -> Unit,
     isScrollToTop: Boolean,
     onScrollToTopChange: (Boolean) -> Unit,
     isPullToRefresh: Boolean,
     onPullToRefreshChange: (Boolean) -> Unit,
     isBiometric: Boolean,
     onBiometricRowClick: () -> Unit,
-    onPinWidgetClick: () -> Unit,
     tabAutoArchiveLabel: String = "After 7 days",
     onTabAutoArchiveClick: () -> Unit = {}
 ) {
-    val scrollState = rememberScrollState()
+    val view = LocalView.current
 
-    Scaffold(
-        topBar = {
-            AppTopBar(
-                title = "Accessibility & Gestures",
-                subtitle = "Widgets, tab lifecycle & gestures",
-                onBackClick = onBackClick
-            )
-        },
-        containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
+    SideEffect {
+        val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
+        window.statusBarColor = palette.background.toArgb()
+        window.navigationBarColor = palette.background.toArgb()
+        val controller = WindowCompat.getInsetsController(window, view)
+        controller.isAppearanceLightStatusBars = !darkTheme
+        controller.isAppearanceLightNavigationBars = !darkTheme
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(palette.background)
+            .statusBarsPadding()
+    ) {
+        AccessibilityTopBar(
+            title = "Accessibility",
+            palette = palette,
+            onBackClick = onBackClick
+        )
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(scrollState)
-                .padding(bottom = 32.dp)
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
         ) {
-            ExpressiveSectionHeader(
-                title = "Home & Widgets",
-                icon = Icons.Default.Widgets
-            )
-            CardContainer {
-                PreferenceItem(
-                    title = "Pin Search Widget",
-                    subtitle = "Add Manta quick search bar to your Android home screen",
-                    icon = Icons.Default.Widgets,
-                    onClick = onPinWidgetClick
-                )
+            Spacer(Modifier.height(4.dp))
 
-                SwitchPreference(
-                    title = "Add to Home Screen in Menu",
-                    subtitle = "Show shortcut option in browser menu for quick access",
-                    icon = Icons.Default.AddToHomeScreen,
-                    checked = isAddToHomeScreen,
-                    onCheckedChange = onAddToHomeScreenChange
-                )
-            }
-
-            ExpressiveSectionHeader(
-                title = "Tabs & Organization",
-                icon = Icons.Default.Tab
-            )
-            CardContainer {
-                PreferenceItem(
+            AccessibilitySectionHeader(title = "Tabs & Organization", palette = palette)
+            AccessibilityGroup {
+                AccessibilityActionRow(
                     title = "Auto-Archive Inactive Tabs",
                     subtitle = "$tabAutoArchiveLabel • Moves idle background tabs to Archived Tabs",
-                    icon = Icons.Default.Archive,
-                    onClick = onTabAutoArchiveClick
+                    iconRes = R.drawable.ic_history,
+                    onClick = onTabAutoArchiveClick,
+                    palette = palette,
+                    topRadius = 16.dp,
+                    bottomRadius = 16.dp
                 )
             }
 
-            ExpressiveSectionHeader(
-                title = "Browsing Controls & Gestures",
-                icon = Icons.Default.TouchApp
-            )
-            CardContainer {
-                SwitchPreference(
+            AccessibilitySectionHeader(title = "Browsing Controls & Gestures", palette = palette)
+            AccessibilityGroup {
+                AccessibilitySwitchRow(
                     title = "Scroll to Top Button",
                     subtitle = "Quickly jump back to page top with floating indicator",
-                    icon = Icons.Default.KeyboardArrowUp,
+                    iconRes = R.drawable.ic_keyboard_arrow_up,
                     checked = isScrollToTop,
-                    onCheckedChange = onScrollToTopChange
+                    onCheckedChange = onScrollToTopChange,
+                    palette = palette,
+                    topRadius = 16.dp,
+                    bottomRadius = 4.dp
                 )
-
-                SwitchPreference(
+                AccessibilitySwitchRow(
                     title = "Pull to Refresh",
                     subtitle = "Swipe down from top of webpage to reload",
-                    icon = Icons.Default.Refresh,
+                    iconRes = R.drawable.ic_refresh,
                     checked = isPullToRefresh,
-                    onCheckedChange = onPullToRefreshChange
+                    onCheckedChange = onPullToRefreshChange,
+                    palette = palette,
+                    topRadius = 4.dp,
+                    bottomRadius = 16.dp
                 )
             }
 
-            ExpressiveSectionHeader(
-                title = "Privacy & Lock",
-                icon = Icons.Default.Security
-            )
-            CardContainer {
-                SwitchPreference(
+            AccessibilitySectionHeader(title = "Privacy & Lock", palette = palette)
+            AccessibilityGroup {
+                AccessibilitySwitchRow(
                     title = "Biometric Incognito Protection",
                     subtitle = "Require fingerprint or screen lock to open private tabs",
-                    icon = Icons.Default.Fingerprint,
+                    iconRes = R.drawable.ic_lock,
                     checked = isBiometric,
-                    onCheckedChange = { onBiometricRowClick() }
+                    onCheckedChange = { onBiometricRowClick() },
+                    palette = palette,
+                    topRadius = 16.dp,
+                    bottomRadius = 16.dp
                 )
             }
+
+            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.navigationBarsPadding())
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TabAutoArchivePickerSheet(
-    selectedHours: Int,
-    onSelect: (Int) -> Unit,
-    onDismiss: () -> Unit
+private fun AccessibilityTopBar(
+    title: String,
+    palette: AccessibilityPalette,
+    onBackClick: () -> Unit,
+    onCloseClick: () -> Unit = onBackClick
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(56.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(onClick = onBackClick, modifier = Modifier.size(56.dp)) {
+            Icon(
+                painter = painterResource(R.drawable.brave_settings_arrow_left),
+                contentDescription = "Navigate up",
+                modifier = Modifier.size(24.dp),
+                tint = palette.text
+            )
+        }
+        Text(
+            text = title,
+            color = palette.text,
+            fontSize = 22.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 4.dp)
+        )
+        IconButton(onClick = onCloseClick, modifier = Modifier.size(48.dp)) {
+            Icon(
+                painter = painterResource(R.drawable.brave_settings_close),
+                contentDescription = "Close settings",
+                modifier = Modifier.size(24.dp),
+                tint = palette.text
+            )
+        }
+    }
+}
+
+@Composable
+private fun AccessibilitySectionHeader(
+    title: String,
+    palette: AccessibilityPalette
+) {
+    Spacer(modifier = Modifier.height(18.dp))
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(35.dp)
+            .padding(horizontal = 16.dp),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Text(
+            text = title,
+            color = palette.section,
+            fontSize = 14.sp,
+            lineHeight = 19.sp
+        )
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+}
+
+@Composable
+private fun AccessibilityGroup(
+    content: @Composable () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        content()
+    }
+}
+
+private fun accessibilityRowShape(topRadius: Dp, bottomRadius: Dp) = RoundedCornerShape(
+    topStart = topRadius,
+    topEnd = topRadius,
+    bottomEnd = bottomRadius,
+    bottomStart = bottomRadius
+)
+
+@Composable
+private fun AccessibilityActionRow(
+    title: String,
+    subtitle: String,
+    iconRes: Int,
+    onClick: () -> Unit,
+    palette: AccessibilityPalette,
+    topRadius: Dp,
+    bottomRadius: Dp
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(accessibilityRowShape(topRadius, bottomRadius))
+            .background(palette.card)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = null,
+            modifier = Modifier.size(24.dp),
+            tint = palette.icon
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                color = palette.text,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                color = palette.section,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun AccessibilitySwitchRow(
+    title: String,
+    subtitle: String,
+    iconRes: Int,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    palette: AccessibilityPalette,
+    topRadius: Dp,
+    bottomRadius: Dp
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(accessibilityRowShape(topRadius, bottomRadius))
+            .background(palette.card)
+            .clickable { onCheckedChange(!checked) }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = null,
+            modifier = Modifier.size(24.dp),
+            tint = palette.icon
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                color = palette.text,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                color = palette.section,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Spacer(modifier = Modifier.width(12.dp))
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+                checkedTrackColor = palette.accent,
+                checkedBorderColor = Color.Transparent,
+                uncheckedThumbColor = palette.section,
+                uncheckedTrackColor = palette.card,
+                uncheckedBorderColor = palette.section.copy(alpha = 0.7f)
+            )
+        )
+    }
+}
+
+@Composable
+private fun AccessibilityRadioRow(
+    title: String,
+    selected: Boolean,
+    palette: AccessibilityPalette,
+    topRadius: Dp,
+    bottomRadius: Dp,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clip(accessibilityRowShape(topRadius, bottomRadius))
+            .background(palette.card)
+            .selectable(
+                selected = selected,
+                role = Role.RadioButton,
+                onClick = onClick
+            )
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(
+            selected = selected,
+            onClick = null,
+            colors = RadioButtonDefaults.colors(
+                selectedColor = palette.accent,
+                unselectedColor = palette.section
+            )
+        )
+        Spacer(modifier = Modifier.width(12.dp))
+        Text(
+            text = title,
+            color = palette.text,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Composable
+private fun TabAutoArchiveScreen(
+    selectedHours: Int,
+    palette: AccessibilityPalette,
+    onBackClick: () -> Unit,
+    onCloseClick: () -> Unit,
+    onSelect: (Int) -> Unit
+) {
     val options = listOf(
         BrowserPreferences.TAB_ARCHIVE_NEVER to "Never (Keep all tabs active)",
         BrowserPreferences.TAB_ARCHIVE_1_DAY to "After 1 day of inactivity",
@@ -311,40 +581,48 @@ private fun TabAutoArchivePickerSheet(
         BrowserPreferences.TAB_ARCHIVE_30_DAYS to "After 30 days of inactivity"
     )
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.background,
-        tonalElevation = 0.dp
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(palette.background)
+            .statusBarsPadding()
     ) {
+        AccessibilityTopBar(
+            title = "Auto-Archive Tabs",
+            palette = palette,
+            onBackClick = onBackClick,
+            onCloseClick = onCloseClick
+        )
         Column(
             modifier = Modifier
-                .padding(bottom = 32.dp)
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
         ) {
-            Text(
-                text = "Auto-Archive Inactive Tabs",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp)
-            )
-            Text(
-                text = "Tabs not opened for this duration are automatically hibernated and moved to Archived Tabs so your tab grid stays clean.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp)
-            )
-
-            CardContainer {
+            Spacer(Modifier.height(4.dp))
+            AccessibilitySectionHeader(title = "Archive after", palette = palette)
+            AccessibilityGroup {
                 options.forEachIndexed { index, (hours, label) ->
-                    RadioPreference(
+                    AccessibilityRadioRow(
                         title = label,
                         selected = selectedHours == hours,
-                        position = groupPositionFor(index, options.size),
+                        palette = palette,
+                        topRadius = if (index == 0) 16.dp else 4.dp,
+                        bottomRadius = if (index == options.lastIndex) 16.dp else 4.dp,
                         onClick = { onSelect(hours) }
                     )
                 }
             }
+            Spacer(Modifier.height(12.dp))
+            Text(
+                text = "Tabs not opened for this duration are automatically hibernated and moved to Archived Tabs so your tab grid stays clean.",
+                color = palette.section,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.navigationBarsPadding())
         }
     }
 }

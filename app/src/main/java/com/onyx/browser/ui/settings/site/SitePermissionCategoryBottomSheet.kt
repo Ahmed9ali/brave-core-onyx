@@ -468,28 +468,29 @@ class SitePermissionCategoryBottomSheet @JvmOverloads constructor(
         val row = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding((16 * density).toInt(), (14 * density).toInt(), (16 * density).toInt(), (14 * density).toInt())
+            minimumHeight = (64 * density).toInt()
+            setPadding(
+                (16 * density).toInt(),
+                (12 * density).toInt(),
+                (12 * density).toInt(),
+                (12 * density).toInt()
+            )
             val typedValue = android.util.TypedValue()
             context.theme.resolveAttribute(android.R.attr.selectableItemBackground, typedValue, true)
             setBackgroundResource(typedValue.resourceId)
         }
 
-        val ivGlobe = ImageView(requireContext()).apply {
-            setImageResource(R.drawable.ic_web)
-            val iconColor = android.util.TypedValue()
-            context.theme.resolveAttribute(android.R.attr.textColorSecondary, iconColor, true)
-            setColorFilter(ContextCompat.getColor(context, iconColor.resourceId))
-            val iconSize = (18 * density).toInt()
-            layoutParams = LinearLayout.LayoutParams(iconSize, iconSize).apply { marginEnd = (12 * density).toInt() }
+        val textContainer = LinearLayout(requireContext()).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
 
         val tvDomain = TextView(requireContext()).apply {
             text = domain
-            textSize = 14.5f
-            val typedValue = android.util.TypedValue()
-            context.theme.resolveAttribute(android.R.attr.textColorPrimary, typedValue, true)
-            setTextColor(ContextCompat.getColor(context, typedValue.resourceId))
-            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            textSize = 16f
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setTextColor(ContextCompat.getColor(context, R.color.settings_title_text))
         }
 
         val tvStatus = TextView(requireContext()).apply {
@@ -503,27 +504,23 @@ class SitePermissionCategoryBottomSheet @JvmOverloads constructor(
                 isAllowed -> getString(R.string.permission_allowed)
                 else -> getString(R.string.permission_blocked)
             }
-            textSize = 11.5f
-            setTextColor(
-                if (isAllowed) ContextCompat.getColor(context, R.color.green_success)
-                else if (categoryType == CATEGORY_AUTO_SHRED && !isAllowed) ContextCompat.getColor(context, R.color.settings_subtitle_text)
-                else ContextCompat.getColor(context, R.color.red_danger)
-            )
-            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                marginEnd = (10 * density).toInt()
-            }
+            textSize = 14f
+            setTextColor(ContextCompat.getColor(context, R.color.settings_subtitle_text))
+            setPadding(0, (2 * density).toInt(), 0, 0)
         }
 
         val btnDelete = ImageView(requireContext()).apply {
             setImageResource(R.drawable.ic_delete)
-            setColorFilter(ContextCompat.getColor(context, R.color.settings_subtitle_text))
-            val pad = (5 * density).toInt()
+            setColorFilter(ContextCompat.getColor(context, R.color.settings_title_text))
+            val pad = (8 * density).toInt()
             setPadding(pad, pad, pad, pad)
             val typedValue = android.util.TypedValue()
             context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, typedValue, true)
             setBackgroundResource(typedValue.resourceId)
-            val iconSize = (32 * density).toInt()
-            layoutParams = LinearLayout.LayoutParams(iconSize, iconSize)
+            val iconSize = (40 * density).toInt()
+            layoutParams = LinearLayout.LayoutParams(iconSize, iconSize).apply {
+                marginStart = (4 * density).toInt()
+            }
             setOnClickListener {
                 clearSitePermission(domain)
                 populateSiteLists()
@@ -531,18 +528,19 @@ class SitePermissionCategoryBottomSheet @JvmOverloads constructor(
             }
         }
 
-        row.addView(ivGlobe)
-        row.addView(tvDomain)
-        row.addView(tvStatus)
+        textContainer.addView(tvDomain)
+        textContainer.addView(tvStatus)
+        row.addView(textContainer)
         row.addView(btnDelete)
         rowWrapper.addView(row)
 
         if (showDivider) {
             val divider = View(requireContext()).apply {
-                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1).apply {
-                    marginStart = (46 * density).toInt()
-                }
-                setBackgroundColor(ContextCompat.getColor(context, R.color.settings_card_stroke))
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    (2 * density).toInt()
+                )
+                setBackgroundColor(ContextCompat.getColor(context, R.color.schemes_surface_container_high))
             }
             rowWrapper.addView(divider)
         }

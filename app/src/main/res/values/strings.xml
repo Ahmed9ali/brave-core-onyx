@@ -21,7 +21,7 @@
     <string name="download_notice_status">See notification for download status</string>
     <string name="download_notice_details">Details</string>
     <plurals name="download_notice_downloading">
-        <item quantity="one">Downloading %1$d file…</item>
+        <item quantity="one">Downloading file…</item>
         <item quantity="other">Downloading %1$d files…</item>
     </plurals>
     <string name="bookmarks">Bookmarks</string>

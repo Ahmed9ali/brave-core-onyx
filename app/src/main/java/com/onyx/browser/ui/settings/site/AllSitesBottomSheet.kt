@@ -99,6 +99,11 @@ class AllSitesBottomSheet @JvmOverloads constructor(
         if (filtered.isEmpty()) {
             binding.cardSitesList.visibility = View.GONE
             binding.layoutEmptySites.visibility = View.VISIBLE
+            binding.tvEmptySites.text = if (searchQuery.isEmpty()) {
+                getString(R.string.no_sites_configured)
+            } else {
+                "No matching sites"
+            }
         } else {
             binding.cardSitesList.visibility = View.VISIBLE
             binding.layoutEmptySites.visibility = View.GONE
@@ -118,11 +123,12 @@ class AllSitesBottomSheet @JvmOverloads constructor(
         val row = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = (64 * density).toInt()
             setPadding(
                 (16 * density).toInt(),
-                (14 * density).toInt(),
-                (16 * density).toInt(),
-                (14 * density).toInt()
+                (12 * density).toInt(),
+                (8 * density).toInt(),
+                (12 * density).toInt()
             )
             val typedValue = android.util.TypedValue()
             context.theme.resolveAttribute(android.R.attr.selectableItemBackground, typedValue, true)
@@ -131,15 +137,12 @@ class AllSitesBottomSheet @JvmOverloads constructor(
             isFocusable = true
         }
 
-        // Globe icon placeholder for favicon
         val ivGlobe = ImageView(requireContext()).apply {
             setImageResource(R.drawable.ic_web)
-            val iconColor = android.util.TypedValue()
-            context.theme.resolveAttribute(android.R.attr.textColorSecondary, iconColor, true)
-            setColorFilter(ContextCompat.getColor(context, iconColor.resourceId))
-            val size = (36 * density).toInt()
+            setColorFilter(ContextCompat.getColor(context, R.color.settings_title_text))
+            val size = (24 * density).toInt()
             layoutParams = LinearLayout.LayoutParams(size, size).apply {
-                marginEnd = (12 * density).toInt()
+                marginEnd = (16 * density).toInt()
             }
         }
 
@@ -150,10 +153,10 @@ class AllSitesBottomSheet @JvmOverloads constructor(
 
         val tvDomain = TextView(requireContext()).apply {
             text = domain
-            textSize = 14.5f
-            val typedValue = android.util.TypedValue()
-            context.theme.resolveAttribute(android.R.attr.textColorPrimary, typedValue, true)
-            setTextColor(ContextCompat.getColor(context, typedValue.resourceId))
+            textSize = 16f
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setTextColor(ContextCompat.getColor(context, R.color.settings_title_text))
         }
 
         // Build a permission summary line
@@ -221,7 +224,9 @@ class AllSitesBottomSheet @JvmOverloads constructor(
 
         val tvSummary = TextView(requireContext()).apply {
             text = if (summaryParts.isNotEmpty()) summaryParts.joinToString(" · ") else "Default permissions"
-            textSize = 12f
+            textSize = 14f
+            maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
             setTextColor(ContextCompat.getColor(context, R.color.settings_subtitle_text))
             setPadding(0, (2 * density).toInt(), 0, 0)
         }
@@ -240,13 +245,13 @@ class AllSitesBottomSheet @JvmOverloads constructor(
         // Clear data icon button (using delete icon, represents clearing)
         val btnClearData = ImageView(requireContext()).apply {
             setImageResource(R.drawable.ic_delete)
-            setColorFilter(ContextCompat.getColor(context, R.color.settings_subtitle_text))
-            val pad = (5 * density).toInt()
+            setColorFilter(ContextCompat.getColor(context, R.color.settings_title_text))
+            val pad = (8 * density).toInt()
             setPadding(pad, pad, pad, pad)
             val typedValue = android.util.TypedValue()
             context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, typedValue, true)
             setBackgroundResource(typedValue.resourceId)
-            val iconSize = (34 * density).toInt()
+            val iconSize = (40 * density).toInt()
             layoutParams = LinearLayout.LayoutParams(iconSize, iconSize).apply {
                 marginStart = (4 * density).toInt()
             }
@@ -287,11 +292,9 @@ class AllSitesBottomSheet @JvmOverloads constructor(
             val divider = View(requireContext()).apply {
                 layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
-                    1
-                ).apply {
-                    marginStart = (64 * density).toInt()
-                }
-                setBackgroundColor(ContextCompat.getColor(context, R.color.settings_card_stroke))
+                    (2 * density).toInt()
+                )
+                setBackgroundColor(ContextCompat.getColor(context, R.color.schemes_surface_container_high))
             }
             rowWrapper.addView(divider)
         }

@@ -89,6 +89,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.ViewModelProvider
@@ -153,6 +155,7 @@ class DownloadsActivity : ComponentActivity() {
 
             var selectedIds by remember { mutableStateOf(setOf<Long>()) }
             var itemForOptions by remember { mutableStateOf<DownloadItem?>(null) }
+            var activeDownloadForOptions by remember { mutableStateOf<DownloadItem?>(null) }
             var itemDetailsToShow by remember { mutableStateOf<DownloadItem?>(null) }
             var itemToRename by remember { mutableStateOf<DownloadItem?>(null) }
             var itemToDelete by remember { mutableStateOf<DownloadItem?>(null) }
@@ -196,10 +199,45 @@ class DownloadsActivity : ComponentActivity() {
                     onOpenSystemDownloads = { openSystemDownloadsFolder() },
                     onItemClick = { item -> openFile(item) },
                     onItemLongClick = { item -> selectedIds = setOf(item.id) },
-                    onOptionsClick = { item -> itemForOptions = item },
+                    onOptionsClick = { item ->
+                        val snapshot = DownloadEngineManager.snapshotsFlow.value[item.id]
+                        val isActive = if (snapshot != null) {
+                            snapshot.status == DownloadItem.STATUS_RUNNING ||
+                                snapshot.status == DownloadItem.STATUS_PAUSED ||
+                                snapshot.status == DownloadItem.STATUS_PENDING
+                        } else {
+                            item.status == DownloadItem.STATUS_PAUSED ||
+                                item.status == DownloadItem.STATUS_RUNNING
+                        }
+                        if (isActive) {
+                            activeDownloadForOptions = item
+                        } else {
+                            itemForOptions = item
+                        }
+                    },
                     onActionClick = { item -> toggleDownloadAction(item) },
                     onCancelClick = { item -> cancelOngoingDownload(item) }
                 )
+
+                if (activeDownloadForOptions != null) {
+                    val activeItem = activeDownloadForOptions!!
+                    ActiveDownloadOptionsDialog(
+                        item = activeItem,
+                        onDismiss = { activeDownloadForOptions = null },
+                        onShare = {
+                            activeDownloadForOptions = null
+                            shareFile(activeItem)
+                        },
+                        onRename = {
+                            activeDownloadForOptions = null
+                            itemToRename = activeItem
+                        },
+                        onDelete = {
+                            activeDownloadForOptions = null
+                            itemToDelete = activeItem
+                        }
+                    )
+                }
 
                 // ── 3-Dot Options Bottom Sheet ─────────────────────────────────
                 if (itemForOptions != null) {
@@ -785,6 +823,10 @@ class DownloadsActivity : ComponentActivity() {
                 } catch (_: Exception) {}
             }
 
+            DownloadEngineManager.getTask(item.id)?.let { task ->
+                task.fileName = newName
+            }
+
             val updatedItem = item.copy(
                 fileName = newName,
                 filePath = newPath
@@ -979,8 +1021,18 @@ fun DownloadsScreen(
         }
         Formatter.formatFileSize(context, totalBytes)
     }
-    val downloadEntries = remember(downloads) {
-        buildDownloadEntries(downloads)
+    val activeDownloadIds = remember(activeSnapshots) {
+        activeSnapshots.values
+            .filter {
+                it.status == DownloadItem.STATUS_RUNNING ||
+                        it.status == DownloadItem.STATUS_PAUSED ||
+                        it.status == DownloadItem.STATUS_PENDING
+            }
+            .map { it.id }
+            .toSet()
+    }
+    val downloadEntries = remember(downloads, activeDownloadIds) {
+        buildDownloadEntries(downloads, activeDownloadIds)
     }
 
     Scaffold(
@@ -1135,8 +1187,7 @@ fun DownloadsScreen(
                                     },
                                     onToggleSelect = { onToggleSelect(item) },
                                     onOptionsClick = { onOptionsClick(item) },
-                                    onActionClick = { onActionClick(item) },
-                                    onCancelClick = { onCancelClick(item) }
+                                    onActionClick = { onActionClick(item) }
                                 )
                             }
                         }
@@ -1369,17 +1420,26 @@ private sealed interface DownloadListEntry {
     }
 }
 
-private fun buildDownloadEntries(downloads: List<DownloadItem>): List<DownloadListEntry> {
+private fun buildDownloadEntries(
+    downloads: List<DownloadItem>,
+    activeDownloadIds: Set<Long> = emptySet()
+): List<DownloadListEntry> {
     val entries = ArrayList<DownloadListEntry>()
+    fun isActive(item: DownloadItem): Boolean =
+        item.id in activeDownloadIds ||
+                item.status == DownloadItem.STATUS_PAUSED ||
+                item.status == DownloadItem.STATUS_RUNNING
+
     downloads.groupBy { formatDownloadDateHeader(it.downloadTime) }.forEach { (header, groupItems) ->
         entries.add(DownloadListEntry.Header(header))
         var index = 0
         while (index < groupItems.size) {
             val item = groupItems[index]
-            if (DownloadsViewModel.isImageFile(item.fileName, item.mimeType)) {
+            if (!isActive(item) && DownloadsViewModel.isImageFile(item.fileName, item.mimeType)) {
                 val images = ArrayList<DownloadItem>()
                 while (
                     index < groupItems.size &&
+                    !isActive(groupItems[index]) &&
                     DownloadsViewModel.isImageFile(groupItems[index].fileName, groupItems[index].mimeType)
                 ) {
                     images.add(groupItems[index])
@@ -1436,6 +1496,15 @@ private fun extractDownloadHost(url: String): String {
     }
 }
 
+private fun formatDownloadTimeLeft(seconds: Long): String {
+    if (seconds < 60L) return "$seconds sec left"
+    val totalMinutes = seconds / 60L
+    if (totalMinutes < 60L) return "$totalMinutes min left"
+    val hours = totalMinutes / 60L
+    val minutes = totalMinutes % 60L
+    return if (minutes == 0L) "$hours hr left" else "$hours hr $minutes min left"
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun DownloadItemRow(
@@ -1447,8 +1516,7 @@ private fun DownloadItemRow(
     onLongClick: () -> Unit,
     onToggleSelect: () -> Unit,
     onOptionsClick: () -> Unit,
-    onActionClick: () -> Unit,
-    onCancelClick: () -> Unit
+    onActionClick: () -> Unit
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
 
@@ -1458,6 +1526,17 @@ private fun DownloadItemRow(
 
     val isDbPausedOrRunning = snapshot == null && (item.status == DownloadItem.STATUS_PAUSED ||
             item.status == DownloadItem.STATUS_RUNNING)
+    val isActiveDownload = isOngoing || isDbPausedOrRunning
+    val isPaused = snapshot?.status == DownloadItem.STATUS_PAUSED ||
+            snapshot?.isWifiWaiting == true ||
+            isDbPausedOrRunning
+    val progress = when {
+        snapshot != null && snapshot.totalBytes > 0L ->
+            (snapshot.downloadedBytes.toFloat() / snapshot.totalBytes.toFloat()).coerceIn(0f, 1f)
+        snapshot == null && item.fileSize > 0L ->
+            (item.downloadedBytes.toFloat() / item.fileSize.toFloat()).coerceIn(0f, 1f)
+        else -> null
+    }
 
     val fileExists = remember(item.filePath) { FileUtils.doesFileExist(item.filePath, context) }
     val isDeleted = !fileExists && item.status == DownloadItem.STATUS_COMPLETED
@@ -1490,22 +1569,55 @@ private fun DownloadItemRow(
             )
         }
 
-        Box(
-            modifier = Modifier
-                .size(36.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_download_file),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha),
-                modifier = Modifier.size(24.dp)
-            )
+        if (isActiveDownload) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    .clickable(onClick = onActionClick),
+                contentAlignment = Alignment.Center
+            ) {
+                if (progress != null) {
+                    CircularProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier.size(42.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                        strokeWidth = 3.dp
+                    )
+                } else {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(42.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                        strokeWidth = 3.dp
+                    )
+                }
+                Icon(
+                    imageVector = if (isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
+                    contentDescription = if (isPaused) "Resume" else "Pause",
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(12.dp))
+        } else {
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_download_file),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = contentAlpha),
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(16.dp))
         }
-
-        Spacer(modifier = Modifier.width(16.dp))
 
         Column(
             modifier = Modifier.weight(1f)
@@ -1521,67 +1633,38 @@ private fun DownloadItemRow(
 
             if (isOngoing && snapshot != null) {
                 val downloadedStr = Formatter.formatFileSize(context, snapshot.downloadedBytes)
-                val totalStr = if (snapshot.totalBytes > 0) Formatter.formatFileSize(context, snapshot.totalBytes) else ""
-                val speedStr = Formatter.formatFileSize(context, snapshot.speedBytesPerSec) + "/s"
-                val progressText = if (snapshot.totalBytes > 0) {
-                    val pct = ((snapshot.downloadedBytes * 100L) / snapshot.totalBytes).toInt().coerceIn(0, 100)
-                    if (snapshot.status == DownloadItem.STATUS_PAUSED) {
-                        "Paused • $downloadedStr / $totalStr ($pct%)"
-                    } else {
-                        "$downloadedStr / $totalStr ($pct%) • $speedStr"
-                    }
-                } else {
-                    if (snapshot.status == DownloadItem.STATUS_PAUSED) "Paused • $downloadedStr" else "$downloadedStr • $speedStr"
+                val totalStr = if (snapshot.totalBytes > 0L) Formatter.formatFileSize(context, snapshot.totalBytes) else ""
+                val amountText = if (totalStr.isNotEmpty()) "$downloadedStr / $totalStr" else downloadedStr
+                val stateText = when {
+                    snapshot.isWifiWaiting -> "waiting for Wi-Fi"
+                    snapshot.status == DownloadItem.STATUS_PAUSED -> "paused"
+                    snapshot.status == DownloadItem.STATUS_PENDING -> "starting…"
+                    snapshot.etaSeconds > 0L -> formatDownloadTimeLeft(snapshot.etaSeconds)
+                    snapshot.speedBytesPerSec > 0L -> "${Formatter.formatFileSize(context, snapshot.speedBytesPerSec)}/s"
+                    else -> "downloading…"
                 }
 
                 Text(
-                    text = progressText,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 14.sp,
-                    lineHeight = 20.sp
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-                if (snapshot.totalBytes > 0) {
-                    LinearProgressIndicator(
-                        progress = { (snapshot.downloadedBytes.toFloat() / snapshot.totalBytes).coerceIn(0f, 1f) },
-                        modifier = Modifier.fillMaxWidth(),
-                        color = MaterialTheme.colorScheme.primary,
-                        trackColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
-                } else {
-                    LinearProgressIndicator(
-                        modifier = Modifier.fillMaxWidth(),
-                        color = MaterialTheme.colorScheme.primary,
-                        trackColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
-                }
-            } else if (isDbPausedOrRunning) {
-                val downloadedStr = Formatter.formatFileSize(context, item.downloadedBytes)
-                val totalStr = if (item.fileSize > 0) Formatter.formatFileSize(context, item.fileSize) else ""
-                val pausedText = if (item.fileSize > 0 && item.downloadedBytes > 0) {
-                    val pct = ((item.downloadedBytes * 100L) / item.fileSize).toInt().coerceIn(0, 100)
-                    "Paused • $downloadedStr / $totalStr ($pct%)"
-                } else {
-                    "Paused • $downloadedStr"
-                }
-
-                Text(
-                    text = pausedText,
+                    text = "$amountText • $stateText",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 14.sp,
-                    lineHeight = 20.sp
+                    lineHeight = 20.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
+            } else if (isDbPausedOrRunning) {
+                val downloadedStr = Formatter.formatFileSize(context, item.downloadedBytes)
+                val totalStr = if (item.fileSize > 0L) Formatter.formatFileSize(context, item.fileSize) else ""
+                val amountText = if (totalStr.isNotEmpty()) "$downloadedStr / $totalStr" else downloadedStr
 
-                if (item.fileSize > 0) {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    LinearProgressIndicator(
-                        progress = { (item.downloadedBytes.toFloat() / item.fileSize).coerceIn(0f, 1f) },
-                        modifier = Modifier.fillMaxWidth(),
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
-                        trackColor = MaterialTheme.colorScheme.surfaceVariant
-                    )
-                }
+                Text(
+                    text = "$amountText • paused",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             } else {
                 val sizeFormatted = if (item.fileSize > 0) {
                     Formatter.formatFileSize(context, item.fileSize)
@@ -1612,35 +1695,107 @@ private fun DownloadItemRow(
         }
 
         if (!isSelectionMode) {
-            if (isOngoing || isDbPausedOrRunning) {
-                val isPaused = snapshot?.status == DownloadItem.STATUS_PAUSED || isDbPausedOrRunning
-                IconButton(onClick = onActionClick) {
-                    Icon(
-                        imageVector = if (isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
-                        contentDescription = if (isPaused) "Resume" else "Pause",
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-                IconButton(onClick = onCancelClick) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = "Cancel download",
-                        tint = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-            } else {
-                IconButton(onClick = onOptionsClick, modifier = Modifier.size(48.dp)) {
-                    Icon(
-                        imageVector = Icons.Default.MoreVert,
-                        contentDescription = "${item.fileName} Options",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
+            IconButton(onClick = onOptionsClick, modifier = Modifier.size(48.dp)) {
+                Icon(
+                    imageVector = Icons.Default.MoreVert,
+                    contentDescription = "${item.fileName} Options",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(24.dp)
+                )
             }
         }
+    }
+}
+
+@Composable
+private fun ActiveDownloadOptionsDialog(
+    item: DownloadItem,
+    onDismiss: () -> Unit,
+    onShare: () -> Unit,
+    onRename: () -> Unit,
+    onDelete: () -> Unit
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            shadowElevation = 8.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 32.dp)
+                .widthIn(max = 340.dp)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp)
+            ) {
+                Text(
+                    text = item.fileName,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 16.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
+                )
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                )
+                ActiveDownloadOptionRow(
+                    icon = Icons.Default.Share,
+                    title = "Share",
+                    onClick = onShare
+                )
+                ActiveDownloadOptionRow(
+                    icon = Icons.Default.Edit,
+                    title = "Rename",
+                    onClick = onRename
+                )
+                ActiveDownloadOptionRow(
+                    icon = Icons.Default.Delete,
+                    title = "Delete",
+                    tint = MaterialTheme.colorScheme.error,
+                    onClick = onDelete
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActiveDownloadOptionRow(
+    icon: ImageVector,
+    title: String,
+    tint: Color = MaterialTheme.colorScheme.onSurface,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(22.dp)
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Text(
+            text = title,
+            color = tint,
+            fontSize = 16.sp,
+            lineHeight = 22.sp
+        )
     }
 }
 

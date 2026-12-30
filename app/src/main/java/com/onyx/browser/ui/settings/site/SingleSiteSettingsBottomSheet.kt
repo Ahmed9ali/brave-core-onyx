@@ -501,11 +501,12 @@ class SingleSiteSettingsBottomSheet @JvmOverloads constructor(
         val row = LinearLayout(requireContext()).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = (64 * density).toInt()
             setPadding(
                 (16 * density).toInt(),
-                (14 * density).toInt(),
-                (16 * density).toInt(),
-                (14 * density).toInt()
+                (12 * density).toInt(),
+                (8 * density).toInt(),
+                (12 * density).toInt()
             )
             val typedValue = android.util.TypedValue()
             context.theme.resolveAttribute(android.R.attr.selectableItemBackground, typedValue, true)
@@ -516,48 +517,38 @@ class SingleSiteSettingsBottomSheet @JvmOverloads constructor(
 
         val icon = ImageView(requireContext()).apply {
             setImageResource(item.iconRes)
-            val iconColor = android.util.TypedValue()
-            context.theme.resolveAttribute(android.R.attr.textColorSecondary, iconColor, true)
-            setColorFilter(ContextCompat.getColor(context, iconColor.resourceId))
-            val size = (20 * density).toInt()
+            setColorFilter(ContextCompat.getColor(context, R.color.settings_title_text))
+            val size = (24 * density).toInt()
             layoutParams = LinearLayout.LayoutParams(size, size).apply {
-                marginEnd = (14 * density).toInt()
+                marginEnd = (16 * density).toInt()
             }
         }
 
         val tvTitle = TextView(requireContext()).apply {
             text = item.title
-            textSize = 14.5f
-            val typedValue = android.util.TypedValue()
-            context.theme.resolveAttribute(android.R.attr.textColorPrimary, typedValue, true)
-            setTextColor(ContextCompat.getColor(context, typedValue.resourceId))
+            textSize = 16f
+            maxLines = 2
+            setTextColor(ContextCompat.getColor(context, R.color.settings_title_text))
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
 
         val stateLabel = item.getState()
         val tvState = TextView(requireContext()).apply {
             text = stateLabel
-            textSize = 12f
-            when (stateLabel) {
-                getString(R.string.permission_allowed),
-                getString(R.string.shields_up),
-                getString(R.string.desktop_site) -> setTextColor(ContextCompat.getColor(context, R.color.green_success))
-                getString(R.string.permission_blocked),
-                getString(R.string.shields_down) -> setTextColor(ContextCompat.getColor(context, R.color.red_danger))
-                else -> setTextColor(ContextCompat.getColor(context, R.color.settings_subtitle_text))
-            }
+            textSize = 14f
+            setTextColor(ContextCompat.getColor(context, R.color.settings_subtitle_text))
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply {
-                marginEnd = (6 * density).toInt()
+                marginEnd = (4 * density).toInt()
             }
         }
 
         val chevron = ImageView(requireContext()).apply {
             setImageResource(R.drawable.ic_chevron_right)
-            setColorFilter(ContextCompat.getColor(context, R.color.settings_subtitle_text))
-            val size = (18 * density).toInt()
+            setColorFilter(ContextCompat.getColor(context, R.color.settings_title_text))
+            val size = (24 * density).toInt()
             layoutParams = LinearLayout.LayoutParams(size, size)
         }
 
@@ -589,11 +580,9 @@ class SingleSiteSettingsBottomSheet @JvmOverloads constructor(
             val divider = View(requireContext()).apply {
                 layoutParams = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
-                    1
-                ).apply {
-                    marginStart = (50 * density).toInt()
-                }
-                setBackgroundColor(ContextCompat.getColor(context, R.color.settings_card_stroke))
+                    (2 * density).toInt()
+                )
+                setBackgroundColor(ContextCompat.getColor(context, R.color.schemes_surface_container_high))
             }
             rowWrapper.addView(divider)
         }

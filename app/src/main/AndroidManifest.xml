@@ -393,6 +393,11 @@
             android:theme="@style/Theme.OnyxBrowser" />
 
         <activity
+            android:name=".ui.settings.HomeScreenWidgetActivity"
+            android:exported="false"
+            android:theme="@style/Theme.OnyxBrowser" />
+
+        <activity
             android:name=".ui.settings.shields.ShieldsActivity"
             android:exported="false"
             android:theme="@style/Theme.OnyxBrowser" />

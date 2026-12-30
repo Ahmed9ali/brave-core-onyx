@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/settings_canvas_bg"
+    android:background="@color/schemes_surface_container_high"
     android:fillViewport="true">
 
     <LinearLayout
@@ -15,42 +15,33 @@
         android:paddingEnd="16dp"
         android:paddingBottom="28dp">
 
-        <!-- Drag handle -->
         <View
             android:layout_width="36dp"
             android:layout_height="4dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_drag_handle"
-            android:alpha="0.4" />
+            android:alpha="0.35"
+            android:background="@drawable/bg_drag_handle" />
 
-        <!-- Header row: Icon + Title -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:layout_marginBottom="16dp">
+            android:orientation="horizontal">
 
-            <FrameLayout
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="@drawable/bg_box_tile">
-
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/ivCategoryIcon"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    app:srcCompat="@drawable/ic_camera"
-                    app:tint="?attr/colorPrimary" />
-            </FrameLayout>
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivCategoryIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                app:srcCompat="@drawable/ic_camera"
+                app:tint="@color/settings_title_text" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
+                android:layout_marginStart="16dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -59,8 +50,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/settings_title_text"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
+                    android:textSize="22sp"
                     tools:text="Camera" />
 
                 <TextView
@@ -69,31 +59,27 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:textColor="@color/settings_subtitle_text"
-                    android:textSize="12sp"
+                    android:textSize="14sp"
                     tools:text="2 sites allowed · 1 blocked" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Global Default Policy Card -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="DEFAULT BEHAVIOR"
+            android:text="Default behavior"
             android:textColor="@color/settings_subtitle_text"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.08" />
+            android:textSize="14sp" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            app:cardBackgroundColor="@color/settings_card_bg"
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="@color/schemes_surface_bright"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/settings_card_stroke"
-            app:strokeWidth="1dp">
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:id="@+id/layoutGlobalToggle"
@@ -103,8 +89,12 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
+                android:minHeight="64dp"
                 android:orientation="horizontal"
-                android:padding="16dp">
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="12dp">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -118,51 +108,50 @@
                         android:layout_height="wrap_content"
                         android:text="@string/ask_before_accessing"
                         android:textColor="@color/settings_title_text"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                        android:textSize="16sp" />
 
                     <TextView
                         android:id="@+id/tvGlobalToggleDesc"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
+                        android:layout_marginTop="2dp"
                         android:text="Sites must ask for permission before using this device"
                         android:textColor="@color/settings_subtitle_text"
-                        android:textSize="12.5sp" />
+                        android:textSize="14sp" />
                 </LinearLayout>
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/switchGlobalToggle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
                     android:clickable="false"
                     android:focusable="false" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Add site exception button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAddSiteException"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:layout_marginTop="-10dp"
-            android:layout_marginBottom="12dp"
+            android:layout_gravity="start"
+            android:layout_marginBottom="8dp"
             android:text="@string/add_site_exception"
-            app:icon="@drawable/ic_add" />
+            android:textAllCaps="false"
+            android:textColor="@color/settings_title_text"
+            android:textSize="16sp"
+            app:icon="@drawable/ic_add"
+            app:iconTint="@color/settings_title_text" />
 
-        <!-- Allowed Sites Section -->
         <TextView
             android:id="@+id/tvAllowedHeader"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
             android:text="@string/allowed_sites_header"
-            android:textColor="@color/green_success"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.08"
+            android:textColor="@color/settings_subtitle_text"
+            android:textSize="14sp"
             android:visibility="gone"
             tools:visibility="visible" />
 
@@ -172,11 +161,10 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/settings_card_bg"
+            app:cardBackgroundColor="@color/schemes_surface_bright"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/settings_card_stroke"
-            app:strokeWidth="1dp"
+            app:strokeWidth="0dp"
             tools:visibility="visible">
 
             <LinearLayout
@@ -186,17 +174,14 @@
                 android:orientation="vertical" />
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Blocked Sites Section -->
         <TextView
             android:id="@+id/tvBlockedHeader"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
             android:text="@string/blocked_sites_header"
-            android:textColor="?attr/colorError"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.08"
+            android:textColor="@color/settings_subtitle_text"
+            android:textSize="14sp"
             android:visibility="gone"
             tools:visibility="visible" />
 
@@ -206,11 +191,10 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:visibility="gone"
-            app:cardBackgroundColor="@color/settings_card_bg"
+            app:cardBackgroundColor="@color/schemes_surface_bright"
             app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
-            app:strokeColor="@color/settings_card_stroke"
-            app:strokeWidth="1dp"
+            app:strokeWidth="0dp"
             tools:visibility="visible">
 
             <LinearLayout
@@ -220,7 +204,6 @@
                 android:orientation="vertical" />
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Empty State -->
         <LinearLayout
             android:id="@+id/layoutEmptySites"
             android:layout_width="match_parent"
@@ -242,11 +225,11 @@
                 android:id="@+id/tvEmptySites"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
                 android:layout_marginTop="10dp"
+                android:gravity="center"
                 android:text="@string/no_sites_configured"
                 android:textColor="@color/settings_subtitle_text"
-                android:textSize="13sp" />
+                android:textSize="14sp" />
         </LinearLayout>
 
     </LinearLayout>
